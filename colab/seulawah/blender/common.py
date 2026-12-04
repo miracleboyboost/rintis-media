@@ -50,8 +50,18 @@ def reset(opts, fps=24):
             sc.cycles.device = "GPU" if gpu else "CPU"
         except Exception:
             sc.cycles.device = "CPU"
+        try:
+            used = [d.name for d in prefs.devices if d.use]
+        except Exception:
+            used = []
+        print("CYCLES device:", sc.cycles.device, prefs.compute_device_type if used else "", used, flush=True)
         sc.cycles.samples = opts["samples"] or 64
         sc.cycles.use_denoising = True
+        try:
+            sc.cycles.denoiser = "OPENIMAGEDENOISE"
+            sc.cycles.denoising_use_gpu = True
+        except Exception:
+            pass
         sc.cycles.max_bounces = 6
         sc.cycles.sample_clamp_indirect = 3.0
     else:
