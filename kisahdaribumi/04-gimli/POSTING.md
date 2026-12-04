@@ -2,7 +2,12 @@
 
 - File: video/out/gimli_final.mp4 (1080×1920, 24 fps, ±98,8 dtk)
 - Thumbnail: video/out/thumb.jpg
-- Status: BELUM DIPOSTING. Tunggu review user dulu.
+- Status: DIJADWALKAN (atas permintaan user, 4 Des) Minggu 6 Des 2026 06.00 WIB (5 Des 23.00Z) via Repliz, isAiGenerated false. YouTube Shorts sengaja tidak (permintaan user).
+  - TikTok: 6b12a72163ec21366b010c59
+  - FB Page reel: 6b12a722b6c5a8ffe6091927
+  - Instagram (share ke feed): 6b12a723b6c5a8ffe6091957
+  - Threads (tanpa hashtag): 6b12a72363ec21366b010d07
+  - Media: raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/04-gimli/{gimli.mp4, thumbnail_gimli.jpg}
 
 ## Judul
 Bensin Habis di 12 KM Gara-gara Salah Satuan ✈️ | Kisah dari Bumi #04
