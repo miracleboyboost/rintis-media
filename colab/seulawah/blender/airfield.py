@@ -143,24 +143,46 @@ if SHOT == "A4":
             pr.rotation_euler.x = ang
             pr.keyframe_insert("rotation_euler", index=0, frame=f)
 if SHOT == "A5":
-    plane_pos, x, v = [], -60.0, 18.0
+    # take-off roll seen by a spotter beside the runway: tail comes up, then the DC-3 rotates and climbs.
+    # camera stays put and pans with the aircraft (keyed every 3 frames, linear) so it never leaves the frame.
+    le_root = D.NOSE_X - D.WING_LE_S
+    WX, WZ = le_root - 0.55, -2.0 - 0.58        # main-wheel contact point in aircraft space
+    def pose(x, ang, z_up):
+        c, s_ = math.cos(ang), math.sin(ang)
+        px, pz = WX * c - WZ * s_, WX * s_ + WZ * c
+        plane.rotation_mode = "XYZ"; plane.rotation_euler = (0, -ang, 0.0)
+        plane.location = (x - px, RW_Y, z_up - pz)
+    x, v, z, vz = -75.0, 20.0, 0.0, 0.0
     for f in range(1, S["n"] + 1):
         v += 0.30; x += v / 24.0
-        lift = max(0.0, (f - 40) / 50.0)
-        pitch = math.radians(11.5) * max(0.0, 1 - lift)
-        dc3.ground_pose(plane, x, RW_Y, 0, heading=0.0)
-        # rotate about main-wheel contact: ground_pose already handles the 11.5 deg case; blend toward level
-        plane.rotation_euler.y = -pitch
+        tail = min(1.0, max(0.0, (f - 12) / 30.0))          # tail-down 11.5 deg -> ~1.5 deg (tail up)
+        ang = math.radians(11.5 - 10.0 * tail)
+        if f > 58:                                           # rotation + climb
+            r = min(1.0, (f - 58) / 14.0)
+            ang = math.radians(1.5 + 6.5 * r)
+            vz = min(4.0, vz + 0.22); z += vz / 24.0
+        pose(x, ang, z)
         plane.keyframe_insert("location", frame=f); plane.keyframe_insert("rotation_euler", frame=f)
-        plane_pos.append(x)
+    C.set_linear(plane)
     for pr in props:
         for f in (1, S["n"]):
             pr.rotation_euler.x = 3.9 * f
             pr.keyframe_insert("rotation_euler", index=0, frame=f)
         C.set_linear(pr)
-    mid = plane_pos[len(plane_pos) // 2]
-    keys = [(f, (plane_pos[0] + 30 + (plane_pos[f - 1] - plane_pos[0]) * 0.55, RW_Y - 60, 1.7)) for f in (1, S["n"] // 2, S["n"])]
-    C.key_fit(cam, [plane], keys, margin=0.07, look_bias=(0, 0, 0.8))
+    # asphalt: no mirror-like sun glint (Cycles showed a white streak at the start)
+    for mname in ("asphalt", "grass"):
+        for n_ in bpy.data.materials[mname].node_tree.nodes:
+            if n_.type == "BSDF_PRINCIPLED":
+                try: n_.inputs["Specular IOR Level"].default_value = 0.0
+                except Exception: pass
+    CAM = (-5.0, RW_Y - 58.0, 1.7)
+    fr = list(range(1, S["n"] + 1, 3)) + [S["n"]]
+    C.key_fit(cam, [plane], [(f, CAM) for f in fr], margin=0.10, center_box=True, safe=(0.27, 0.83))
+    lens_fc = [fc for fc in C.fcurves(cam.data) if fc.data_path == "lens"][0]
+    lmin = min(k.co[1] for k in lens_fc.keyframe_points)      # one focal length: widest needed anywhere
+    for k in lens_fc.keyframe_points:
+        k.co[1] = lmin
+    C.set_linear(cam, cam.data)
 
-C.bounds_in_view(cam, [plane], [1, S["n"] // 2, S["n"]])
+C.bounds_in_view(cam, [plane], list(range(1, S["n"] + 1, 4)) + [S["n"]])
 C.render(o, SHOT, 1, S["n"])

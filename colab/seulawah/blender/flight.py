@@ -124,6 +124,36 @@ sea.data.materials.append(m)
 # ---- aircraft in flight
 plane = dc3.build(gear_down=False, prop_pitch=3.0)
 props = [bpy.data.objects[n] for n in ("propL", "propR")]
+if SHOT == "F3":
+    # seen from above-behind in full sun the bare metal clipped to flat white in Cycles: darker, rougher alu
+    done = set()
+    for ob in plane.children_recursive:
+        for ms in getattr(ob, "material_slots", []):
+            m = ms.material
+            if not m or m.name in done or not m.use_nodes:
+                continue
+            done.add(m.name)
+            nt = m.node_tree
+            for b in [n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"]:
+                bc = b.inputs["Base Color"]
+                if bc.is_linked:
+                    src = bc.links[0].from_socket
+                    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"
+                    mx.inputs["Factor"].default_value = 1.0; mx.inputs[7].default_value = (0.48, 0.48, 0.48, 1)
+                    nt.links.new(src, mx.inputs[6]); nt.links.new(mx.outputs[2], bc)
+                else:
+                    c = bc.default_value; bc.default_value = (c[0] * 0.48, c[1] * 0.48, c[2] * 0.48, 1)
+                r = b.inputs["Roughness"]
+                for lk in list(r.links):
+                    nt.links.remove(lk)
+                r.default_value = max(r.default_value, 0.55)
+                # grazing view on the wing tops mirrored the bright horizon sky -> flat white: less metal, less specular
+                mt = b.inputs["Metallic"]
+                for lk in list(mt.links):
+                    nt.links.remove(lk)
+                mt.default_value = min(mt.default_value, 0.35) if mt.default_value else 0.35
+                try: b.inputs["Specular IOR Level"].default_value = 0.25
+                except Exception: pass
 for ob in plane.children_recursive:
     ob.visible_shadow = False   # 650 m up: no hard aircraft shadow printed on the sea
 ALT, V = 650.0, 75.0
