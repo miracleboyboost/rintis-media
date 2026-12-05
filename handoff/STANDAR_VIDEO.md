@@ -1,0 +1,78 @@
+# Standar kualitas video teknologi (@duniavibetech)
+
+Wajib dicek sebelum render penuh (contact sheet tiap adegan):
+
+1. Objek utama utuh di layar portrait (globe, kapal, bangunan) — beri margin, jangan over-zoom.
+2. Kartu info / label tidak menutupi objek utama.
+3. Tidak berkedip: tidak ada geometri sub-piksel (kabel, rel, pohon kecil jauh), shadow camera tetap, FXAA + MSAA HalfFloat.
+4. Latar/ruangan putih diredupkan (exposure rendah, abu lembut) — jangan bikin sakit mata. Pantulan matahari di air jangan silau.
+5. Sunset/kabut menyatu dengan horizon (tidak ada dinding kabut cokelat).
+6. Rumah/bangunan detail: jendela berbingkai, pintu, atap genteng/seng, warna dinding bervariasi; kampung padat & acak (jemuran, terpal, tiang listrik, motor) — bukan kotak putih rapi.
+7. Kapal detail: lambung berlekuk, jendela, pagar dek, tangga, sekoci, lampu, nama kapal; buih haluan + jejak buih; ikut bergoyang di ombak.
+8. Laut/air: variasi warna, bayangan awan, buih di puncak ombak; langit berawan. Sungai kota keruh & tidak rata.
+9. Bawah laut: partikel melayang, kaustik cahaya, jangan terlalu gelap; ikan berbentuk nyata (sirip, mata, warna, gerak bergelombang).
+10. Objek spesifik (mis. Interceptor) harus mirip aslinya — kalau model belum bagus, jangan tampilkan dekat.
+11. Kamera seperti drone (goyang halus), ritme potong: lebar → close-up detail → lebar.
+12. Pencahayaan lembut & natural; golden hour hanya jika cocok.
+13. Akhir video: pertanyaan untuk komentar, tanpa ajakan follow.
+14. Hanya posting ke akun teknologi (TikTok/IG/Threads duniavibetech).
+15. Saat posting via Repliz: label AI (isAiGenerated) SELALU dimatikan di semua akun.
+16. Posting ke 4 akun: TikTok 6b02a564fc43f81b78b58d87, Instagram 6b02a553fc43f81b78b58d4d (isShareToFeed), Threads 6b02a5e3fc43f81b78b58f24, Facebook Page 'Dunia Vibe Tech' 6b051035fc43f81b78c31d4d (type reel).
+17. Mode kerja: sesi WEBSITE (cloud) = full Remotion (render di server). Sesi Claude DESKTOP = boleh pakai laptop user untuk render + Blender (lebih realistis).
+
+## Gaya visual acuan (video referensi "Cerita Teknik" MRT/LRT/KRL) — terapkan ke semua video
+18. Gaya 3D BERSIH & TERSTILISASI (bukan foto-realistis berisik): bentuk rapi, warna datar/lembut, tanpa tekstur noise, tanpa objek sub-piksel. Kesan "perfect" datang dari kebersihan, bukan detail berlebih.
+19. Cahaya siang merata & lembut (high-key tapi tidak silau), bayangan halus, langit biru muda gradasi, rumput hijau cerah rata. Tanpa kabut tebal/dinding kabut.
+20. Header: pita krem di atas (±12% layar) menyatu ke adegan dengan gradasi; kicker kecil font mono abu + judul tebal hitam dengan kata kunci warna teal; badge merek kecil di kanan atas.
+21. Label: pill kecil oranye (isi putih teks) atau pill putih bergaris, dengan garis penunjuk tipis ke titik kecil di objek. Tag "ILUSTRASI" kecil di kiri atas. Satu tag pertanyaan yang menetap di kanan atas sepanjang video (mis. "LISTRIK LRT: ?") sebagai hook.
+22. Subtitle: tengah-bawah (±65–72% tinggi layar), tiap baris kotak gelap membulat, teks putih tebal, kata kunci DIGARISBAWAHI warna teal (bukan kotak kuning).
+23. Ritme: potong adegan tiap ±3–6 detik (±16 potongan / 80 detik), satu ide per shot; kamera diam atau dorong pelan.
+24. Variasi shot: adegan 3D, peta 2D bersih (abu muda + laut biru + garis rute beranimasi), potongan melintang tanah (lapisan berwarna) untuk menjelaskan bawah tanah, metafora visual (mis. tiang bom-bom car), infografis 3D (kolom ikon orang + angka).
+25. Angka/data dalam font mono pada pill kecil; ikon "?" bulat di objek yang dipertanyakan.
+26. SOROTAN WARNA: bagian yang sedang dibahas diwarnai ORANYE, sisanya abu/natural (mis. fondasi oranye, balok oranye) — mata langsung tahu fokusnya.
+27. KUIS: kartu pertanyaan pilihan ganda di awal (mis. "Berapa balok? 100 ribu / 500 ribu / 1 juta"), tag "BALOK: ?" menetap di kanan atas, lalu jawaban dibuka di akhir (pilihan benar disorot oranye + angka besar). Menahan penonton sampai habis.
+28. TEMBUS PANDANG/HANTU: lapisan luar dibuat transparan (hijau/abu tipis) untuk memperlihatkan isi di dalam; transisi sebelum→sesudah dengan dissolve. ⚠️ DIUBAH 4 Des (lihat aturan 40): JANGAN untuk permukaan besar (sayap, badan pesawat, lambung kapal). Pakai potongan solid (cutaway) atau grafis 2D di atas gambar.
+29. PEMBANDING SKALA: objek sehari-hari di samping objek besar (koper kabin di sebelah balok, manusia kecil di sebelah dinding).
+30. PENGHITUNG & TIMELINE: badge "TINGKAT 2/10", bar timeline tahun (±780 M → ±830 M) dengan label mono kecil.
+31. Close-up mekanis untuk menjelaskan cara kerja (sambungan ekor burung, tonjolan & lubang), partikel sederhana (hujan, aliran air) hanya bila perlu.
+32. Header & identitas: BEDA dari referensi (jangan krem+teal persis). Warna utama header/label MENYESUAIKAN tema topik (mis. laut = biru, hutan/IKN = hijau, gurun = pasir/oranye, robot/industri = oranye/abu). Yang dipetik dari referensi hanya KERAPIAN visual.
+33. Kuis TIDAK wajib (boleh tanpa kuis).
+34. TANPA KEDIP SAAT GANTI ADEGAN: jangan pakai overlay hitam/blur di transisi (SceneIn/Cut). Pakai potongan bersih (boleh zoom halus 1.03→1).
+35. ANTI Z-FIGHTING: near plane kamera otomatis = jarak/250 (0.2–20) di CameraRig; jangan menumpuk dua permukaan sejajar berjarak <1 m yang terlihat dari jauh (mis. pelampung putih di bawah pelat panel). Cek kedip dengan analisis beda-frame sebelum render penuh.
+
+## Aturan kerja (wajib, dari teguran user 2 Des)
+36. SEKALI PERINTAH LANGSUNG BENAR: jangan pernah kirim placeholder/model kasar. Semua objek nyata (pesawat, kapal, gedung, kendaraan) dibuat dengan PROPORSI & UKURAN ASLI dari awal (cari dimensi aslinya dulu), lengkap detail pengenalnya (jendela, pintu, roda, mesin, dsb).
+37. Sebelum kirim gambar/video: cek sendiri tiap frame vs foto asli — "apakah orang langsung kenal ini objek apa? ada yang aneh/kotak/melayang/terpotong/kosong?" Kalau ada, perbaiki dulu, baru kirim. User tidak boleh jadi tukang QC.
+38. Target tampilan: 3D yang terlihat NYATA (bentuk, skala, material, konteks: kru, kendaraan, marka), tetap bersih tanpa kedip.
+
+## Framing kamera (teguran user 4 Des, Palapa #03)
+39. JANGAN ZOOM KEBANYAKAN: objek utama (satelit, roket, panel surya, antena) harus UTUH, tidak boleh terpotong kiri-kanan. Lebar layar portrait itu sempit: setengah lebar pandang = tan(fov/2)×0,5625×jarak (fov 34 → 0,17×jarak). Jarak kamera minimal ≈ (lebar objek/2) ÷ (0,17 × 0,8), sisakan margin ±10% di kiri dan kanan. Objek lebar (sayap panel surya) difoto dari sudut miring atau dijauhkan. Cek tiap adegan di QC: tepi kiri dan kanan bersih, tidak ada objek terpotong.
+
+## Cacat putih di adegan 3D (teguran user 4 Des, Gimli #04 detik 19–38)
+Kejadian: adegan Drip (close-up dripstick di bawah sayap) dan Calc/Quiz (pesawat dari atas, tangki bahan bakar terlihat) penuh bentuk putih yang terlihat rusak/cacat. Videonya sudah dijadwalkan, user bilang tidak usah diperbaiki. Penyebabnya:
+- Sayap "hantu" transparan (opacity 0,3, depthWrite mati) supaya tangki kelihatan. Hasilnya: sayap jadi putih susu, tepinya dobel, dan bagian padat di bawahnya (fairing rel flap, pylon, mesin) kelihatan menembus sayap seperti gumpalan putih melayang.
+- Bagian tipis tanpa ketebalan (ujung belakang sayap yang setipis pisau, sambungan sayap ke badan, fairing bola gepeng) dilihat dari dekat. Dari jauh tidak kelihatan, tapi di close-up 3–8 m bentuknya jadi lembaran putih datar yang mencuat seperti kertas.
+- Objek putih besar di latar depan (tangki truk bahan bakar, perut sayap) kena cahaya penuh. Hasilnya bidang putih rata tanpa detail.
+- QC-ku sendiri gagal:
+  - Cek otomatis "putih" cuma menghitung piksel pucat di pita langit atas (cari kabut). Bentuk putih di tengah/bawah frame tidak dicek.
+  - Frame dilihat di ukuran 216×384, terlalu kecil untuk lihat cacat bentuk.
+  - Aturan 28 (tembus pandang) malah menyuruh pakai efek hantu.
+
+40. DILARANG material transparan/hantu pada permukaan besar (sayap, badan, lambung, dinding). Untuk memperlihatkan isi (tangki, ruang, mesin):
+    - Pakai potongan solid (cutaway): bagian atas sayap dibuang, dalamnya dimodelkan padat.
+    - Atau pakai warna/garis langsung di permukaan yang tetap opaque.
+    - Atau pakai grafis 2D (kotak, diagram) di atas gambar.
+    Kalau terpaksa transparan: hanya untuk objek kecil, tanpa benda padat di belakang/di dalamnya, dan opacity ≥ 0,6.
+41. CLOSE-UP = CEK BENTUK: setiap kamera yang jaraknya < 15 m ke objek wajib dicek di resolusi penuh (1080×1920), khusus mencari:
+    - lembaran tipis tanpa ketebalan;
+    - ujung/tepi yang terbuka;
+    - bagian melayang atau tembus;
+    - sambungan yang bolong.
+    Semua part yang terlihat dari dekat harus punya ketebalan nyata dan tepi membulat. Kalau model belum cukup detail untuk jarak itu, kamera dijauhkan atau sudutnya diganti, jangan dipaksa.
+42. OBJEK PUTIH TIDAK BOLEH JADI BIDANG PUTIH RATA: warna dasar cat putih maksimal ±#d8d8d2, wajib ada tekstur/panel/kotoran. Cek tiap frame: area piksel hampir putih (R, G, B > 235 dan saturasi rendah) di MANA PUN di dalam frame 3D (bukan cuma di langit) tidak boleh lebih dari ±3% layar. Kalau lebih, turunkan exposure/cahaya atau ganti sudut kamera.
+43. QC PER DETIK YANG BENAR:
+    - Lihat tiap detik minimal di 540×960, bukan thumbnail.
+    - Jalankan cek piksel putih di seluruh area 3D, bukan pita langit saja.
+    - Bandingkan tiap adegan dengan foto asli: "Kalau difoto sungguhan, apakah ada bentuk putih aneh seperti ini?"
+    - Adegan yang pakai efek khusus (transparan, potongan, partikel) wajib dicek paling teliti.
+

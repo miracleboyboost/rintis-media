@@ -179,6 +179,9 @@ def render(opts, name, frame_start, frame_end, stills=None):
     sc = bpy.context.scene
     out = os.path.join(opts["out"], name)
     os.makedirs(out, exist_ok=True)
+    if opts.get("proj"):
+        project_points(out, frame_start, frame_end)
+        return
     if stills or opts.get("still"):
         fl = [int(x) for x in (opts["still"].split(",") if opts.get("still") else stills)]
         for f in fl:
@@ -307,3 +310,41 @@ def set_linear(*idblocks):
         for fc in fcurves(idb):
             for k in fc.keyframe_points:
                 k.interpolation = "LINEAR"
+
+
+def _anchor(name):
+    """world point for a named anchor: 'katedral' = top centre of the cathedral, 'istiqlal' = dome apex, or 'x,y,z'"""
+    import mathutils
+    if name == "katedral":
+        vs = [o.matrix_world @ mathutils.Vector(c) for o in bpy.data.objects if o.name.startswith("katedral") and o.type == "MESH" for c in o.bound_box]
+        if not vs:
+            return None
+        xs = [v.x for v in vs]; ys = [v.y for v in vs]; zs = [v.z for v in vs]
+        return mathutils.Vector(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, max(zs) * 0.8))
+    if name == "istiqlal":
+        return mathutils.Vector((0, 0, 61.0))
+    return mathutils.Vector([float(v) for v in name.split(",")])
+
+
+PROJ = {"katedral": "katedral", "istiqlal": "istiqlal", "monas": "-520,880,115", "tunnelA": "-150,-125,0", "tunnelB": "-150,-163,0",
+        "road": "-150,-142,0"}
+
+
+def project_points(out, f0, f1):
+    """write proj.json: per frame, every anchor in 1080x1920 pixels (x, y, in_front)"""
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene; cam = sc.camera
+    pts = {k: _anchor(v) for k, v in PROJ.items()}
+    res = {}
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        row = {}
+        for k, p in pts.items():
+            if p is None:
+                continue
+            v = world_to_camera_view(sc, cam, p)
+            row[k] = [round(v.x * 1080, 1), round((1 - v.y) * 1920, 1), v.z > 0]
+        res[f] = row
+    json.dump(res, open(os.path.join(out, "proj.json"), "w"))
+    print("proj written", os.path.join(out, "proj.json"))
