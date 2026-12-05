@@ -1,8 +1,17 @@
 # Kisah dari Bumi #07: Masjid Istiqlal
 
 - **File:** video/out/istiqlal_final.mp4 (1080×1920, 24 fps, ±90,4 dtk)
-- **Status:** BELUM DIPOSTING. Menunggu persetujuan user.
-- **Rencana jadwal:** Rabu 9 Des 2026, 17.00 WIB, lewat Repliz ke TikTok, FB, IG, Threads, dan YouTube. isAiGenerated false.
+- **Status:** DIJADWALKAN (disetujui user 5 Des) Minggu 6 Des 2026, 17.00 WIB (10.00Z), lewat Repliz. isAiGenerated false.
+
+| Platform | ID jadwal |
+|---|---|
+| TikTok | 6b14293cefbec5e49c73fa0e |
+| FB reel | 6b14293dc9ff63eaa20068ca |
+| IG (share ke feed) | 6b14293ec9ff63eaa200690e |
+| Threads (tanpa hashtag) | 6b14293fefbec5e49c73fa71 |
+| YouTube Shorts | 6b142940efbec5e49c73fa97 |
+
+- **Media:** raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/07-istiqlal/{istiqlal.mp4, thumbnail_istiqlal.jpg}
 
 ## Judul
 Masjid Terbesar di Asia Tenggara, Dirancang Anak Pendeta 🕌 | Kisah dari Bumi #07

@@ -81,7 +81,8 @@ Tempel file ini ke AI/akun baru. Semua bahan ada di repo GitHub publik
 | Gimli Glider | Senin 7 Des, 17.00 |
 | Palapa | Selasa 8 Des, 17.00 |
 
-**Slot kosong berikutnya: Rabu 9 Des 17.00 WIB** untuk #07 Istiqlal, setelah user setuju.
+**Update 5 Des malam:** #07 Istiqlal SELESAI dan disetujui user. Sudah DIJADWALKAN Minggu 6 Des 17.00 WIB (10.00Z) ke 5 akun. ID jadwal ada di `kisahdaribumi/07-istiqlal/POSTING.md`. Video final ada di `kisahdaribumi/07-istiqlal/istiqlal.mp4` dan source Remotion di `handoff/istiqlal07/video/`. Bagian 3 di bawah hanya sebagai arsip.
+**Slot kosong berikutnya: Rabu 9 Des 17.00 WIB** untuk video #08 (belum ada topik).
 
 ## 3. Proyek aktif: #07 "Masjid terbesar di Asia Tenggara dirancang anak pendeta" (Istiqlal)
 
