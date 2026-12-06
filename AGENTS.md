@@ -1,0 +1,123 @@
+# AGENTS.md: Kisah dari Bumi (save-an proyek)
+
+Kamu (AI agent: Antigravity, Gemini, Claude, atau yang lain) melanjutkan proyek
+channel video pendek **"Kisah dari Bumi"**. File ini adalah titik masuk. Baca
+seluruhnya dulu, lalu buka file lain sesuai urutan di bawah. Jangan minta user
+menjelaskan dari awal; semua yang pernah terjadi ada di repo ini.
+
+Diperbarui: **6 Des 2026, pagi WIB**.
+
+## 1. Urutan baca (wajib)
+
+1. `AGENTS.md` (file ini): ringkasan, status terkini, aturan inti.
+2. `handoff/HANDOFF.md`: status lengkap, jadwal, cara kerja, langkah video berikutnya.
+3. `handoff/KISAHDARIBUMI.md`: aturan lengkap channel, feedback user, semua daftar ide.
+4. `handoff/STANDAR_VIDEO.md`: standar kualitas 3D (aturan 1–43).
+5. `handoff/RIWAYAT.md`: kronologi semua video #01–#07 dan pelajaran dari tiap video.
+6. Kalau perlu kode: `handoff/arsip/<episode>/`. Ini kode sumber semua episode (Blender, Remotion, skrip), tanpa file render.
+
+## 2. Tentang user dan cara bicara
+
+- Bahasa: **Indonesia santai** (nggak, gini, aja). Jawaban singkat dan jelas.
+- User sering mengetik dari HP, kadang typo. Pahami maksudnya, jangan dikoreksi.
+- Kata kunci **"acc"** berarti bagian itu disetujui. Langsung lanjut ke tahap berikutnya tanpa bertanya lagi.
+- User mau dikabari di setiap tahap penting (naskah siap, render selesai, video jadi).
+
+## 3. Aturan yang TIDAK boleh dilanggar
+
+**Posting**
+- **JANGAN posting atau menjadwalkan sebelum user melihat video dan setuju.**
+- Jangan mengubah video yang sudah diposting atau terjadwal, kecuali diminta.
+
+**Visual**
+- Visual harus terlihat **NYATA**, meniru foto asli. Foto internet hanya referensi, tidak pernah tampil di video.
+- **TANPA "putih lap-lap"**: tidak boleh ada kabut putih, bloom, glare, DOF, atau gradasi krem dari header ke gambar.
+- Batas header ke gambar dipotong tegas.
+- Aturan QC 39–43 (detail di STANDAR_VIDEO.md):
+  - 39: tidak ada objek terpotong kiri atau kanan.
+  - 40: tidak ada objek transparan seperti hantu.
+  - 41: close-up di bawah 15 m dicek bentuknya di resolusi penuh.
+  - 42: cat putih maksimal #d8d8d2, piksel hampir putih maksimal 3% per frame.
+  - 43: QC minimal 540×960, seluruh frame, per detik.
+- **Tokoh yang disebut di narasi WAJIB tampil** sebagai figur manusia proporsional dengan pakaian sesuai zaman.
+
+**Cerita**
+- **Ending tidak boleh berhenti mendadak.** Setelah kalimat callback ke hook, beri penutup sekitar 3–5 detik: kalimat yang "mengendap", kamera mundur pelan, musik memudar.
+- Tanpa kuis (default sejak #06). Ajakan komentar cukup di caption.
+- Semua angka dan klaim dicek ke sumber sebelum masuk naskah.
+- Naskah dikirim ke user dulu, baru dibuat suaranya (TTS).
+
+**Suara**
+- ElevenLabs voice **Senandika** `eESTQeTcGUli0jYysKtx`, model **`eleven_v4`**, stability 0.5, similarity 0.75, language_code `id`.
+- **Jangan pakai multilingual_v2**, hasilnya jadi logat Jawa.
+- Setelah tiap video, laporkan sisa kredit ElevenLabs.
+
+**Keamanan**
+- **Jangan pernah minta atau menulis API key, token, atau password di chat atau di file repo.**
+- Token GitHub hanya disimpan di Colab Secrets bernama `GH_TOKEN`; user sudah punya.
+- Email dan data pribadi user tidak boleh dikirim ke layanan luar.
+- Akun @duniavibetech (tech) terpisah, jangan dicampur.
+- Jangan spam komentar.
+
+## 4. Status sekarang (6 Des 2026)
+
+| # | Video | Status |
+|---|---|---|
+| #06 | Seulawah RI-001 | **Tayang** 6 Des 06.00 WIB di 5 platform (semua `success`) |
+| #07 | Masjid Istiqlal | Terjadwal **Min 6 Des 17.00 WIB** (5 platform) |
+| #04 | Gimli Glider | Terjadwal **Sen 7 Des 17.00 WIB** (4 platform, tanpa YouTube atas permintaan user) |
+| #03 | Palapa | Terjadwal **Sel 8 Des 17.00 WIB** (5 platform) |
+| #08 | belum ada topik | Slot kosong berikutnya **Rabu 9 Des 17.00 WIB** |
+
+- Kredit ElevenLabs per 6 Des: terpakai 10.476 dari 30.931, **sisa 20.455 karakter** (paket starter, bulanan). Naskah satu video ±100–170 kata, jadi sisa kredit cukup untuk banyak video lagi.
+- Thumbnail custom YouTube belum bisa dipasang karena channel belum diverifikasi nomor HP di youtube.com/verify. Videonya sendiri aman.
+
+**Langkah berikutnya:**
+1. Setelah tiap jadwal tayang, cek statusnya di Repliz. Kalau `error`, retry sekali. Kalau kena limit 5 jam, lanjutkan nanti.
+2. Tawarkan topik #08. Daftar ide yang belum dipakai ada di KISAHDARIBUMI.md, bagian "Ide baru 5 Des". Tunggu user memilih.
+
+## 5. Alur produksi satu video (ringkas)
+
+1. **Topik:** user memilih topik.
+2. **Naskah:** riset dan naskah ±100–170 kata (60–100 detik). Kirim ke user, tunggu "acc".
+3. **Suara:** TTS ElevenLabs, lalu ambil timing per kata (`words.json`).
+4. **Referensi:** kumpulkan foto referensi, simpan di `refs/` beserta `CREDITS.tsv`.
+5. **Adegan 3D:** bangun di **Blender** (porsi ±80%). Render di **Google Colab GPU L4** lewat notebook. Hasilnya mp4 per adegan di-push ke GitHub.
+6. **Perakitan:** rakit di **Remotion** (porsi ±20%): template "Cerita Teknik" berisi header krem, caption, label, angka besar, SFX, dan musik.
+7. **QC:** cek per detik (aturan 39–43 dan putih lap-lap).
+8. **Audio final:** loudnorm 2-pass `I=-15:TP=-2:LRA=11`.
+9. **File:** 1080×1920, 24 fps, ukuran di bawah 100 MB.
+10. **Kirim ke user:** video, thumbnail, dan caption. Tunggu setuju.
+11. **Jadwalkan di Repliz:** 17.00 WIB, `isAiGenerated: false`, caption pendek (1 hook, 1 ajakan komentar, 3 hashtag; Threads tanpa hashtag; YouTube boleh 1 baris kredit).
+
+Contoh lengkap yang paling baru:
+- Kode Blender: `colab/istiqlal/`
+- Notebook: `colab/render_istiqlal.ipynb`
+- Remotion: `handoff/istiqlal07/video/`
+
+## 6. Hosting media dan akun
+
+- **Media:** repo publik `miracleboyboost/rintis-media`, branch `kisahdaribumi`, folder `kisahdaribumi/<nn-slug>/`. Video dipakai lewat URL `https://raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/<nn-slug>/<file>`. Ukuran file di bawah 100 MB.
+- **Repliz:** storage-nya kuota 0, jadi selalu pakai URL GitHub raw.
+- **Akun Repliz "Kisah dari Bumi":**
+
+| Platform | accountId |
+|---|---|
+| TikTok @kisahdaribumi | `6b1258328a21479a80e192ac` |
+| Facebook Page | `6b1219398a21479a80db663c` (type `reel`) |
+| Instagram | `6b117eab8a21479a80d893cc` (`isShareToFeed: true`) |
+| Threads | `6b117eb88a21479a80d893fe` (caption tanpa hashtag) |
+| YouTube | `6b117ed28a21479a80d89465` (judul + `#shorts`) |
+
+- ID jadwal tiap video ada di `kisahdaribumi/<nn-slug>/POSTING.md`.
+
+## 7. Tools yang dibutuhkan agent
+
+Agent butuh akses ke:
+- **Repliz** (MCP): untuk menjadwalkan dan cek status posting.
+- **ElevenLabs** (MCP atau API): untuk TTS dan cek kredit.
+- **git/GitHub**.
+- **Node 18+, ffmpeg, Python 3.**
+- **Blender 4.2+** (opsional, untuk tes still). Render berat tetap di Colab L4.
+
+Cara memasangnya untuk user ada di `handoff/SETUP_ANTIGRAVITY.md`. Kalau tool belum terpasang, bilang ke user apa yang kurang. Jangan minta key-nya dikirim di chat.

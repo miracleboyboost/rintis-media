@@ -1,4 +1,6 @@
-# SERAH-TERIMA — channel "Kisah dari Bumi" (per 5 Des 2026, 16.45 WIB)
+# SERAH-TERIMA — channel "Kisah dari Bumi" (diperbarui 6 Des 2026 pagi)
+
+Mulai dari `AGENTS.md` di root repo. Kronologi lengkap ada di `handoff/RIWAYAT.md`. Kode semua episode ada di `handoff/arsip/`.
 
 Tempel file ini ke AI/akun baru. Semua bahan ada di repo GitHub publik
 `miracleboyboost/rintis-media`, branch `kisahdaribumi`:
@@ -73,18 +75,23 @@ Tempel file ini ke AI/akun baru. Semua bahan ada di repo GitHub publik
 - Repo publik `miracleboyboost/rintis-media`, branch `kisahdaribumi`, lewat raw.githubusercontent.com.
 - File harus di bawah 100 MB.
 
-## 2. Jadwal yang sudah ada (jangan diubah)
+## 2. Jadwal & status (per 6 Des 2026 pagi) — jangan diubah
 
-| Video | Jadwal tayang |
-|---|---|
-| #06 Seulawah RI-001 | Minggu 6 Des, 06.00 WIB |
-| Gimli Glider | Senin 7 Des, 17.00 |
-| Palapa | Selasa 8 Des, 17.00 |
+| Video | Jadwal tayang | Status |
+|---|---|---|
+| #06 Seulawah RI-001 | Min 6 Des, 06.00 WIB | TAYANG di 5 platform (semua success) |
+| #07 Istiqlal | Min 6 Des, 17.00 WIB | terjadwal, 5 platform |
+| #04 Gimli Glider | Sen 7 Des, 17.00 WIB | terjadwal, 4 platform (tanpa YouTube) |
+| #03 Palapa | Sel 8 Des, 17.00 WIB | terjadwal, 5 platform |
+| #08 (belum ada topik) | **Rab 9 Des, 17.00 WIB** | slot kosong |
 
-**Update 5 Des malam:** #07 Istiqlal SELESAI dan disetujui user. Sudah DIJADWALKAN Minggu 6 Des 17.00 WIB (10.00Z) ke 5 akun. ID jadwal ada di `kisahdaribumi/07-istiqlal/POSTING.md`. Video final ada di `kisahdaribumi/07-istiqlal/istiqlal.mp4` dan source Remotion di `handoff/istiqlal07/video/`. Bagian 3 di bawah hanya sebagai arsip.
-**Slot kosong berikutnya: Rabu 9 Des 17.00 WIB** untuk video #08 (belum ada topik).
+ID jadwal tiap video ada di `kisahdaribumi/<nn-slug>/POSTING.md`.
 
-## 3. Proyek aktif: #07 "Masjid terbesar di Asia Tenggara dirancang anak pendeta" (Istiqlal)
+- Setelah tiap jadwal tayang, cek statusnya di Repliz (`repliz_get_schedule`). Kalau `error`, retry sekali.
+- Kredit ElevenLabs 6 Des: sisa 20.455 dari 30.931 karakter.
+- Video #07 final: `kisahdaribumi/07-istiqlal/istiqlal.mp4`. Source Remotion-nya: `handoff/istiqlal07/video/`.
+
+## 3. ARSIP (SUDAH SELESAI): cara #07 dibuat, dipakai sebagai resep untuk #08. Proyek #07 "Masjid terbesar di Asia Tenggara dirancang anak pendeta" (Istiqlal)
 
 **Sudah selesai**
 
@@ -95,10 +102,10 @@ Tempel file ini ke AI/akun baru. Semua bahan ada di repo GitHub publik
   - Langkahnya: clone sparse `colab/istiqlal` → install Blender 5.2 → unduh aset Poly Haven (CC0) → tes 1 frame → render semua adegan ke Google Drive `MyDrive/istiqlal_render`. Render bisa dilanjutkan kalau terputus.
   - Hasil akhirnya: mp4 per adegan di-push ke branch **`istiqlal-render`** dengan nama file `ext_H1.mp4`, `people_S1.mp4`, `hist_K1.mp4`, `int_I1.mp4`, dan seterusnya.
 
-**Status saat serah-terima**
-- User sedang menjalankan notebook di Colab. Run all pertama berhenti di sel 2–3 (error belum terlihat; kemungkinan runtime tersambung ulang).
-- GPU yang didapat T4, bukan L4.
-- Saran ke user: ganti ke L4, lalu Run all lagi. Kalau masih error, minta screenshot teks merahnya.
+**Catatan Colab**
+- Pilih runtime **L4**. Di T4 sel 2–3 sempat gagal.
+- Tab Colab bisa ter-discard oleh Chrome Memory Saver kalau user pindah tab. Solusi: masukkan colab.research.google.com ke "Always keep these sites active" di pengaturan Chrome.
+- Render bisa dilanjutkan: Run all lagi, frame yang sudah ada di Drive dilewati.
 
 **Daftar adegan, urut naskah (24 fps; total 2.197 frame, video ±90,3 dtk)**
 
@@ -130,7 +137,7 @@ Tempel file ini ke AI/akun baru. Semua bahan ada di repo GitHub publik
 | 76,52–82,62 | ext_F1 | Istiqlal + Katedral satu frame |
 | 82,62–90,3 | ext_F2 | senja, kamera mundur = PENUTUP; musik fade |
 
-**Yang BELUM dikerjakan (lanjutkan dari sini)**
+**Langkah perakitan (untuk #07 semuanya SUDAH dikerjakan; ikuti pola yang sama untuk video baru)**
 
 1. **Tunggu render selesai.** Cek dengan `git ls-remote https://github.com/miracleboyboost/rintis-media istiqlal-render`; harus berisi 25 mp4.
 2. **Rakit di Remotion (20%).** Salin `handoff/template_seulawah_video/` → `video/`, lalu `npm i` (remotion 4.0.545). Isi `public/`:
