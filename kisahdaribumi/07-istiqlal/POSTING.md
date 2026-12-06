@@ -1,7 +1,7 @@
 # Kisah dari Bumi #07: Masjid Istiqlal
 
 - **File:** video/out/istiqlal_final.mp4 (1080×1920, 24 fps, ±90,4 dtk)
-- **Status:** DIJADWALKAN (disetujui user 5 Des) Minggu 6 Des 2026, 17.00 WIB (10.00Z), lewat Repliz. isAiGenerated false.
+- **Status:** TAYANG 6 Des 17.00 WIB di 5 platform (semua success; YouTube postId BqdtJBWbh7w). Sebelumnya DIJADWALKAN (disetujui user 5 Des) Minggu 6 Des 2026, 17.00 WIB (10.00Z), lewat Repliz. isAiGenerated false.
 
 | Platform | ID jadwal |
 |---|---|

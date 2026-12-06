@@ -5,7 +5,7 @@ channel video pendek **"Kisah dari Bumi"**. File ini adalah titik masuk. Baca
 seluruhnya dulu, lalu buka file lain sesuai urutan di bawah. Jangan minta user
 menjelaskan dari awal; semua yang pernah terjadi ada di repo ini.
 
-Diperbarui: **6 Des 2026, pagi WIB**.
+Diperbarui: **6 Des 2026, 17.10 WIB**.
 
 ## 1. Urutan baca (wajib)
 
@@ -64,7 +64,7 @@ Diperbarui: **6 Des 2026, pagi WIB**.
 | # | Video | Status |
 |---|---|---|
 | #06 | Seulawah RI-001 | **Tayang** 6 Des 06.00 WIB di 5 platform (semua `success`) |
-| #07 | Masjid Istiqlal | Terjadwal **Min 6 Des 17.00 WIB** (5 platform) |
+| #07 | Masjid Istiqlal | **Tayang** 6 Des 17.00 WIB di 5 platform (semua `success`) |
 | #04 | Gimli Glider | Terjadwal **Sen 7 Des 17.00 WIB** (4 platform, tanpa YouTube atas permintaan user) |
 | #03 | Palapa | Terjadwal **Sel 8 Des 17.00 WIB** (5 platform) |
 | #08 | belum ada topik | Slot kosong berikutnya **Rabu 9 Des 17.00 WIB** |

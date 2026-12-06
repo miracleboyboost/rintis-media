@@ -80,7 +80,7 @@ Tempel file ini ke AI/akun baru. Semua bahan ada di repo GitHub publik
 | Video | Jadwal tayang | Status |
 |---|---|---|
 | #06 Seulawah RI-001 | Min 6 Des, 06.00 WIB | TAYANG di 5 platform (semua success) |
-| #07 Istiqlal | Min 6 Des, 17.00 WIB | terjadwal, 5 platform |
+| #07 Istiqlal | Min 6 Des, 17.00 WIB | TAYANG di 5 platform (semua success) |
 | #04 Gimli Glider | Sen 7 Des, 17.00 WIB | terjadwal, 4 platform (tanpa YouTube) |
 | #03 Palapa | Sel 8 Des, 17.00 WIB | terjadwal, 5 platform |
 | #08 (belum ada topik) | **Rab 9 Des, 17.00 WIB** | slot kosong |

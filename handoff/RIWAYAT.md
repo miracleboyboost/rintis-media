@@ -67,6 +67,7 @@ Tidak ada #05; nomor dilompati.
 ### 6 Des
 - 06.00 WIB: **#06 Seulawah tayang di 5 platform**, semua `success`.
   - YouTube: thumbnail custom ditolak karena channel belum terverifikasi. Videonya aman.
+- 17.00 WIB: **#07 Istiqlal tayang di 5 platform**, semua `success`. Thumbnail YouTube kena kendala yang sama (channel belum terverifikasi).
 - User pindah ke **Antigravity**. File `AGENTS.md`, `handoff/RIWAYAT.md`, `handoff/SETUP_ANTIGRAVITY.md`, dan `handoff/arsip/` dibuat.
 
 ## Pelajaran terpenting (ringkasan; detail di KISAHDARIBUMI.md dan STANDAR_VIDEO.md)
