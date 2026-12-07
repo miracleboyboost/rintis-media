@@ -71,6 +71,7 @@ Diperbarui: **6 Des 2026, 17.10 WIB**.
 
 - Kredit ElevenLabs per 6 Des: terpakai 10.476 dari 30.931, **sisa 20.455 karakter** (paket starter, bulanan). Naskah satu video ±100–170 kata, jadi sisa kredit cukup untuk banyak video lagi.
 - Thumbnail custom YouTube belum bisa dipasang karena channel belum diverifikasi nomor HP di youtube.com/verify. Videonya sendiri aman.
+- 7 Des: user minta thumbnail untuk 4 Shorts yang sudah tayang. File siap pasang manual di YouTube Studio ada di `kisahdaribumi/thumbnail_youtube/`. Istiqlal dan Seulawah baru dibuat; Krakatau dan Kabel Laut memakai desain lama. Mulai sekarang setiap upload wajib pakai thumbnail desain (lihat alur langkah 10).
 
 **Langkah berikutnya:**
 1. Setelah tiap jadwal tayang, cek statusnya di Repliz. Kalau `error`, retry sekali. Kalau kena limit 5 jam, lanjutkan nanti.
@@ -87,8 +88,16 @@ Diperbarui: **6 Des 2026, 17.10 WIB**.
 7. **QC:** cek per detik (aturan 39–43 dan putih lap-lap).
 8. **Audio final:** loudnorm 2-pass `I=-15:TP=-2:LRA=11`.
 9. **File:** 1080×1920, 24 fps, ukuran di bawah 100 MB.
-10. **Kirim ke user:** video, thumbnail, dan caption. Tunggu setuju.
-11. **Jadwalkan di Repliz:** 17.00 WIB, `isAiGenerated: false`, caption pendek (1 hook, 1 ajakan komentar, 3 hashtag; Threads tanpa hashtag; YouTube boleh 1 baris kredit).
+10. **Thumbnail WAJIB (perintah user 7 Des):** jangan cuma potongan adegan. Desainnya:
+    - background frame 3D terbaik, objek utama utuh (tidak terpotong);
+    - gradasi gelap di bawah;
+    - tag putih mono "KISAH DARI BUMI #NN · TOPIK";
+    - judul besar putih dengan 1 kata kunci kuning besar;
+    - pill merah di bawahnya.
+
+    Contoh kode: `handoff/istiqlal07/video/src/Thumbs.tsx`. Hasil contoh: `kisahdaribumi/thumbnail_youtube/`.
+11. **Kirim ke user:** video, thumbnail, dan caption. Tunggu setuju.
+12. **Jadwalkan di Repliz:** 17.00 WIB, `isAiGenerated: false`, caption pendek (1 hook, 1 ajakan komentar, 3 hashtag; Threads tanpa hashtag; YouTube boleh 1 baris kredit).
 
 Contoh lengkap yang paling baru:
 - Kode Blender: `colab/istiqlal/`

@@ -272,3 +272,15 @@ Semua angka WAJIB dicek ke sumber sebelum naskah. Target porsi Blender ±40–50
 - Topik: Masjid terbesar di Asia Tenggara dirancang arsitek Kristen, Friedrich Silaban, pemenang sayembara desain.
 - Porsi: **80% Blender (render Colab L4), 20% Remotion.**
 - Visual NYATA: tiru foto asli Masjid Istiqlal (banyak di internet, referensi saja).
+
+## THUMBNAIL WAJIB (perintah user 7 Des)
+- Setiap upload wajib pakai thumbnail desain, jangan cuma potongan adegan. Thumbnail Istiqlal dan Seulawah dulu cuma frame adegan + caption, dan di YouTube kelihatan lemah.
+- Gaya (sama seperti Krakatau, Palapa, Gimli):
+  - frame 3D terbaik, objek utama utuh;
+  - gradasi gelap di bawah;
+  - tag putih mono "KISAH DARI BUMI #NN · TOPIK";
+  - 2 baris judul putih besar + 1 kata kunci KUNING besar;
+  - pill merah.
+- Kode: handoff/istiqlal07/video/src/Thumbs.tsx (komposisi "T-<nama>").
+- Thumbnail dipasang lewat `medias[].thumbnail` + `customThumbnail: true` di Repliz.
+- YouTube menolak thumbnail custom sampai channel diverifikasi (youtube.com/verify). Setelah diverifikasi, untuk video lama dipasang manual dari kisahdaribumi/thumbnail_youtube/.
