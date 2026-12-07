@@ -92,3 +92,7 @@ Tidak ada #05; nomor dilompati.
 
 **Posting**
 13. Posting hanya setelah user setuju. Jangan ubah video yang sudah terjadwal.
+
+### 7 Des
+- User minta thumbnail desain untuk 4 Shorts YouTube. Hasilnya ada di `kisahdaribumi/thumbnail_youtube/`. Aturan baru: setiap upload wajib pakai thumbnail desain.
+- 17.00 WIB: **#04 Gimli tayang di 4 platform**, semua `success`.
