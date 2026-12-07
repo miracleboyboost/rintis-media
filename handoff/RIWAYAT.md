@@ -96,3 +96,4 @@ Tidak ada #05; nomor dilompati.
 ### 7 Des
 - User minta thumbnail desain untuk 4 Shorts YouTube. Hasilnya ada di `kisahdaribumi/thumbnail_youtube/`. Aturan baru: setiap upload wajib pakai thumbnail desain.
 - 17.00 WIB: **#04 Gimli tayang di 4 platform**, semua `success`.
+- User minta Gimli juga ditayangkan di YouTube Shorts. Dijadwalkan 18.07 WIB (jadwal `6b169296faaba3c3deee1c52`).

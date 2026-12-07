@@ -65,7 +65,7 @@ Diperbarui: **7 Des 2026, 17.10 WIB**.
 |---|---|---|
 | #06 | Seulawah RI-001 | **Tayang** 6 Des 06.00 WIB di 5 platform (semua `success`) |
 | #07 | Masjid Istiqlal | **Tayang** 6 Des 17.00 WIB di 5 platform (semua `success`) |
-| #04 | Gimli Glider | **Tayang** 7 Des 17.00 WIB di 4 platform, semua `success` (tanpa YouTube atas permintaan user) |
+| #04 | Gimli Glider | **Tayang** 7 Des 17.00 WIB di 4 platform, semua `success`. YouTube Shorts menyusul jam 18.07 WIB atas permintaan user (jadwal `6b169296faaba3c3deee1c52`) |
 | #03 | Palapa | Terjadwal **Sel 8 Des 17.00 WIB** (5 platform) |
 | #08 | belum ada topik | Slot kosong berikutnya **Rabu 9 Des 17.00 WIB** |
 

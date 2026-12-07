@@ -9,6 +9,8 @@
   - Threads (tanpa hashtag): 6b12a72363ec21366b010d07
   - Media: raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/04-gimli/{gimli.mp4, thumbnail_gimli.jpg}
 
+- **YouTube Shorts (ditambahkan atas permintaan user, 7 Des):** jadwal 6b169296faaba3c3deee1c52, tayang 7 Des 18.07 WIB (11.07Z).
+
 ## Judul
 Bensin Habis di 12 KM Gara-gara Salah Satuan ✈️ | Kisah dari Bumi #04
 
