@@ -16,4 +16,5 @@ User mengirim video contoh (akun lain, 60 detik, tentang simpul Dukuh Atas) dan 
 
 ## Keputusan user
 - **Orang harus REAL.** Pakai figur manusia realistis (MakeHuman, seperti #07), bukan boneka kuning seperti di video contoh.
-- Status lainnya masih dibahas: apakah gaya ini jadi gaya utama, dan apakah header krem dibuang.
+- **Header krem DIHAPUS** mulai #08.
+- #08 dicoba penuh dengan gaya ini (1 video uji coba). Kalau user suka, gaya ini jadi gaya utama.

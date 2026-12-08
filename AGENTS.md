@@ -73,6 +73,14 @@ Diperbarui: **7 Des 2026, 17.10 WIB**.
 - Thumbnail custom YouTube belum bisa dipasang karena channel belum diverifikasi nomor HP di youtube.com/verify. Videonya sendiri aman.
 - 7 Des: user minta thumbnail untuk 4 Shorts yang sudah tayang. File siap pasang manual di YouTube Studio ada di `kisahdaribumi/thumbnail_youtube/`. Istiqlal dan Seulawah baru dibuat; Krakatau dan Kabel Laut memakai desain lama. Mulai sekarang setiap upload wajib pakai thumbnail desain (lihat alur langkah 10).
 
+**GAYA BARU untuk #08 (keputusan user 8 Des, uji coba 1 video):** ikuti `handoff/referensi_gaya/README.md`.
+- Pita krem dihapus.
+- Kota malam sinematik, terlihat nyata.
+- Kamera drone dinamis.
+- Info di dalam 3D.
+- Caption 1 baris dengan kata kunci kuning.
+- Orang tetap real.
+
 **Langkah berikutnya:**
 1. Setelah tiap jadwal tayang, cek statusnya di Repliz. Kalau `error`, retry sekali. Kalau kena limit 5 jam, lanjutkan nanti.
 2. Tawarkan topik #08. Daftar ide yang belum dipakai ada di KISAHDARIBUMI.md, bagian "Ide baru 5 Des". Tunggu user memilih.

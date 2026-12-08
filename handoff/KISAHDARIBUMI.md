@@ -289,3 +289,12 @@ Semua angka WAJIB dicek ke sumber sebelum naskah. Target porsi Blender ±40–50
 - User menilai gayanya "bagus banget" dan minta fokus ke gaya itu.
 - Ciri gaya dan perbandingannya dengan video kita ada di handoff/referensi_gaya/README.md.
 - **Figur orang tetap HARUS REAL** (MakeHuman realistis, pakaian sesuai). Jangan pakai boneka kuning seperti di contoh.
+- **KEPUTUSAN USER (8 Des):** video berikutnya (#08) dicoba 1 video dulu dengan gaya contoh.
+  - Pita krem atas DIHAPUS. Gambar penuh layar, cukup watermark kecil "Kisah dari Bumi".
+  - Kota atau lokasi tampil seperti nyata, suasana malam sinematik.
+  - Kamera drone dinamis.
+  - Info ditaruh di dalam 3D: penanda, jalur menyala, warna.
+  - Label pill putih dengan titik warna dan garis tipis.
+  - Caption 1 baris, kata kunci kuning.
+  - Orang tetap real.
+  - User menganggap gaya contoh itu juga "nyata". Glow boleh asal berwarna dan tipis di objek utama, TIDAK boleh jadi kabut putih.
