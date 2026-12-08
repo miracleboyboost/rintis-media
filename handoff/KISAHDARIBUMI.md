@@ -284,3 +284,8 @@ Semua angka WAJIB dicek ke sumber sebelum naskah. Target porsi Blender ±40–50
 - Kode: handoff/istiqlal07/video/src/Thumbs.tsx (komposisi "T-<nama>").
 - Thumbnail dipasang lewat `medias[].thumbnail` + `customThumbnail: true` di Repliz.
 - YouTube menolak thumbnail custom sampai channel diverifikasi (youtube.com/verify). Setelah diverifikasi, untuk video lama dipasang manual dari kisahdaribumi/thumbnail_youtube/.
+
+## REFERENSI GAYA BARU (user, 8 Des): video contoh "kota malam" (lihat handoff/referensi_gaya/)
+- User menilai gayanya "bagus banget" dan minta fokus ke gaya itu.
+- Ciri gaya dan perbandingannya dengan video kita ada di handoff/referensi_gaya/README.md.
+- **Figur orang tetap HARUS REAL** (MakeHuman realistis, pakaian sesuai). Jangan pakai boneka kuning seperti di contoh.
