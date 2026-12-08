@@ -97,3 +97,8 @@ Tidak ada #05; nomor dilompati.
 - User minta thumbnail desain untuk 4 Shorts YouTube. Hasilnya ada di `kisahdaribumi/thumbnail_youtube/`. Aturan baru: setiap upload wajib pakai thumbnail desain.
 - 17.00 WIB: **#04 Gimli tayang di 4 platform**, semua `success`.
 - User minta Gimli juga ditayangkan di YouTube Shorts. Dijadwalkan 18.07 WIB (jadwal `6b169296faaba3c3deee1c52`).
+
+### 8 Des
+- User mengirim video contoh gaya kota dan memutuskan #08 diuji dengan gaya itu: pita krem dihapus, orang tetap real, pencahayaan boleh siang.
+- Topik #08 dipilih: **Jakarta tenggelam**. Kuota terbatas, jadi produksi dilanjutkan **Kamis 10 Des**.
+- **Palapa digeser** dari Sel 8 Des ke **Rab 9 Des 17.00 WIB** atas permintaan user (5 jadwal di-update).
