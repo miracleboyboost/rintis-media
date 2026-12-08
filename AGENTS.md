@@ -83,7 +83,7 @@ Diperbarui: **7 Des 2026, 17.10 WIB**.
 
 **Langkah berikutnya:**
 1. Setelah tiap jadwal tayang, cek statusnya di Repliz. Kalau `error`, retry sekali. Kalau kena limit 5 jam, lanjutkan nanti.
-2. Tawarkan topik #08. Daftar ide yang belum dipakai ada di KISAHDARIBUMI.md, bagian "Ide baru 5 Des". Tunggu user memilih.
+2. Kamis 10 Des: lanjutkan #08 Jakarta tenggelam dari `kisahdaribumi/08-jakarta-tenggelam/RISET.md`. Cek angka, tulis naskah, kirim ke user, dan tunggu "acc".
 
 ## 5. Alur produksi satu video (ringkas)
 
