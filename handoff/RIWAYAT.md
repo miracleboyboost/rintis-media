@@ -102,3 +102,6 @@ Tidak ada #05; nomor dilompati.
 - User mengirim video contoh gaya kota dan memutuskan #08 diuji dengan gaya itu: pita krem dihapus, orang tetap real, pencahayaan boleh siang.
 - Topik #08 dipilih: **Jakarta tenggelam**. Kuota terbatas, jadi produksi dilanjutkan **Kamis 10 Des**.
 - **Palapa digeser** dari Sel 8 Des ke **Rab 9 Des 17.00 WIB** atas permintaan user (5 jadwal di-update).
+
+### 9 Des
+- 17.00 WIB: **#03 Palapa tayang di 5 platform**, semua `success`. Semua video yang sudah jadi kini sudah tayang. Berikutnya #08 Jakarta tenggelam (Kamis).

@@ -82,7 +82,7 @@ Tempel file ini ke AI/akun baru. Semua bahan ada di repo GitHub publik
 | #06 Seulawah RI-001 | Min 6 Des, 06.00 WIB | TAYANG di 5 platform (semua success) |
 | #07 Istiqlal | Min 6 Des, 17.00 WIB | TAYANG di 5 platform (semua success) |
 | #04 Gimli Glider | Sen 7 Des, 17.00 WIB | TAYANG di 4 platform (tanpa YouTube), semua success |
-| #03 Palapa | **Rab 9 Des, 17.00 WIB** (digeser dari Sel 8 Des atas permintaan user) | terjadwal, 5 platform |
+| #03 Palapa | **Rab 9 Des, 17.00 WIB** (digeser dari Sel 8 Des atas permintaan user) | TAYANG di 5 platform, semua success |
 | #08 Jakarta tenggelam | belum dijadwalkan | produksi mulai Kamis 10 Des, gaya kota baru |
 
 ID jadwal tiap video ada di `kisahdaribumi/<nn-slug>/POSTING.md`.

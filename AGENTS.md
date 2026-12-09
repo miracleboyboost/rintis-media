@@ -5,7 +5,7 @@ channel video pendek **"Kisah dari Bumi"**. File ini adalah titik masuk. Baca
 seluruhnya dulu, lalu buka file lain sesuai urutan di bawah. Jangan minta user
 menjelaskan dari awal; semua yang pernah terjadi ada di repo ini.
 
-Diperbarui: **7 Des 2026, 17.10 WIB**.
+Diperbarui: **9 Des 2026, 17.10 WIB**.
 
 ## 1. Urutan baca (wajib)
 
@@ -66,7 +66,7 @@ Diperbarui: **7 Des 2026, 17.10 WIB**.
 | #06 | Seulawah RI-001 | **Tayang** 6 Des 06.00 WIB di 5 platform (semua `success`) |
 | #07 | Masjid Istiqlal | **Tayang** 6 Des 17.00 WIB di 5 platform (semua `success`) |
 | #04 | Gimli Glider | **Tayang** 7 Des 17.00 WIB di 4 platform, semua `success`. YouTube Shorts menyusul jam 18.07 WIB atas permintaan user (jadwal `6b169296faaba3c3deee1c52`) |
-| #03 | Palapa | Terjadwal **Rab 9 Des 17.00 WIB** (5 platform; digeser dari Sel 8 Des atas permintaan user) |
+| #03 | Palapa | **Tayang** Rab 9 Des 17.00 WIB di 5 platform, semua `success` (digeser dari Sel 8 Des atas permintaan user) |
 | #08 | Jakarta tenggelam | Dipilih user 8 Des. Produksi mulai **Kamis 10 Des** (kuota). Catatan riset: `kisahdaribumi/08-jakarta-tenggelam/RISET.md` |
 
 - Kredit ElevenLabs per 6 Des: terpakai 10.476 dari 30.931, **sisa 20.455 karakter** (paket starter, bulanan). Naskah satu video ±100–170 kata, jadi sisa kredit cukup untuk banyak video lagi.
