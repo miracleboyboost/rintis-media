@@ -65,6 +65,10 @@ def reset(opts, fps=24):
         sc.cycles.max_bounces = 6
         sc.cycles.transparent_max_bounces = 24
         sc.cycles.sample_clamp_indirect = 3.0
+        # speed: keep BVH, textures and shaders on the GPU between frames (scene is rebuilt only where it moves)
+        sc.render.use_persistent_data = True
+        sc.cycles.use_adaptive_sampling = True
+        sc.cycles.adaptive_threshold = 0.02
     else:
         names = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
         sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in names else "BLENDER_EEVEE"
