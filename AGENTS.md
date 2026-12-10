@@ -69,6 +69,7 @@ Diperbarui: **9 Des 2026, 17.10 WIB**.
 | #04 | Gimli Glider | **Tayang** 7 Des 17.00 WIB di 4 platform, semua `success`. YouTube Shorts menyusul jam 18.07 WIB atas permintaan user (jadwal `6b169296faaba3c3deee1c52`) |
 | #03 | Palapa | **Tayang** Rab 9 Des 17.00 WIB di 5 platform, semua `success` (digeser dari Sel 8 Des atas permintaan user) |
 | #08 | Jakarta tenggelam | **Dijadwalkan Jum 11 Des 06.00 WIB** di 5 platform (ID di POSTING.md). Video jadi 10 Des, dicek user: "gpapa, nggak perlu diedit". File: `kisahdaribumi/08-jakarta-tenggelam/kisahdaribumi_08_jakarta.mp4`, thumbnail `thumb_08_jakarta.jpg`. Kode: `colab/jakarta/`, `handoff/arsip/08-jakarta/`. Catatan user: transisi kepotong di detik 5–6, 9–10, 21–22, 34–35 → aturan 44 untuk video berikutnya |
+| #09 | N250 Gatotkaca | **Video jadi 11 Des, menunggu dicek user** (belum dijadwalkan). File: `kisahdaribumi/09-n250-gatotkaca/kisahdaribumi_09_n250.mp4`, thumbnail `thumb_09_n250.jpg`. Kode: `colab/n250/`, `handoff/arsip/09-n250/`. Render Colab L4 ±7 jam (pakai `use_persistent_data`). Highlight shot dikompres `curves 1/0.84` agar lolos aturan 42 |
 
 - Kredit ElevenLabs per 6 Des: terpakai 10.476 dari 30.931, **sisa 20.455 karakter** (paket starter, bulanan). Naskah satu video ±100–170 kata, jadi sisa kredit cukup untuk banyak video lagi.
 - Thumbnail custom YouTube belum bisa dipasang karena channel belum diverifikasi nomor HP di youtube.com/verify. Videonya sendiri aman.
