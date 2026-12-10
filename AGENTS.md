@@ -42,6 +42,7 @@ Diperbarui: **9 Des 2026, 17.10 WIB**.
 - **Tokoh yang disebut di narasi WAJIB tampil** sebagai figur manusia proporsional dengan pakaian sesuai zaman.
 
 **Cerita**
+- **Transisi antar adegan WAJIB smooth, tidak boleh kepotong (teguran user 10 Des, #08).** Kamera zoom masuk/mundur menyambung, perubahan waktu terjadi di dalam adegan (misalnya air surut/naik), lokasi info tetap di tempat cerita. Detail: STANDAR_VIDEO.md aturan 44.
 - **Ending tidak boleh berhenti mendadak.** Setelah kalimat callback ke hook, beri penutup sekitar 3–5 detik: kalimat yang "mengendap", kamera mundur pelan, musik memudar.
 - Tanpa kuis (default sejak #06). Ajakan komentar cukup di caption.
 - Semua angka dan klaim dicek ke sumber sebelum masuk naskah.
@@ -67,7 +68,7 @@ Diperbarui: **9 Des 2026, 17.10 WIB**.
 | #07 | Masjid Istiqlal | **Tayang** 6 Des 17.00 WIB di 5 platform (semua `success`) |
 | #04 | Gimli Glider | **Tayang** 7 Des 17.00 WIB di 4 platform, semua `success`. YouTube Shorts menyusul jam 18.07 WIB atas permintaan user (jadwal `6b169296faaba3c3deee1c52`) |
 | #03 | Palapa | **Tayang** Rab 9 Des 17.00 WIB di 5 platform, semua `success` (digeser dari Sel 8 Des atas permintaan user) |
-| #08 | Jakarta tenggelam | Dipilih user 8 Des. Produksi mulai **Kamis 10 Des** (kuota). Catatan riset: `kisahdaribumi/08-jakarta-tenggelam/RISET.md` |
+| #08 | Jakarta tenggelam | **Video jadi 10 Des**, dicek user: "gpapa, nggak perlu diedit". File: `kisahdaribumi/08-jakarta-tenggelam/kisahdaribumi_08_jakarta.mp4`, thumbnail `thumb_08_jakarta.jpg`. Kode: `colab/jakarta/`, `handoff/arsip/08-jakarta/`. Catatan user: transisi kepotong di detik 5–6, 9–10, 21–22, 34–35 → aturan 44 untuk video berikutnya |
 
 - Kredit ElevenLabs per 6 Des: terpakai 10.476 dari 30.931, **sisa 20.455 karakter** (paket starter, bulanan). Naskah satu video ±100–170 kata, jadi sisa kredit cukup untuk banyak video lagi.
 - Thumbnail custom YouTube belum bisa dipasang karena channel belum diverifikasi nomor HP di youtube.com/verify. Videonya sendiri aman.

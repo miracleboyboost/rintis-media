@@ -76,3 +76,12 @@ Kejadian: adegan Drip (close-up dripstick di bawah sayap) dan Calc/Quiz (pesawat
     - Bandingkan tiap adegan dengan foto asli: "Kalau difoto sungguhan, apakah ada bentuk putih aneh seperti ini?"
     - Adegan yang pakai efek khusus (transparan, potongan, partikel) wajib dicek paling teliti.
 
+
+## Transisi antar adegan (teguran user 10 Des, #08 Jakarta: detik 5–6, 9–10, 21–22, 34–35 "kayak kepotong, jelek")
+44. DILARANG POTONG LANGSUNG (hard cut) antar adegan. Setiap perpindahan wajib nyambung di dalam 3D:
+    - Kamera bergerak terus: zoom masuk ke detail yang jadi adegan berikutnya, atau mundur/naik keluar ke gambaran besar. Akhir kamera adegan A = awal kamera adegan B (posisi, arah, lensa sama), jadi tidak terasa pindah.
+    - Perubahan waktu terjadi DI DALAM adegan, bukan dengan ganti gambar. Contoh: masa kini (terendam) ke masa lalu (kering) = air surut pelan sampai tanah kering terlihat; masa lalu ke sekarang = air naik pelan.
+    - Info/pengukuran ditaruh di lokasi cerita yang sama. Contoh #08: alat ukur air harusnya di dekat masjid itu, kamera turun ke situ, bukan tiba-tiba di tempat lain.
+    - Masuk ke bawah tanah/penampang: kamera turun dari rumah dekat lokasi cerita lalu menembus tanah (potongan tanah terbuka), bukan ganti gambar.
+    - Kalau satu adegan memang harus beda tempat, pakai gerak kamera yang menyambung (whip pan searah, atau zoom ke objek lalu keluar dari objek serupa), bukan cut.
+    - Saat merancang storyboard: tulis untuk tiap batas adegan "kamera dari ... ke ...". Batas tanpa rencana transisi = belum boleh dirender.
