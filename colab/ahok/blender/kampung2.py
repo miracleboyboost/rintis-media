@@ -126,8 +126,10 @@ def house(x, y, w, d, floors, rnd, face=-1, z=0.0, stilt=0.0, coll=None):
     return objs
 
 
-def row(x_edge, face, y0, y1, rnd, depth_rows=4, over=0.0, z=0.0, stilt=0.0):
-    """houses along a river bank: first row facing the river (face), more rows behind it. x_edge = bank line."""
+def row(x_edge, face, y0, y1, rnd, depth_rows=4, over=0.0, z=0.0, stilt=0.0, gaps=()):
+    """houses along a river bank: first row facing the river (face), more rows behind it. x_edge = bank line.
+    gaps: list of (row, ya, yb) left open. Returns [(row, y_center, [objects])]."""
+    out = []
     for r in range(depth_rows):
         y = y0
         while y < y1:
@@ -135,5 +137,8 @@ def row(x_edge, face, y0, y1, rnd, depth_rows=4, over=0.0, z=0.0, stilt=0.0):
             fl = rnd.choice((1, 2, 2, 2, 3, 3)) if r == 0 else rnd.choice((1, 2, 2, 3))
             xc = x_edge - face * (w / 2 + r * 7.25) + (face * over if r == 0 else 0)
             st = stilt if (r == 0 and over > 0) else 0.0
-            house(xc, y + d / 2, w, d - 0.15, fl, rnd, face=face, z=z, stilt=st)
+            if not any(gr == r and ya - d < y < yb for gr, ya, yb in gaps):
+                objs = house(xc, y + d / 2, w, d - 0.15, fl, rnd, face=face, z=z, stilt=st)
+                out.append((r, y + d / 2, xc, objs))
             y += d + rnd.uniform(0.0, 0.6)
+    return out

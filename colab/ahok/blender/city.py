@@ -103,16 +103,21 @@ def buildings(d, keep=None, name="bld"):
     """one mesh from the extruded footprints; keep(x, y) -> bool filters buildings by their first vertex."""
     v = d["b_v"]; loops = d["b_loops"]; st = d["b_start"]; ln = d["b_len"]; bid = d["b_id"]; roof = d["b_roof"]; bh = d["b_h"]
     if keep is not None:
-        nb = len(bh)
         first = v[loops[st[roof == 1]]]  # roof face first vertex per building (order = building order)
-        ok = np.array([keep(x, y) for x, y, _ in first])
+        try:
+            ok = np.asarray(keep(first[:, 0], first[:, 1]), bool)       # vectorised keep(xs, ys)
+            assert ok.shape == (len(first),)
+        except Exception:
+            ok = np.array([keep(x, y) for x, y, _ in first])
         fmask = ok[bid]
         st, ln, bid, roof = st[fmask], ln[fmask], bid[fmask], roof[fmask]
-        idx = np.concatenate([np.arange(s, s + l) for s, l in zip(st, ln)]) if len(st) else np.zeros(0, np.int32)
+        nl = int(ln.sum())
+        idx = np.repeat(st - np.concatenate([[0], np.cumsum(ln)[:-1]]), ln) + np.arange(nl)
         lp = loops[idx]
         used, inv = np.unique(lp, return_inverse=True)
         v = v[used]; loops = inv.astype(np.int32)
         st = np.concatenate([[0], np.cumsum(ln)[:-1]]).astype(np.int32)
+        del idx, lp, used, inv
     me = bpy.data.meshes.new(name)
     me.vertices.add(len(v)); me.vertices.foreach_set("co", v.ravel())
     me.loops.add(len(loops)); me.loops.foreach_set("vertex_index", loops)
