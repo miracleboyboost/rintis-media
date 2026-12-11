@@ -298,3 +298,16 @@ Semua angka WAJIB dicek ke sumber sebelum naskah. Target porsi Blender ±40–50
   - Caption 1 baris, kata kunci kuning.
   - Orang tetap real.
   - User menganggap gaya contoh itu juga "nyata". Glow boleh asal berwarna dan tipis di objek utama, TIDAK boleh jadi kabut putih.
+
+## Ide baru (diusulkan 11 Des, setelah #09 N250; tunggu user pilih)
+Indonesia (cocok gaya #08/#09: Blender, kamera drone, info di 3D):
+1. Jembatan Ampera, Palembang (1965): bagian tengahnya dulu bisa diangkat supaya kapal lewat. Sekitar 1970 berhenti diangkat, bandul pemberatnya kemudian diturunkan.
+2. Emas di puncak Monas: sebagian besar sumbangan saudagar Aceh Teuku Markam (lanjutan Seulawah).
+3. Kereta rel gigi Ambarawa–Bedono: lokomotif uap bergigi untuk mendaki tanjakan curam, salah satu yang tersisa di dunia.
+4. Jam Gadang, Bukittinggi: mesinnya sejenis Big Ben, angka 4 ditulis IIII.
+5. Tugu Khatulistiwa Pontianak: hari ketika bayanganmu hilang (kulminasi Maret & September).
+Dunia:
+6. Gedung Citicorp 1978: pertanyaan mahasiswa membongkar cacat desain, dilas diam-diam tiap malam.
+7. Kiruna, Swedia: satu kota dipindah (gereja diangkut utuh) karena tambang di bawahnya.
+8. Terowongan Channel 1990: dua tim menggali dari Inggris & Prancis, bertemu meleset cuma ±35 cm.
+Semua angka WAJIB dicek ke sumber sebelum naskah.
