@@ -19,12 +19,16 @@ RANGES = {"A": (0, 449), "B": (450, 935), "C": (936, 1404), "D": (1405, 1666), "
 sc = C.reset(o)
 sc.cycles.max_bounces = 4
 sc.render.motion_blur_shutter = 0.25
+if o.get("mblur") == "0":
+    sc.render.use_motion_blur = False; sc.render.use_persistent_data = False
 import world10 as W
 
 cam = W.build()
 if SHOT == "ISTANA":
     W.istana_photo(o)
     sys.exit(0)
+if o.get("norender"):
+    bpy.context.view_layer.update(); print("built ok", flush=True); sys.exit(0)
 F0, F1 = RANGES[SHOT]
 sc.frame_start, sc.frame_end = F0, F1
 C.render(o, f"shot_{SHOT}", F0, F1)

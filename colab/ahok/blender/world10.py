@@ -111,7 +111,12 @@ def world_light():
         sun.rotation_quaternion = (-dd).to_track_quat("-Z", "Y"); sun.keyframe_insert("rotation_quaternion", frame=f)
         sun.data.energy = energy; sun.data.keyframe_insert("energy", frame=f)
         sun.data.color = col; sun.data.keyframe_insert("color", frame=f)
-    sun_at(T["p9"] + 20, max(el_d, 40), 130, 3.6, (1, 0.97, 0.92))
+    # the sun swings only while the camera is high over the city, so each set's section/front is lit:
+    # Kampung Pulo section faces az ~252, Waduk/pump from the south, Balai Kota culvert faces north (az ~90)
+    W_ = (1, 0.97, 0.92)
+    for f, el, az in ((0, 52, 235), (935, 52, 235), (1000, 58, 200), (1430, 58, 200), (1470, 55, 95), (1680, 55, 95),
+                      (1730, 52, 150), (T["p9"] + 20, 50, 150)):
+        sun_at(f, el, az, 3.6, W_)
     sun_at(T["p9"] + 200, max(min(el_g, 25), 10), 250, 3.0, (1.0, 0.78, 0.52))
     return sun
 
@@ -152,19 +157,21 @@ def build_city():
         z = np.load(os.path.join(DATA, fn)); d.update({k: z[k] for k in z.files})
     rnd = np.random.default_rng(4)
     gm = pbr("ground", "dirty_concrete", scale=30.0, tint=(0.62, 0.58, 0.52), macro=0.35)
-    g = J.mesh_obj("ground", [(-60000, -60000, -0.2), (60000, -60000, -0.2), (60000, 60000, -0.2), (-60000, 60000, -0.2)], [(0, 1, 2, 3)], gm)
+    g = J.box("ground", (0, 0, -1.2), (120000, 120000, 2.0), gm)   # a slab (manifold) so the boolean holes really open
     # holes where the sets open the ground (Ciliwung trench + reveal pit, culvert pit at Balai Kota)
     cut = []
     for org, th, (x0, x1, y0, y1) in ((KP, KP_T, (-72, 72, -125, 0)), (KP, KP_T, (-12.3, 12.3, -1, 172)), (BK, BK_T, (-46, 46, -14, 0.0))):
         cx, cy, _ = to_world(org, th, (x0 + x1) / 2, (y0 + y1) / 2)
-        cut.append(J.box("cut", (cx, cy, -0.2), (x1 - x0, y1 - y0, 2.0), None, th))
+        cut.append(J.box("cut", (cx, cy, -1.2), (x1 - x0, y1 - y0, 4.0), None, th))
     J.boolean_diff(g, cut)
     asph = pbr("asphalt", "asphalt_02", scale=12.0, tint=(0.55, 0.55, 0.55), macro=0.2)
     tri_masked("road_minor", d["road_minor_v"], d["road_minor_f"], 0.05, asph)
     tri_masked("road_major", d["road_major_v"], d["road_major_f"], 0.1, asph)
     grass = pbr("grass", "aerial_grass_rock", scale=25.0, tint=(0.58, 0.82, 0.46), macro=0.3)
     tri_masked("green", d["green_v"], d["green_f"], 0.15, grass)
-    tri_masked("water", d["water_v"], d["water_f"], 0.2, city.water_mat((66, 60, 42), 0.04, 1.5, "river"))
+    rv = city.water_mat((66, 60, 42), 0.04, 1.5, "river")
+    rv.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.4    # no sun glint (rule 42)
+    tri_masked("water", d["water_v"], d["water_f"], 0.2, rv)
     sea = city.water_mat((34, 50, 56), 0.05, 0.6, "sea")
     sea.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.32
     city.tri_mesh("sea", d["sea_v"], d["sea_f"], 0.0, sea)
@@ -248,9 +255,9 @@ def flood_domes(d, cam):
     ci = N.new("GeometryNodeObjectInfo"); ci.inputs["Object"].default_value = cam
     pos = N.new("GeometryNodeInputPosition")
     dist = N.new("ShaderNodeVectorMath"); dist.operation = "DISTANCE"; L.new(pos.outputs[0], dist.inputs[0]); L.new(ci.outputs["Location"], dist.inputs[1])
-    mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 0.0125; L.new(dist.outputs["Value"], mul.inputs[0])
+    mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 0.0095; L.new(dist.outputs["Value"], mul.inputs[0])
     mx = N.new("ShaderNodeMath"); mx.operation = "MAXIMUM"; mx.inputs[1].default_value = 0.55; L.new(mul.outputs[0], mx.inputs[0])
-    mn = N.new("ShaderNodeMath"); mn.operation = "MINIMUM"; mn.inputs[1].default_value = 24.0; L.new(mx.outputs[0], mn.inputs[0])
+    mn = N.new("ShaderNodeMath"); mn.operation = "MINIMUM"; mn.inputs[1].default_value = 16.0; L.new(mx.outputs[0], mn.inputs[0])
     st = N.new("GeometryNodeInputSceneTime")
     na = N.new("GeometryNodeInputNamedAttribute"); na.data_type = "FLOAT"; na.inputs["Name"].default_value = "kill"
     sub = N.new("ShaderNodeMath"); sub.operation = "SUBTRACT"; L.new(na.outputs["Attribute"], sub.inputs[0]); L.new(st.outputs["Frame"], sub.inputs[1])
@@ -274,6 +281,19 @@ def flood_domes(d, cam):
 
 # ---------------------------------------------------------------- people
 def person(name, kind, loc, rz, rnd=None, **kw):
+    """build at the origin, lower the arms from the A-pose (relax_arms measures in world space), then place."""
+    import mh_human as H
+    before = set(bpy.data.objects)
+    arm, parts = _person(name, kind, (0, 0, 0), 0.0, rnd, **kw)
+    for ob in set(bpy.data.objects) - before:      # hijab / skirt shells are loose objects: attach them to the body
+        if ob.parent is None and ob is not arm:
+            ob.parent = arm
+    H.relax_arms(arm)
+    arm.location = loc; arm.rotation_euler = (0, 0, rz)
+    return arm, parts
+
+
+def _person(name, kind, loc, rz, rnd=None, **kw):
     import mh_human as H
     rnd = rnd or random.Random(hash(name) & 0xffff)
     if kind == "ahok":   # 2012, age 46: Chinese-Indonesian, short black side-parted hair, white long-sleeve shirt, dark trousers
@@ -327,7 +347,7 @@ def extrude_xz(name, poly, y0, y1, mat):
 
 def cable_curves(name, paths, r, mat):
     cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "3D"
-    cu.bevel_depth = r; cu.bevel_resolution = 2
+    cu.bevel_depth = r; cu.bevel_resolution = 1; cu.resolution_u = 3
     for pts in paths:
         sp = cu.splines.new("NURBS"); sp.points.add(len(pts) - 1)
         for i, p in enumerate(pts):
@@ -385,8 +405,8 @@ def set_kampung_pulo():
     def xl(z):
         return -8.0 + (-z) * 0.5
     ZB = -24.0
-    layers = [("topsoil", 0.0, -1.8, "excavated_soil_wall", (0.80, 0.66, 0.50)), ("clay", -1.8, -9.0, "brown_mud_dry", (0.62, 0.56, 0.48)),
-              ("sand", -9.0, -15.0, "excavated_soil_wall", (0.92, 0.80, 0.60)), ("clay2", -15.0, ZB, "brown_mud_dry", (0.55, 0.50, 0.44))]
+    layers = [("topsoil", 0.0, -1.8, "excavated_soil_wall", (0.80, 0.66, 0.50)), ("clay", -1.8, -9.0, "brown_mud_dry", (0.46, 0.40, 0.34)),
+              ("sand", -9.0, -15.0, "excavated_soil_wall", (1.05, 0.92, 0.66)), ("clay2", -15.0, ZB, "brown_mud_dry", (0.40, 0.36, 0.32))]
     mats = {nm: pbr("L_" + nm, tex, scale=4.0, tint=tint, macro=0.25, box=True) for nm, _, _, tex, tint in layers}
     wedges = []
     yard = pbr("yard", "dirty_concrete", scale=5.0, tint=(0.62, 0.58, 0.52), macro=0.3)
@@ -441,7 +461,7 @@ def set_kampung_pulo():
             for o in objs:
                 o.parent = chunk
         # concrete landing where Ahok stands (gap in rows 0-1, left bank)
-        J.box("landing", (-14.5, 15.0, 0.06), (13.0, 18.0, 0.08), J.flat("landing", (120, 116, 108), 0.8))
+        J.box("landing", (-13.0, 15.0, 0.06), (9.0, 16.0, 0.08), pbr("landing", "concrete_floor_02", scale=2.0, tint=(0.55, 0.53, 0.50), macro=0.4))
         # inspection road + turap (concrete sheet-pile wall) on both banks
         insp = pbr("insp", "asphalt_02", scale=4.0, tint=(0.5, 0.5, 0.5), macro=0.2)
         roads = [J.box("insp_road", (sgn * 15.5, L1 / 2, -0.4), (7.0, L1, 0.1), insp) for sgn in (-1, 1)]
@@ -523,17 +543,13 @@ def river_water_mat():
         return bpy.data.materials["riverwater"]
     wat = bpy.data.materials.new("riverwater"); wat.use_nodes = True
     N, Ln = wat.node_tree.nodes, wat.node_tree.links
-    b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.3
-    try:
-        b.inputs["Specular IOR Level"].default_value = 0.08
-    except Exception:
-        pass
+    b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.12
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.9; nz.inputs["Detail"].default_value = 8
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.08; Ln.new(nz.outputs["Fac"], bp.inputs["Height"]); Ln.new(bp.outputs["Normal"], b.inputs["Normal"])
     gr = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ"); Ln.new(gr.outputs["Object"], sp.inputs[0])
     mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -3.0; mr.inputs["From Max"].default_value = -1.2
     Ln.new(sp.outputs["Z"], mr.inputs["Value"])
-    rp = N.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (*J.lin((58, 48, 32)), 1); rp.color_ramp.elements[1].color = (*J.lin((104, 88, 58)), 1)
+    rp = N.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (*J.lin((70, 60, 42)), 1); rp.color_ramp.elements[1].color = (*J.lin((122, 104, 74)), 1)
     Ln.new(mr.outputs["Result"], rp.inputs["Fac"])
     Ln.new(rp.outputs["Color"], b.inputs["Base Color"])
     return wat
@@ -761,8 +777,8 @@ def set_balai_kota():
         paths = []
         for i in range(520):
             y = rnd.uniform(0.08, 1.12); z = ci_z0 + 0.05 + 1.08 * rnd.random() ** 0.45
-            pts = []; x = -X + rnd.uniform(-1, 1)
-            while x < X:
+            pts = []; x = -14 + rnd.uniform(-1, 1)
+            while x < 14:
                 pts.append((x, min(1.15, max(0.05, y + rnd.uniform(-0.25, 0.25))), min(ci_z1 - 0.04, max(ci_z0 + 0.03, z + rnd.uniform(-0.22, 0.22)))))
                 x += rnd.uniform(0.6, 1.6)
             paths.append(pts)
@@ -828,7 +844,7 @@ def set_balai_kota():
         for k in range(-180, 181):
             J.box("bar", (k * 0.25, 4.7, 1.1), (0.03, 0.03, 1.4), fence)
         J.box("fence_top", (0, 4.7, 1.8), (90, 0.05, 0.05), fence)
-        lawn = pbr("lawn", "grass_path_2", scale=4.0, tint=(0.8, 0.9, 0.7), macro=0.2)
+        lawn = pbr("lawn", "grass_path_2", scale=4.0, tint=(0.55, 0.78, 0.45), macro=0.2)
         J.box("lawn", (0, 30, -0.04), (90, 52, 0.05), lawn)
         J.box("yard_road", (0, by - 9, -0.02), (10, 4, 0.05), asph)
         from env_ph import gltf_collection, instance
@@ -899,14 +915,14 @@ def camera_path(cam, tgt):
         (1450, (-3000, 6200, 1400), (-600, 1500, 0), 24),
         (1490, bk(0, -260, 420), bk(0, 10, 0), 24),
         (1520, bk(8.0, -9.0, 3.2), bk(9.0, 3.6, 0.4), 24),
-        (1545, bk(1.0, -8.0, 1.9), bk(1.0, 6.0, 0.6), 20),
-        (1660, bk(1.2, -8.6, 2.2), bk(1.0, 6.0, 0.5), 20),
+        (1548, bk(1.0, -4.6, 1.25), bk(1.0, 6.0, -0.35), 18),
+        (1655, bk(1.3, -5.4, 1.45), bk(1.0, 6.0, -0.3), 18),
         (1720, OPEN[0], OPEN[1], 24),
         (1860, (-300, -2200, 1900), (300, 1500, 0), 24),
-        (1935, (3500, -5200, 2200), CM + (0,), 24),
-        (1990, cm(-130, -170, 45), cm(0, 0, 2), 26),
-        (2036, cm(-90, -120, 26), cm(0, 0, 1.5), 26),
-        (2090, (5200, -5600, 1400), (1500, -400, 0), 24),
+        (1935, (10400, -10300, 1500), CM + (0,), 24),
+        (1990, cm(170, -190, 80), cm(0, 0, 2), 26),
+        (2036, cm(120, -140, 58), cm(0, 0, 1.5), 26),
+        (2090, (7600, -7200, 1300), (1500, -400, 0), 24),
         (2175, OPEN[0], OPEN[1], 24),
         (NF - 1, (-280, -1300, 830), (40, 760, 0), 24),
     ]
@@ -928,13 +944,26 @@ def build(shot=None):
     tgt = bpy.data.objects.new("CamTarget", None); J.link(tgt)
     tc = cam.constraints.new("TRACK_TO"); tc.target = tgt; tc.track_axis = "TRACK_NEGATIVE_Z"; tc.up_axis = "UP_Y"
     camera_path(cam, tgt)
-    d = build_city()
-    flood_domes(d, cam)
-    set_kampung_pulo()
-    set_waduk()
-    set_pump()
-    set_balai_kota()
-    set_cipinang()
+    def mem(tag):
+        try:
+            rss = int(open("/proc/self/status").read().split("VmRSS:")[1].split()[0]) / 1e6
+            print(f"MEM {tag}: {rss:.1f} GB", flush=True)
+        except Exception:
+            pass
+    d = build_city(); mem("city")
+    flood_domes(d, cam); del d; mem("domes")
+    only = os.environ.get("W10_SETS")          # local tests: build only the sets in view, e.g. W10_SETS=kp,bk
+    want = lambda k: not only or k in only.split(",")
+    if want("kp"):
+        set_kampung_pulo(); mem("kp")
+    if want("waduk"):
+        set_waduk(); mem("waduk")
+    if want("pump"):
+        set_pump(); mem("pump")
+    if want("bk"):
+        set_balai_kota(); mem("bk")
+    if want("cm"):
+        set_cipinang(); mem("cm")
     bpy.data.collections["treelib"].hide_render = True
     return cam
 
@@ -947,12 +976,50 @@ def istana_photo(o):
     bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=64, radius=420.0)
     me = bpy.data.meshes.new("ist_flood"); bm.to_mesh(me); bm.free()
     fl = J.link(bpy.data.objects.new("ist_flood", me)); fl.data.materials.append(m)
-    fl.location = (IST[0] - 150, IST[1] + 260, 0.55)
+    fl.location = (IST[0], IST[1] - 30, 0.5)
     cam = bpy.data.objects["Cam"]
     cam.animation_data_clear(); cam.data.animation_data_clear()
     cam.constraints.clear()
-    cp = mathutils.Vector((IST[0] + 40, IST[1] + 150, 1.55)); tg = mathutils.Vector((IST[0] - 60, IST[1] + 20, 2.0))
+    # Istana Merdeka (faces south onto Jl. Medan Merdeka Utara): white front, six-column portico with pediment
+    bld = bpy.data.objects.get("bld")
+    if bld:
+        bm = bmesh.new(); bm.from_mesh(bld.data); bm.faces.ensure_lookup_table()
+        dead = [f for f in bm.faces if (f.calc_center_median().xy - mathutils.Vector(IST)).length < 75]
+        bmesh.ops.delete(bm, geom=dead, context="FACES"); bm.to_mesh(bld.data); bm.free()
+    wall = J.flat("ist_wall", (204, 200, 190), 0.6); win = J.flat("ist_win", (40, 46, 50), 0.2)
+    fy = IST[1] - 18.0; x0 = IST[0]
+    J.box("ist_body", (x0, fy + 10, 5.5), (58, 20, 11), wall)
+    J.box("ist_cornice", (x0, fy + 10, 11.2), (59, 21, 0.5), wall)
+    for k in range(-12, 13):
+        if abs(k) > 3:
+            for zz in (2.5, 7.2):
+                J.box("ist_w", (x0 + k * 2.2, fy - 0.03, zz), (1.1, 0.08, 2.4), win)
+    J.box("ist_porch", (x0, fy - 5, 0.6), (20, 10, 1.2), wall)
+    for k in range(6):
+        J.cyl("ist_col", (x0 - 7.5 + 3.0 * k, fy - 9.0, 6.0), 0.5, 9.6, wall, 24)
+    J.box("ist_ent", (x0, fy - 5, 11.3), (20.5, 10.5, 1.2), wall)
+    bm = bmesh.new()
+    a_ = [bm.verts.new((x0 + sx * 10.3, fy - 10.2, 11.9)) for sx in (-1, 1)]; t_ = bm.verts.new((x0, fy - 10.2, 15.0))
+    b_ = [bm.verts.new((x0 + sx * 10.3, fy + 0.2, 11.9)) for sx in (-1, 1)]; u_ = bm.verts.new((x0, fy + 0.2, 15.0))
+    bm.faces.new((a_[0], a_[1], t_)); bm.faces.new((b_[1], b_[0], u_)); bm.faces.new((a_[0], t_, u_, b_[0])); bm.faces.new((t_, a_[1], b_[1], u_))
+    me2 = bpy.data.meshes.new("ist_ped"); bm.to_mesh(me2); bm.free()
+    J.link(bpy.data.objects.new("ist_ped", me2)).data.materials.append(wall)
+    J.box("ist_roof", (x0, fy + 10, 12.6), (56, 18, 1.6), J.flat("ist_roofm", (70, 66, 62), 0.7))
+    J.box("ist_door", (x0, fy - 0.05, 2.8), (2.6, 0.1, 4.2), J.flat("ist_doorm", (70, 50, 34), 0.5))
+    J.box("ist_lawn", (x0, fy - 30, 0.12), (120, 40, 0.06), J.flat("ist_grass", (70, 96, 50), 0.9))
+    fence = J.flat("ist_fence", (30, 32, 30), 0.4, metal=0.5)
+    for k in range(-240, 241):
+        J.box("ist_bar", (x0 + k * 0.25, fy - 50, 1.2), (0.03, 0.03, 2.2), fence)
+    J.box("ist_ftop", (x0, fy - 50, 2.3), (120, 0.05, 0.05), fence)
+    J.cyl("ist_pole", (x0, fy - 32, 9.0), 0.08, 18.0, J.flat("ist_polem", (180, 178, 170), 0.4), 12)
+    J.box("ist_flag_r", (x0 + 1.6, fy - 32, 16.9), (3.0, 0.02, 1.0), J.flat("flag_red", (176, 24, 28), 0.7))
+    J.box("ist_flag_w", (x0 + 1.6, fy - 32, 15.9), (3.0, 0.02, 1.0), J.flat("flag_white", (206, 204, 198), 0.7))
+    cp = mathutils.Vector((x0 + 14.0, fy - 88.0, 2.6)); tg = mathutils.Vector((x0 - 2.0, fy, 6.5))
     cam.location = cp; cam.rotation_euler = (tg - cp).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = 26
+    for t in [o for o in bpy.data.objects if o.name.startswith("trees") and o.type == "MESH"]:   # no canopy right at the lens
+        bm = bmesh.new(); bm.from_mesh(t.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if (mathutils.Vector((v.co.x, v.co.y)) - cp.xy).length < 150], context="VERTS")
+        bm.to_mesh(t.data); bm.free()
     sc.frame_set(1200)
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 720, 1560, 100
     sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 92
