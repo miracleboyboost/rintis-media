@@ -85,3 +85,11 @@ Kejadian: adegan Drip (close-up dripstick di bawah sayap) dan Calc/Quiz (pesawat
     - Masuk ke bawah tanah/penampang: kamera turun dari rumah dekat lokasi cerita lalu menembus tanah (potongan tanah terbuka), bukan ganti gambar.
     - Kalau satu adegan memang harus beda tempat, pakai gerak kamera yang menyambung (whip pan searah, atau zoom ke objek lalu keluar dari objek serupa), bukan cut.
     - Saat merancang storyboard: tulis untuk tiap batas adegan "kamera dari ... ke ...". Batas tanpa rencana transisi = belum boleh dirender.
+    - TAMBAHAN 11 Des (teguran #09 detik 1:18 dan 1:24, plus video contoh user "kita bedah" ekskavator, handoff/referensi_gaya/contoh_ekskavator_contactsheet.jpg):
+      - DILARANG pakai langit kosong / blur sebagai jembatan transisi. Di #09 kamera mendongak ke langit, warna langit ganti (cerah ke mendung), lalu menunduk ke truk: terasa "menghilang", bukan nyambung.
+      - Setiap transisi wajib punya OBJEK JANGKAR yang kelihatan di awal dan akhir gerak (pesawat, truk, dokumen, drum). Kamera tidak pernah lepas dari objek.
+      - "Ikuti bendanya": kamera menempel pada benda yang bergerak/mengalir ke adegan berikutnya (contoh: oli dari pompa lewat selang ke tabung; di #09 seharusnya truk keluar dari hangar yang sama lalu diikuti sampai museum).
+      - Satu panggung sebanyak mungkin: cerita sejarah lintas tempat ditaruh di satu dunia (hangar/bandara yang sama), lompatan waktu ditunjukkan di dalamnya (cahaya berubah pelan, benda muncul/pergi).
+      - Info/diagram ditaruh DI PERMUKAAN benda di dunia itu (contoh: ilustrasi suntikan di tutup drum biru; kamera zoom ke tutup drum, lalu mundur lagi). Tokoh di tempat lain bisa lewat layar TV/koran/foto berbingkai di dalam adegan: kamera zoom masuk ke layar.
+      - Whip/blur hanya ±0,3–0,5 dtk dan hanya antara dua sudut pandang di tempat yang SAMA. Langit/HDRI tidak boleh berubah selama whip.
+      - Ending kembali ke komposisi pembuka (video loop mulus).
