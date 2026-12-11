@@ -114,7 +114,7 @@ def world_light():
     # the sun swings only while the camera is high over the city, so each set's section/front is lit:
     # Kampung Pulo section faces az ~252, Waduk/pump from the south, Balai Kota culvert faces north (az ~90)
     W_ = (1, 0.97, 0.92)
-    for f, el, az in ((0, 52, 235), (935, 52, 235), (1000, 58, 200), (1430, 58, 200), (1470, 55, 95), (1680, 55, 95),
+    for f, el, az in ((0, 52, 235), (935, 52, 235), (1000, 58, 200), (1430, 58, 200), (1470, 30, 92), (1680, 30, 92),
                       (1730, 52, 150), (T["p9"] + 20, 50, 150)):
         sun_at(f, el, az, 3.6, W_)
     sun_at(T["p9"] + 200, max(min(el_g, 25), 10), 250, 3.0, (1.0, 0.78, 0.52))
@@ -160,7 +160,7 @@ def build_city():
     g = J.box("ground", (0, 0, -1.2), (120000, 120000, 2.0), gm)   # a slab (manifold) so the boolean holes really open
     # holes where the sets open the ground (Ciliwung trench + reveal pit, culvert pit at Balai Kota)
     cut = []
-    for org, th, (x0, x1, y0, y1) in ((KP, KP_T, (-72, 72, -125, 0)), (KP, KP_T, (-12.3, 12.3, -1, 172)), (BK, BK_T, (-46, 46, -14, 0.0))):
+    for org, th, (x0, x1, y0, y1) in ((KP, KP_T, (-70, 70, -120, 170)), (BK, BK_T, (-45, 45, -13, 4.0))):   # = the sets' own ground
         cx, cy, _ = to_world(org, th, (x0 + x1) / 2, (y0 + y1) / 2)
         cut.append(J.box("cut", (cx, cy, -1.2), (x1 - x0, y1 - y0, 4.0), None, th))
     J.boolean_diff(g, cut)
@@ -700,7 +700,7 @@ def set_pump():
         arm, _ = person("operator", "operator", (11.2, -5.7, 0.2), face(0, 1))
         import people as P
         phone_c = (11.25, -5.30, 1.32)
-        P.reach(arm, "R", (phone_c[0] + 0.05, phone_c[1] - 0.02, phone_c[2] - 0.04)); P.reach(arm, "L", (phone_c[0] - 0.06, phone_c[1] - 0.02, phone_c[2] - 0.05))
+        P.reach(arm, "R", (phone_c[0] + 0.045, phone_c[1] - 0.075, phone_c[2] - 0.075)); P.reach(arm, "L", (phone_c[0] - 0.045, phone_c[1] - 0.075, phone_c[2] - 0.075))
         P.look(arm, yaw=0, pitch=-28)
         ph = J.box("phone", phone_c, (0.078, 0.008, 0.16), J.flat("phone_body", (20, 20, 22), 0.3))
         ph.rotation_euler = (math.radians(-55), 0, 0)
@@ -773,7 +773,7 @@ def set_balai_kota():
         J.box("lid", (0.4, 2.6, 0.02), (1.0, 0.8, 0.08), conc, 0.3)
         # curbside drain inlet (got) where two workers scoop sludge
         J.box("got_grate", (9.0, 3.75, 0.0), (1.2, 0.4, 0.04), J.flat("grate", (40, 40, 40), 0.5, metal=0.5))
-        cab = J.flat("cable", (22, 22, 24), 0.45); cab2 = J.flat("cable2", (48, 48, 50), 0.5)
+        cab = J.flat("cable", (46, 46, 48), 0.4); cab2 = J.flat("cable2", (78, 76, 72), 0.45)
         paths = []
         for i in range(520):
             y = rnd.uniform(0.08, 1.12); z = ci_z0 + 0.05 + 1.08 * rnd.random() ** 0.45
@@ -907,8 +907,8 @@ def camera_path(cam, tgt):
         (1140, pc(0, -24, 4.5), pc(0, 0, 3.5), 24),
         (1185, pc(1.5, -6.5, 3.6), pc(0, 3, 2.4), 22),
         (1235, pc(10.0, -7.6, 2.0), pc(11.25, -5.3, 1.3), 30),
-        (1262, pc(11.45, -5.62, 1.66), pc(11.25, -5.30, 1.32), 35),
-        (1300, pc(11.45, -5.58, 1.62), pc(11.25, -5.30, 1.32), 35),
+        (1262, pc(11.25, -5.48, 1.57), pc(11.25, -5.30, 1.32), 35),
+        (1300, pc(11.25, -5.415, 1.485), pc(11.25, -5.30, 1.32), 44),
         (1335, pc(7.0, -7.8, 3.0), pc(0, 3, 2.5), 22),
         (1395, pc(1.0, -7.0, 3.2), pc(0, 3, 2.5), 22),
         (1425, pc(0, -12, 4.0), pc(0, -60, 2.0), 22),
