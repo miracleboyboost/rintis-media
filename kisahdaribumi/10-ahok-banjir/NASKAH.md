@@ -37,14 +37,22 @@ Panggung tetap: **maket 3D Jakarta dari udara** (Monas di tengah, Ciliwung, Wadu
 
 Tokoh yang disebut wajib tampil: Ahok (figur proporsional, kemeja putih dinas, celana gelap). Pasukan oranye (seragam oranye PPSU). Warga bantaran.
 
-## Sumber fakta (cek ulang sebelum TTS)
-- 2.200 titik (2012, saat Ahok wagub) → 80: klaim Ahok/Pemprov, Merdeka "Ahok: Titik banjir tinggal 80" (Feb 2017); Tempo EN "Ahok Dismisses Claim of City Flood Mitigation Plan a Failure"; The Jakarta Post 20 Feb 2017 (normalisasi Ciliwung).
-- "Dari 2000-an jadi 480, dari 480 jadi 80": Tirto "Ahok sebut opini Anies soal banjir hanya untuk kampanye"; JPNN (2016: 480 titik rawan banjir, data Dinas SDA/BPBD).
-- Data Pemprov lain: 486 lokasi genangan (Jan–Jun 2015) → 185 (Jan–Jun 2016) (Berita Jakarta; Kompas 23 Des 2016, Plt Gub Sumarsono). → Angka di naskah ditulis "menurut Pemprov DKI".
-- Indikator RW tergenang TIDAK konsisten turun (599 RW Jan 2013, 702 RW Feb 2015, 460 RW 2016; Kompas 2019, Tirto) → jangan klaim "banjir turun 96%", cukup "titik banjir".
-- Titik tersisa Feb 2017 di lokasi yang belum dinormalisasi (Cipinang Melayu, Bukit Duri disebut Ahok; Jakarta Post: Manggarai, Kampung Melayu, Bidara Cina).
-- Kampung Pulo: penggusuran Agustus 2015, warga ke Rusunawa Jatinegara Barat, sempat bentrok (Liputan6).
-- Ahok wagub 15 Okt 2012, gubernur 19 Nov 2014, nonaktif Mei 2017.
-- Listrik pompa Pluit diputus 9 Feb 2015, air sampai kawasan Istana/Thamrin, Ahok minta listrik pompa tidak dipadamkan (Kompas, Merdeka, Liputan6 9–10 Feb 2015).
-- Kulit kabel di gorong-gorong Medan Merdeka Selatan (Feb–Mar 2016; Tempo, Detik).
-- Pasukan oranye (PPSU) dibentuk 2015 (Pergub 169/2015), 40–70 orang per kelurahan.
+## Sumber fakta (dicek 11 Des)
+- 2.200 titik (2012) → ±480 (2016) → 80 (Feb 2017), klaim Ahok di Balai Kota 20 Feb 2017:
+  https://www.merdeka.com/jakarta/ahok-titik-banjir-tinggal-80.html ·
+  https://www.jpnn.com/news/berkat-ahok-anies-cuma-dihadang-80-titik-banjir ·
+  https://en.tempo.co/read/848585/ahok-dismisses-claim-of-city-flood-mitigation-plan-a-failure ·
+  https://tirto.id/banjir-era-anies-dan-ahok-btp-apa-bedanya-eqcu ("dari 2000-an jadi 480, dari 480 jadi 80")
+- Data Pemprov (Plt Gub Sumarsono, Des 2016): 486 lokasi (2015) → 185 (Jan–Jun 2016) → 80 (Jul 2016):
+  https://megapolitan.kompas.com/read/2016/12/23/23141551/titik.banjir.jakarta.berkurang.plt.gubernur.puji.jokowi.dan.ahok ·
+  https://m.beritajakarta.id/en/read/19292/Flood%20Handling%20in%20Jakarta%20Is%20Optimal
+- Indikator RW tergenang TIDAK konsisten turun (599 RW 2013, 702 RW Feb 2015, 460 RW 2016):
+  https://megapolitan.kompas.com/read/2019/05/03/11461641/anies-sebut-banjir-era-ahok-lebih-parah-ini-data-bpbd?page=all
+  → di naskah cukup "titik banjir, menurut Pemprov DKI", bukan "banjir turun 96%".
+- Normalisasi Ciliwung, relokasi ke rusun, titik tersisa di lokasi yang belum dinormalisasi:
+  https://www.thejakartapost.com/news/2017/02/20/ahok-credits-ciliwung-river-normalization-project-for-reducing-floods-across-jakarta
+- Waduk Pluit dikeruk sejak 2013, warga ke Rusun Muara Baru/Marunda; listrik pompa Pluit dipadamkan 9 Feb 2015 → air ke kawasan Istana; kulit kabel di gorong-gorong Medan Merdeka Selatan 2016: lihat daftar sumber di `../09-pompa-pluit/NASKAH.md`.
+- Pasukan oranye (PPSU) dibentuk 2015, 40–70 orang per kelurahan, >19.000 orang (2017):
+  https://kumparan.com/kumparannews/ahok-banggakan-6-pasukannya-di-pemprov-dki
+- Masa jabatan: wagub Okt 2012, gubernur 19 Nov 2014, sampai Mei 2017.
+- Rencana tambah 39 waduk (tidak dipakai di naskah): https://www.cnnindonesia.com/kursipanasdki1/20161129165836-516-176112/atasi-banjir-ahok-janji-tambah-39-waduk-di-jakarta
