@@ -1,10 +1,10 @@
-# Kisah dari Bumi #10: Ahok dan 2.200 titik banjir (v1, menunggu acc user)
+# Kisah dari Bumi #10: Ahok dan 2.200 titik banjir (versi A/B, menunggu user pilih + acc)
 
 Topik dari user 11 Des: "cerita Ahok mengurangi kebanjiran, dari pertama menjabat ada berapa titik sampai akhir jabatannya berapa titik, caranya penanggulangannya".
 Menggantikan draf `09-pompa-pluit` (isinya dipakai sebagai salah satu bagian).
 Gaya: #08/#09 (layar penuh, caption 1 baris kuning, pill putih) + ATURAN 44 versi 11 Des: satu panggung tetap, objek jangkar, kamera ikut bendanya, tanpa langit kosong.
 
-## Naskah (±160 kata, ±75 detik)
+## Versi A: pendek (171 kata, ±90 detik; awalnya diperkirakan 75 dtk, dikoreksi pakai tempo #09: 170 kata ≈ 92 dtk)
 
 1. Tahun 2012, Jakarta punya sekitar dua ribu dua ratus titik banjir. Lima tahun kemudian, menurut Pemprov DKI, tinggal delapan puluh.
 2. Waktu itu, Basuki Tjahaja Purnama, atau Ahok, baru jadi wakil gubernur. Akhir 2014, dia naik jadi gubernur.
@@ -17,6 +17,23 @@ Gaya: #08/#09 (layar penuh, caption 1 baris kuning, pill putih) + ATURAN 44 vers
 9. Sisanya, ada di tempat yang sungainya belum dinormalisasi, seperti Cipinang Melayu.
 10. Banjir Jakarta belum hilang. Tapi dari dua ribu dua ratus, jadi delapan puluh.
 (penutup ±4 dtk: kamera mundur pelan dari peta titik merah yang tinggal sedikit ke Jakarta senja, musik memudar)
+
+## Versi B: panjang (231 kata, ±125 detik) — tambah banjir 2013, penyebab, peran Jokowi/pusat, kontroversi
+
+1. 17 Januari 2013. Tanggul di Latuharhary jebol, dan air masuk sampai Bundaran HI.
+2. Waktu itu, menurut Pemprov DKI, Jakarta punya sekitar dua ribu dua ratus titik banjir. Empat tahun kemudian, tinggal delapan puluh.
+3. Gubernurnya saat itu Jokowi. Wakilnya, Basuki Tjahaja Purnama, atau Ahok. Akhir 2014, Ahok naik jadi gubernur.
+4. Kenapa Jakarta gampang banjir? Kota ini dilintasi tiga belas sungai. Sebagian wilayahnya lebih rendah dari laut, dan tanahnya terus turun. Salurannya tersumbat sampah.
+5. Mulai dari sungai. Bantaran Ciliwung penuh rumah, dasarnya dangkal. Pemerintah pusat mengeruk dan memasang turap beton. Pemprov menyiapkan lahannya: warga bantaran dipindah ke rusun.
+6. Tidak semua mau pindah. Penggusuran Kampung Pulo tahun 2015 sempat bentrok, dan warga Bukit Duri menggugat ke pengadilan.
+7. Lalu waduk. Waduk Pluit yang dipenuhi rumah dikeruk, jadi penampung air lagi.
+8. Di utara yang lebih rendah dari laut, air harus dipompa. Pompa Pluit bisa membuang sekitar lima puluh ribu liter per detik.
+9. Februari 2015, listrik pompa itu dipadamkan, dan air naik sampai dekat Istana. Ahok pun minta: listrik pompa jangan dimatikan.
+10. Lalu sampah. Tahun 2015 dibentuk pasukan oranye, yang tiap hari membersihkan got di setiap kelurahan. Dari gorong-gorong depan Balai Kota, mereka pernah menarik berton-ton kulit kabel.
+11. Hasilnya, tahun 2016 titik banjir tinggal sekitar empat ratus delapan puluh. Februari 2017, delapan puluh.
+12. Sisanya, ada di tempat yang sungainya belum dinormalisasi, seperti Cipinang Melayu.
+13. Banjir Jakarta belum hilang. Tapi dari dua ribu dua ratus, jadi delapan puluh.
+(penutup ±4 dtk sama seperti versi A)
 
 ## Panggung & transisi (aturan 44, 11 Des)
 
