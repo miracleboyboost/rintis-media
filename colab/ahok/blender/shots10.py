@@ -17,10 +17,19 @@ o = C.args()
 SHOT = o.get("shot", "A")
 RANGES = {"A": (0, 449), "B": (450, 935), "C": (936, 1404), "D": (1405, 1666), "E": (1667, 2039), "F": (2040, 2279)}
 sc = C.reset(o)
-sc.cycles.max_bounces = 4
-sc.render.motion_blur_shutter = 0.25
+# speed (11 Des: first Colab estimate was far too long): no motion blur, fewer bounces, adaptive sampling
+sc.render.use_motion_blur = False
+sc.cycles.max_bounces = 3
+sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transmission_bounces = 2
+sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
+sc.cycles.adaptive_threshold = 0.05; sc.cycles.adaptive_min_samples = 8
+sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 1
 if o.get("mblur") == "0":
-    sc.render.use_motion_blur = False; sc.render.use_persistent_data = False
+    sc.render.use_persistent_data = False
+# each shot builds only the sets the camera can see in it (the real map fills the rest, no holes)
+SETS = {"A": "kp", "B": "kp", "C": "kp,waduk,pump", "D": "pump,bk", "E": "bk,cm", "F": "cm", "ISTANA": "cm"}
+if "W10_SETS" not in os.environ and SHOT in SETS:
+    os.environ["W10_SETS"] = SETS[SHOT]
 import world10 as W
 
 cam = W.build()

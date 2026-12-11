@@ -122,14 +122,21 @@ def world_light():
 
 
 # ---------------------------------------------------------------- city from the real map
-def footprint_masks():
-    """rectangles (in each set's local frame) where map buildings/roads are replaced by the hand-built sets."""
-    return [(KP, KP_T, (-110, 72, -125, 172)), (BK, BK_T, (-46, 46, -14, 75)), (PC, 0.0, (-40, 40, -40, 30))]
+def built(k):
+    only = os.environ.get("W10_SETS")          # each shot builds only the sets it can see (render speed)
+    return not only or k in only.split(",")
 
 
-def in_masks(x, y):
+def footprint_masks(all_=False):
+    """rectangles (in each set's local frame) where map buildings/roads are replaced by the hand-built sets.
+    Only for sets that are built in this shot; elsewhere the real map stays (no holes)."""
+    m = [("kp", (KP, KP_T, (-110, 72, -125, 172))), ("bk", (BK, BK_T, (-46, 46, -14, 75))), ("pump", (PC, 0.0, (-40, 40, -40, 30)))]
+    return [v for k, v in m if all_ or built(k)]
+
+
+def in_masks(x, y, all_=False):
     x = np.asarray(x); y = np.asarray(y); m = np.zeros(x.shape, bool)
-    for org, th, (x0, x1, y0, y1) in footprint_masks():
+    for org, th, (x0, x1, y0, y1) in footprint_masks(all_):
         c, s = math.cos(-th), math.sin(-th)
         lx = (x - org[0]) * c - (y - org[1]) * s; ly = (x - org[0]) * s + (y - org[1]) * c
         m |= (lx > x0) & (lx < x1) & (ly > y0) & (ly < y1)
@@ -160,7 +167,7 @@ def build_city():
     g = J.box("ground", (0, 0, -1.2), (120000, 120000, 2.0), gm)   # a slab (manifold) so the boolean holes really open
     # holes where the sets open the ground (Ciliwung trench + reveal pit, culvert pit at Balai Kota)
     cut = []
-    for org, th, (x0, x1, y0, y1) in ((KP, KP_T, (-70, 70, -120, 170)), (BK, BK_T, (-45, 45, -13, 4.0))):   # = the sets' own ground
+    for org, th, (x0, x1, y0, y1) in [r for k, r in (("kp", (KP, KP_T, (-70, 70, -120, 170))), ("bk", (BK, BK_T, (-45, 45, -13, 4.0)))) if built(k)]:
         cx, cy, _ = to_world(org, th, (x0 + x1) / 2, (y0 + y1) / 2)
         cut.append(J.box("cut", (cx, cy, -1.2), (x1 - x0, y1 - y0, 4.0), None, th))
     J.boolean_diff(g, cut)
@@ -213,7 +220,7 @@ def flood_domes(d, cam):
     cy = v[f].mean(1)
     wgt = np.clip(0.4 + (cy[:, 1] + 6000) / 9000.0, 0.25, 2.2)
     p = sample_tris(v, f, 5200, rnd, wgt)
-    bad = in_masks(p[:, 0], p[:, 1]) | (np.hypot(p[:, 0], p[:, 1]) < 160) | (np.hypot(p[:, 0] - IST[0], p[:, 1] - IST[1]) < 250)
+    bad = in_masks(p[:, 0], p[:, 1], all_=True) | (np.hypot(p[:, 0], p[:, 1]) < 160) | (np.hypot(p[:, 0] - IST[0], p[:, 1] - IST[1]) < 250)
     for org in (KP, BK, PC):
         bad |= np.hypot(p[:, 0] - org[0], p[:, 1] - org[1]) < 320
     p = p[~bad]
@@ -952,8 +959,7 @@ def build(shot=None):
             pass
     d = build_city(); mem("city")
     flood_domes(d, cam); del d; mem("domes")
-    only = os.environ.get("W10_SETS")          # local tests: build only the sets in view, e.g. W10_SETS=kp,bk
-    want = lambda k: not only or k in only.split(",")
+    want = built
     if want("kp"):
         set_kampung_pulo(); mem("kp")
     if want("waduk"):
@@ -965,6 +971,10 @@ def build(shot=None):
     if want("cm"):
         set_cipinang(); mem("cm")
     bpy.data.collections["treelib"].hide_render = True
+    for ob in bpy.data.objects:                 # people/hijab smoothing: level 1 is enough at these distances
+        for md in ob.modifiers:
+            if md.type == "SUBSURF" and md.render_levels > 1:
+                md.render_levels = 1
     return cam
 
 
