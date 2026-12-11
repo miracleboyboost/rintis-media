@@ -1,7 +1,7 @@
 # Kisah dari Bumi #09: N250 Gatotkaca
 
 - **File:** kisahdaribumi_09_n250.mp4 (1080×1920, 24 fps, 95,6 dtk, 80 MB, −15 LUFS), thumbnail thumb_09_n250.jpg
-- **Status:** DIJADWALKAN (disetujui user 11 Des) Sabtu 12 Des 2026, 06.00 WIB (2026-12-11T23:00Z) lewat Repliz. isAiGenerated false.
+- **Status:** DIJADWALKAN (disetujui user 11 Des) Sabtu 12 Des 2026, **17.00 WIB** (2026-12-12T10:00Z) lewat Repliz, digeser dari 06.00 atas permintaan user 12 Des. isAiGenerated false.
 
 | Platform | ID jadwal |
 |---|---|
