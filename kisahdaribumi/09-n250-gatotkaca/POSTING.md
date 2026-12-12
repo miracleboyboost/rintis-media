@@ -1,15 +1,15 @@
 # Kisah dari Bumi #09: N250 Gatotkaca
 
 - **File:** kisahdaribumi_09_n250.mp4 (1080×1920, 24 fps, 95,6 dtk, 80 MB, −15 LUFS), thumbnail thumb_09_n250.jpg
-- **Status:** DIJADWALKAN (disetujui user 11 Des) Sabtu 12 Des 2026, **17.00 WIB** (2026-12-12T10:00Z) lewat Repliz, digeser dari 06.00 atas permintaan user 12 Des. isAiGenerated false.
+- **Status:** **TAYANG** Sabtu 12 Des 2026, 17.00 WIB di 5 platform, semua `success` (digeser dari 06.00 atas permintaan user).
 
-| Platform | ID jadwal |
-|---|---|
-| TikTok | 6b1b1e9b8560abdbee8617b1 |
-| FB reel | 6b1b1e9c8560abdbee8617d3 |
-| IG (share ke feed) | 6b1b1e9d63782be239675fa8 |
-| Threads (tanpa hashtag) | 6b1b1e9d789ed846cfe68df0 |
-| YouTube Shorts | 6b1b1e9e789ed846cfe68e30 |
+| Platform | ID jadwal | Link |
+|---|---|---|
+| TikTok | 6b1b1e9b8560abdbee8617b1 | https://www.tiktok.com/@kisahdaribumi/video/7718355231951670546 |
+| FB reel | 6b1b1e9c8560abdbee8617d3 | https://www.facebook.com/1438151139386793_122108759721569198 |
+| IG (share ke feed) | 6b1b1e9d63782be239675fa8 | https://www.instagram.com/reel/Dg2Cqe6soyJ/ |
+| Threads (tanpa hashtag) | 6b1b1e9d789ed846cfe68df0 | https://www.threads.com/@kisahdaribumi/post/Dg2CmkdBzVP |
+| YouTube Shorts | 6b1b1e9e789ed846cfe68e30 | https://www.youtube.com/watch?v=8CojF4Qnycs |
 
 - **Media:** raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/09-n250-gatotkaca/{kisahdaribumi_09_n250.mp4, thumb_09_n250.jpg}
 
