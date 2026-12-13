@@ -1,15 +1,15 @@
 # Kisah dari Bumi #10: Ahok & 2.200 titik banjir
 
 - **File:** kisahdaribumi_10_ahok.mp4 (1080×1920, 24 fps, 95 dtk, 88 MB, −15 LUFS), thumbnail thumb_10_ahok.jpg
-- **Status:** **DIJADWALKAN** Minggu 13 Des 2026, 09.18 WIB di 5 platform (user minta upload sekarang). Thumbnail ikut (`customThumbnail: true`).
+- **Status:** **TAYANG** Minggu 13 Des 2026, 09.18 WIB di 5 platform, semua `success` (user minta upload sekarang). Thumbnail ikut (`customThumbnail: true`).
 
 | Platform | ID jadwal | Link |
 |---|---|---|
-| TikTok | 6b1dfe7c2c413a15877c6b52 | |
-| FB reel | 6b1dfe7d345df16d4404445a | |
-| IG (share ke feed) | 6b1dfe7e345df16d440444a8 | |
-| Threads (tanpa hashtag) | 6b1dfe7e345df16d440444e7 | |
-| YouTube Shorts | 6b1dfe7f345df16d44044525 | |
+| TikTok | 6b1dfe7c2c413a15877c6b52 | https://www.tiktok.com/@kisahdaribumi/video/7718607187743952135 |
+| FB reel | 6b1dfe7d345df16d4404445a | https://www.facebook.com/1438151139386793_122109094551569198 |
+| IG (share ke feed) | 6b1dfe7e345df16d440444a8 | https://www.instagram.com/reel/Dg3ycodB8UZ/ |
+| Threads (tanpa hashtag) | 6b1dfe7e345df16d440444e7 | https://www.threads.com/@kisahdaribumi/post/Dg3ya1RhMPz |
+| YouTube Shorts | 6b1dfe7f345df16d44044525 | https://www.youtube.com/watch?v=yQFvRLYH2NI |
 - **Media:** raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/10-ahok-banjir/{kisahdaribumi_10_ahok.mp4, thumb_10_ahok.jpg}
 
 ## Judul YouTube
