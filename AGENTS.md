@@ -109,6 +109,7 @@ Diperbarui: **9 Des 2026, 17.10 WIB**.
     Contoh kode: `handoff/istiqlal07/video/src/Thumbs.tsx`. Hasil contoh: `kisahdaribumi/thumbnail_youtube/`.
 11. **Kirim ke user:** video, thumbnail, dan caption. Tunggu setuju.
 12. **Jadwalkan di Repliz:** 17.00 WIB, `isAiGenerated: false`, caption pendek (1 hook, 1 ajakan komentar, 3 hashtag; Threads tanpa hashtag; YouTube boleh 1 baris kredit).
+    - **Thumbnail WAJIB ikut di setiap upload (perintah user 13 Des):** di `medias[0]` isi `thumbnail` = URL GitHub raw `thumb_NN_*.jpg` dan `customThumbnail: true`, di semua 5 platform. Setelah tayang, cek apakah thumbnail terpasang; YouTube bisa menolak sampai channel diverifikasi nomor HP.
 
 Contoh lengkap yang paling baru:
 - Kode Blender: `colab/istiqlal/`
