@@ -1,7 +1,7 @@
 # Kisah dari Bumi #10: Ahok & 2.200 titik banjir
 
 - **File:** kisahdaribumi_10_ahok.mp4 (1080×1920, 24 fps, 95 dtk, 88 MB, −15 LUFS), thumbnail thumb_10_ahok.jpg
-- **Status:** **DIJADWALKAN** Minggu 13 Des 2026, 09.15 WIB di 5 platform (user minta upload sekarang). Thumbnail ikut (`customThumbnail: true`).
+- **Status:** **DIJADWALKAN** Minggu 13 Des 2026, 09.18 WIB di 5 platform (user minta upload sekarang). Thumbnail ikut (`customThumbnail: true`).
 
 | Platform | ID jadwal | Link |
 |---|---|---|

@@ -56,6 +56,7 @@ Standar kualitas 3D: ikuti /home/user/STANDAR_VIDEO.md (anti kedip, objek utuh, 
 
 ## Naskah (feedback user Centralia #01)
 - Naskah v1 Centralia (277 kata, 2:20) dinilai "jelek, kepanjangan, bertele-tele". Target: ±100–130 kata (45–70 dtk), kalimat pendek & padat, tiap kalimat bawa fakta/momen baru, tanpa deskripsi pengisi (mis. "ada gereja, sekolah, toko"), tanpa angka berderet. Kirim naskah ke user dulu sebelum TTS.
+- **Feedback user #10 Ahok (13 Des): "kurang klimaks".** Naskah wajib berstruktur MASALAH → PENANGANAN → SOLUSI/HASIL dengan klimaks. Jangan cuma menceritakan kejadiannya (banjir) lalu daftar tindakan datar ("sungai dikeruk", dst). Tiap masalah harus jelas dulu (kenapa terjadi, seberapa parah, siapa terdampak), lalu penanganannya menjawab masalah itu satu per satu, ada ketegangan/hambatan (penolakan, kegagalan, momen kritis), dan puncaknya bukti hasil yang terasa (angka/momen ujian). Cek naskah sebelum dikirim: apakah penonton merasa masalahnya genting dan solusinya memuaskan?
 
 ## Status
 - #01 Centralia: DIBATALKAN user (cerita & suara lama jelek), tidak diupload. Suara v4 disetujui. Cari ide baru.
