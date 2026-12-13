@@ -1,0 +1,23 @@
+# #11 Woyla 1981: riset fakta (13 Des 2026)
+
+| Fakta | Dipakai di naskah | Sumber | Catatan |
+|---|---|---|---|
+| 28 Mar 1981, DC-9 "Woyla" PK-GNJ, Garuda 206, Kemayoran 08.00 → Palembang (Talang Betutu) → Medan (Polonia) | ya | Kompas 28/3/2016, Wikipedia EN/ID | |
+| Dibajak ±10.10 WIB setelah lepas landas dari Palembang | ya ("pukul sepuluh pagi") | Kompas | |
+| 48 penumpang + 5 awak | ya | Wikipedia infobox, Kompas Tren | satu sumber sebut 57 penumpang; mayoritas 48 |
+| 5 pembajak, Komando Jihad, pimpinan Imran bin Muhammad Zein | 5 ya, nama tidak | Wikipedia, Kompas Tren | satu sumber sebut 6 |
+| Isi bahan bakar di Penang ±4 jam, lalu ke Don Mueang Bangkok | ya | Kompas Tren 2021 | |
+| Tuntutan: bebaskan 80 tahanan, tebusan US$1,5 juta | ya | Historia, Kompas Tren | sebagian sumber 84 tahanan |
+| Thailand awalnya menolak operasi militer asing; PM Prem memberi izin 30 Mar | ya | Kompasiana (UPN), iNews | |
+| Operasi dipimpin Benny Moerdani; komandan lapangan Letkol Sintong Panjaitan; pasukan Kopassandha | ya | Liputan6, Wikipedia | |
+| Latihan di hangar Garuda Kemayoran pada DC-9, 29 Mar | ya | museumkopassus.com | |
+| Tiba di Bangkok dini hari 30 Mar | tersirat | museumkopassus.com | pesawat DC-10 hanya 1 blog → tidak disebut |
+| Penyerbuan 31 Mar ±02.40 waktu setempat | ya | museumkopassus.com, Kompas | Wikipedia EN tanggal beda; mayoritas 31 Mar dini hari |
+| Masuk pintu depan dan belakang bersamaan | ya | Kompas Tren 2022 | |
+| Selesai kurang dari 3 menit | ya | detikX, Viva (169 detik), Kompas | |
+| Semua penumpang selamat | ya | Kompas Tren, Wikipedia | |
+| Pilot Kapten Herman Rante tertembak, meninggal beberapa hari kemudian di Bangkok | ya | Wikipedia, sumber ID | |
+| Prajurit Achmad Kirang tertembak, meninggal di RS Bangkok | ya | Wikipedia, sumber ID | |
+| Nasib pembajak | "dilumpuhkan" saja | | jumlah tewas & nasib Imran beda antar sumber |
+
+Sumber: en.wikipedia.org/wiki/Garuda_Indonesian_Airways_Flight_206 · nasional.kompas.com/read/2016/03/28/08595961 · kompas.com/tren/read/2021/03/28/123000265 · kompas.com/tren/read/2022/03/28/140000265 · historia.id (tebusan 1,5 juta dolar) · museumkopassus.com/artikel/OPERASI PEMBEBASAN SANDERA PESAWAT · news.detik.com/detikx/d-3313187 · viva.co.id/militer/militer-indonesia/1299536 · inews.id HUT ke-75 TNI · kompasiana.com/ksmdefensiaupnvy/65880a7fde948f59a25d6422
