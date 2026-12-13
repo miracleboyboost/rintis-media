@@ -1,6 +1,6 @@
 # Kisah dari Bumi #10: Ahok & 2.200 titik banjir
 
-- **File:** kisahdaribumi_10_ahok.mp4 (1080×1920, 24 fps, 95 dtk, −15 LUFS), thumbnail thumb_10_ahok.jpg
+- **File:** kisahdaribumi_10_ahok.mp4 (1080×1920, 24 fps, 95 dtk, 88 MB, −15 LUFS), thumbnail thumb_10_ahok.jpg
 - **Status:** **MENUNGGU PERSETUJUAN USER.** Belum dijadwalkan.
 - **Media:** raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/10-ahok-banjir/{kisahdaribumi_10_ahok.mp4, thumb_10_ahok.jpg}
 

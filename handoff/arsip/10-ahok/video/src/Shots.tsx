@@ -89,7 +89,7 @@ export const Overlays: React.FC = () => (
     <Tracked name="waduk" text="Waduk Pluit" sub="DIKERUK, DIKEMBALIKAN JADI PENAMPUNG" at={40.8} out={45.4} dx={0} dy={-380} dot={K.cyan} />
     <Tracked name="pump" text="Rumah pompa Pluit" at={46.3} out={47.4} dx={0} dy={-300} dot={K.yellow} />
     <BigNum at={47.5} out={50.7} num="Feb 2015" sub="LISTRIK POMPA DIPADAMKAN" size={150} />
-    <Pill text="Air naik sampai dekat Istana" x={540} y={980} at={53.4} out={55.2} dx={0} dy={-560} dot={K.red} />
+    <Pill text="Air naik sampai dekat Istana" x={540} y={980} at={52.9} out={54.25} dx={0} dy={-560} dot={K.red} />
     <Pill text="Listrik pompa jangan dimatikan" sub="PERMINTAAN AHOK" x={540} y={900} at={55.4} out={58.3} dx={0} dy={-520} noLine dot={K.yellow} />
     <Pill text="Pasukan oranye" sub="PPSU · BERSIHKAN GOT TIAP HARI" x={540} y={1060} at={63.0} out={66.0} dx={0} dy={-600} noLine dot={K.orange} />
     <Tracked name="culvert" text="Berton-ton kulit kabel" sub="GORONG-GORONG DEPAN BALAI KOTA" at={66.3} out={69.2} dx={0} dy={-480} dot={K.orange} />
