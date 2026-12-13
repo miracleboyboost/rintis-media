@@ -19,4 +19,4 @@ YouTube: tambah 1 baris kredit "Data peta © OpenStreetMap contributors, Overtur
 - Perbaikan permanen untuk video berikutnya: clamp vektor dunia z di world_light dan sea_far kurang glossy, supaya cakrawala tidak melihat HDRI bagian bawah.
 
 ## Kredit
-Visual 3D buatan sendiri (Blender). Data peta © OpenStreetMap contributors, Overture Maps Foundation (ODbL). Angka titik banjir: Pemprov DKI Jakarta. Tokoh: MakeHuman (CC0). Tekstur dan langit: Poly Haven (CC0). Musik dan SFX: Mixkit. Narasi: ElevenLabs Senandika, eleven_v4.
+Visual 3D buatan sendiri (Blender). Data peta © OpenStreetMap contributors, Overture Maps Foundation (ODbL). Angka titik banjir: Pemprov DKI Jakarta. Tokoh: MakeHuman (CC0). Tekstur dan langit: Poly Haven (CC0). Musik dan SFX: Mixkit. Narasi: ElevenLabs Senandika, eleven_v4. Kredit ElevenLabs setelah video ini: sisa 18.053 dari 30.931.
