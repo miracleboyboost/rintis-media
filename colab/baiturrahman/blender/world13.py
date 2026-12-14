@@ -113,27 +113,20 @@ def to_col(objs, col):
 
 def pointed_arch(w, spring, apex, n=10):
     """2D outline (u, v) of a pointed (two-centred) arch, counter-clockwise from bottom-left. u across, v up."""
-    r = w * 0.75 if apex - spring < w * 0.75 else (apex - spring + (w / 2) ** 2 / max(apex - spring, 1e-3)) / 2
-    # two centres at height `spring`, offset so arcs meet at apex
-    rise = apex - spring
-    r = (rise ** 2 + (w / 2) ** 2) / w if rise > 0 else w / 2
-    cl = -w / 2 + r                 # centre of the left arc (u), radius r, starts at u=-w/2
-    cr = w / 2 - r
-    pts = [(-w / 2, 0.0)]
-    a1 = math.acos(max(-1, min(1, (0 - cl) / r)))   # angle where the left arc reaches u=0
-    for i in range(n + 1):                          # left arc: from angle pi down to a1 (centred at cr? no: left arc uses right centre)
-        pass
-    # left side of the arch is drawn by the circle centred on the RIGHT (cr), right side by the LEFT centre (cl)
-    pts = [(-w / 2, 0.0), (-w / 2, spring)]
-    aL0 = math.pi; aL1 = math.acos(max(-1, min(1, (0 - cr) / r)))
-    for i in range(1, n + 1):
-        a = aL0 + (aL1 - aL0) * i / n
+    rise = max(apex - spring, 1e-3)
+    r = max((rise ** 2 + (w / 2) ** 2) / w, w / 2 + 1e-4)
+    cl = -w / 2 + r                 # centre of the arc that starts at the left springing point
+    cr = w / 2 - r                  # centre of the arc that ends at the right springing point
+    pts = [(w / 2, 0.0), (w / 2, spring)]
+    a0 = 0.0; a1 = math.acos(max(-1, min(1, (0 - cr) / r)))
+    for i in range(1, n + 1):       # right side, going up to the apex
+        a = a0 + (a1 - a0) * i / n
         pts.append((cr + r * math.cos(a), spring + r * math.sin(a)))
-    aR0 = math.acos(max(-1, min(1, (0 - cl) / r))); aR1 = 0.0
-    for i in range(1, n + 1):
-        a = aR0 + (aR1 - aR0) * i / n
+    b0 = math.acos(max(-1, min(1, (0 - cl) / r))); b1 = math.pi
+    for i in range(1, n + 1):       # left side, coming down
+        a = b0 + (b1 - b0) * i / n
         pts.append((cl + r * math.cos(a), spring + r * math.sin(a)))
-    pts.append((w / 2, 0.0))
+    pts.append((-w / 2, 0.0))
     return pts
 
 

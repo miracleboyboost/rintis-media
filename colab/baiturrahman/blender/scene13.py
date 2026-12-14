@@ -69,9 +69,9 @@ def _muddy_yard():
 def sesudah(col, radius=420, tents=False, debris_yard=True):
     """after the wave: mosque standing with a silt line, ruins and mud all round."""
     _sun()
-    mq = W.mosque(col, waterline=WL)
+    mq = W.mosque(col, waterline=WL + 0.9)
     mq["tower_root"].rotation_euler = (math.radians(0.9), math.radians(2.6), 0)
-    W.courtyard(col, waterline=WL)
+    W.courtyard(col, waterline=WL + 0.9)
     _muddy_yard()
     W.hills(col)
     x0, x1, y0, y1 = W.FENCE
