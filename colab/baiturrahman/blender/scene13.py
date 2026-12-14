@@ -58,7 +58,7 @@ def pagi(col, people=None, city=True, radius=300, tower_tilt=0.0, hills=True):
 
 
 def _muddy_yard():
-    mud = P.mud_mat("yard_mud", wet=0.7)
+    mud = P.mud_mat("yard_mud", wet=0.4)
     for o in bpy.data.objects:
         if o.name.startswith(("yard_grass", "pool_walk", "path_ring", "tower_path", "gate_path")):
             o.data.materials.clear(); o.data.materials.append(mud)
@@ -76,12 +76,21 @@ def sesudah(col, radius=420, tents=False, debris_yard=True):
     W.hills(col)
     x0, x1, y0, y1 = W.FENCE
     P.aftermath(col, radius=radius, keep=[(x0 - 2, x1 + 2, y0 - 2, y1 + 2)])
-    P.fallen_trees(col, [(-16.5, -40), (16.5, -62), (-46, 2), (46, 16), (-60, -80), (36, -80)])
+    P.fallen_trees(col, [(-50, -20), (50, 16), (-62, -84), (40, -92)])
     rnd = random.Random(9)
-    W.palms(col, seed=4)
     if debris_yard:
         P.debris(col, 70, (x0 + 4, x1 - 4, y0 + 4, POR_FRONT - 6), seed=12, level=0.0, kinds=("plank", "sheet", "beam", "plank", "trunk"), z=0.08)
         P.debris(col, 26, (x0 + 4, x1 - 4, y0 + 2, y0 + 10), seed=13, level=0.0, kinds=("plank", "sheet", "car", "trunk"), z=0.1)
+        import env_ph as E
+        libs = P._M["wreck_libs"]
+        rr = random.Random(14)
+        k = 0
+        while k < 46:
+            x, y = rr.uniform(x0 + 4, x1 - 4), rr.uniform(y0 + 4, y1 - 4)
+            if (-33 < x < 33 and W.POR_Y - 6 < y < 22) or (abs(x) < 10 and -72 < y < -31):
+                continue
+            k += 1
+            W.to_col([E.instance(rr.choice(libs), (x, y, 0.02), rr.uniform(0, 6.28), rr.uniform(0.6, 1.0))], col)
     if tents:
         P.tents(col, (-60, 60, -95, -36), 26, seed=4)
     return mq
@@ -163,13 +172,13 @@ def shot_A(col, f0, f1, spec):
 
 def shot_B(col, f0, f1, spec):
     sesudah(col)
-    return _cam((20, -104, 2.6), (0, -22, 10.5), 26)
+    return _cam((16, -90, 2.6), (0, -22, 10.5), 26)
 
 
 def shot_C(col, f0, f1, spec):
     pagi(col, people=_people_ring(10, (-20, 20, -92, -30), 3))
     spec["proj"] = {"masjid": "0,0,30"}
-    return _cam((26, -136, 4.0), (0, -12, 12), 28)
+    return _cam((21, -95, 3.2), (0, -12, 12.5), 24)
 
 
 def shot_D(col, f0, f1, spec):
@@ -414,7 +423,7 @@ def shot_AC(col, f0, f1, spec):
 
 def shot_AD(col, f0, f1, spec):
     kini(col, radius=260, people=_people_ring(18, (-22, 22, -90, -32), 111))
-    return _cam((26, -136, 4.0), (0, -12, 12), 28)
+    return _cam((21, -95, 3.2), (0, -12, 12.5), 24)
 
 
 def shot_AE(col, f0, f1, spec):

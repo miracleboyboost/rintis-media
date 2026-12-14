@@ -291,11 +291,6 @@ def mosque(col, waterline=None, tower=True, today=False):
     # arch mouldings and column capitals
     for k in range(n):
         xx = x0 - 1.6 + (k + 0.5) * span
-        if abs(xx) < span * 0.6:
-            continue
-        add([prism(f"arcm{k}", pointed_arch(span * 0.62 + 0.5, 3.6, 6.05), 0.12, frame_x(xx, POR_Y - 0.04, PL - 0.01), T)])
-        cut = prism(f"arcmc{k}", pointed_arch(span * 0.62, 3.6, 5.7), 0.4, frame_x(xx, POR_Y - 0.04, PL - 0.02))
-        J.boolean_diff(out["all"][-1], [cut])
     for k in range(n + 1):
         xx = x0 - 1.6 + k * span
         add([J.box(f"cap{k}", (xx, POR_Y - 0.1, PL + 3.5), (span * 0.42, 0.3, 0.25), T),
@@ -305,11 +300,12 @@ def mosque(col, waterline=None, tower=True, today=False):
     add([J.box("porch_corn", (0, POR_Y - 0.25, PL + ah - 0.15), (x1 - x0 + 3.8, 0.5, 0.45), T)])
     add(parapet(x0 - 1.6, x1 + 1.6, POR_Y - 0.1, POR_Y - 0.1, PL + ah + 0.3, "x"))
     # portal: tall block with big arch, flanked by slim pinnacles
-    pw, ph = 10.0, 12.6
+    pw, ph = 9.0, 10.4
     portal = J.box("portal", (0, POR_Y + 0.2, PL + ph / 2), (pw, 1.8, ph), W)
-    J.boolean_diff(portal, [prism("pcut", pointed_arch(5.6, 5.2, 8.6), 3.0, frame_x(0, POR_Y + 0.2, PL - 0.01))])
-    add([portal, prism("pmould", pointed_arch(6.4, 5.2, 9.2), 0.12, frame_x(0, POR_Y - 0.74, PL - 0.01), T)])
-    J.boolean_diff(out["all"][-1], [prism("pmc", pointed_arch(5.6, 5.2, 8.6), 0.5, frame_x(0, POR_Y - 0.74, PL - 0.02))])
+    # stepped arch: a shallow wider recess, then the opening
+    J.boolean_diff(portal, [prism("pcut", pointed_arch(4.8, 4.6, 7.4), 3.0, frame_x(0, POR_Y + 0.2, PL - 0.01)),
+                            prism("prec", pointed_arch(6.2, 4.8, 8.4), 0.6, frame_x(0, POR_Y - 0.7, PL - 0.01))])
+    add([portal])
     add([J.box("portal_corn", (0, POR_Y + 0.2, PL + ph + 0.2), (pw + 0.8, 2.4, 0.4), T)])
     add(parapet(-pw / 2, pw / 2, POR_Y - 0.6, POR_Y - 0.6, PL + ph + 0.4, "x"))
     # wooden doors deep inside the portal + hall front wall doors behind the arcade
@@ -464,14 +460,12 @@ def palms(col, seed=4, dead=False):
     libs = [E.gltf_collection(a) for a in ("island_tree_01", "island_tree_02", "island_tree_03")]
     spots = []
     for side in (-1, 1):
-        for y in (-38, -50, -62, -88):
-            spots.append((side * 16.5, y))
-        for y in (-12, 2, 16, 30):
-            spots.append((side * 46, y))
-        spots += [(side * 60, -60), (side * 60, -80), (side * 36, -80)]
+        for y in (-20, -2, 16, 32):
+            spots.append((side * 50, y))
+        spots += [(side * 62, -58), (side * 62, -84), (side * 40, -92)]
     out = []
     for x, y in spots:
-        e = E.instance(rnd.choice(libs), (x + rnd.uniform(-1, 1), y + rnd.uniform(-1, 1), 0.0), rnd.uniform(0, 6.28), rnd.uniform(1.3, 1.7))
+        e = E.instance(rnd.choice(libs), (x + rnd.uniform(-1, 1), y + rnd.uniform(-1, 1), 0.0), rnd.uniform(0, 6.28), rnd.uniform(0.95, 1.2))
         if dead:
             e.rotation_euler = (rnd.uniform(0.9, 1.4), 0, rnd.uniform(0, 6.28))
         out.append(e)

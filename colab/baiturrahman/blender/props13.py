@@ -128,7 +128,7 @@ def _plank(rnd):
 
 
 def _sheet(rnd):
-    m = _M.get("sheet") or _M.setdefault("sheet", pbr("d_sheet", "rusty_corrugated_iron", scale=1.2, macro=0.3, box=True))
+    m = _M.get("sheet") or _M.setdefault("sheet", pbr("d_sheet", "rusty_corrugated_iron", scale=1.2, tint=(0.95, 1.25, 1.55), macro=0.3, box=True))
     o = J.box("deb_sheet", (0, 0, 0), (rnd.uniform(1.8, 3.0), rnd.uniform(0.8, 1.0), 0.02), m)
     return o
 
@@ -215,7 +215,10 @@ def drifting_house(col, x, y, rnd, f0, f1, level, drift=(-2.0, 0.4), tilt=0.25, 
 
 # ------------------------------------------------------------------ aftermath
 def mud_mat(name="mud", wet=0.5):
-    m = pbr(name, "brown_mud_02", scale=3.0, tint=(0.62, 0.55, 0.46), macro=0.45)
+    if wet > 0.6:
+        m = pbr(name, "brown_mud_02", scale=3.0, tint=(1.0, 0.88, 0.70), macro=0.45)
+    else:
+        m = pbr(name, "brown_mud_dry", scale=3.0, tint=(0.80, 0.76, 0.70), macro=0.45)
     b = m.node_tree.nodes["Principled BSDF"]
     try:
         b.inputs["Roughness"].default_value = 0.6 - 0.3 * wet
@@ -224,67 +227,77 @@ def mud_mat(name="mud", wet=0.5):
     return m
 
 
-def aftermath(col, seed=2, radius=420.0, keep=()):
-    """flattened city: mud over everything, broken wall stubs, rubble heaps, debris mats, a few concrete shells,
-    fallen trees, a stranded boat. keep: list of (x0,x1,y0,y1) left clear (mosque grounds)."""
+def _debris_cluster(name, seed, size=10.0, n=40):
+    """one excluded collection of wreckage lying on the ground (planks, sheets, beams, a wall stub, a heap) for instancing."""
+    rnd = random.Random(seed)
+    c = bpy.data.collections.new(name); bpy.context.scene.collection.children.link(c)
+    rub = _M.get("rub") or _M.setdefault("rub", pbr("rubble_m", "rubble", scale=2.0, tint=(0.58, 0.52, 0.44), macro=0.4))
+    o = []
+    for k in range(n):
+        dob = rnd.choice((_plank, _plank, _sheet, _sheet, _beam, _plank))(rnd)
+        r = rnd.uniform(0, size / 2) ** 0.8 * (size / 2) ** 0.2
+        a = rnd.uniform(0, 6.283)
+        dob.location = (r * math.cos(a), r * math.sin(a), 0.08 + rnd.uniform(0, 0.5) * (1 - r / size))
+        dob.rotation_euler = (rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), rnd.uniform(0, 6.28))
+        o.append(dob)
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=6, radius=1.0)
+    for v in bm.verts:
+        v.co.z = max(0, v.co.z) * rnd.uniform(0.4, 0.8); v.co.x *= rnd.uniform(0.8, 1.2); v.co.y *= rnd.uniform(0.8, 1.2)
+    me = bpy.data.meshes.new("heap"); bm.to_mesh(me); bm.free()
+    h = J.link(bpy.data.objects.new("heap", me)); h.data.materials.append(rub)
+    sz = rnd.uniform(2.0, 3.5); h.scale = (sz, sz * 0.8, rnd.uniform(0.5, 0.9)); o.append(h)
+    if rnd.random() < 0.6:
+        hh = rnd.uniform(0.4, 1.6)
+        o.append(J.box("stub", (rnd.uniform(-3, 3), rnd.uniform(-3, 3), hh / 2), (rnd.uniform(2, 5), 0.15, hh), K.plaster(), rot_z=rnd.uniform(0, 3)))
+    W.to_col(o, c)
+    bpy.context.view_layer.layer_collection.children[c.name].exclude = True
+    return c
+
+
+def aftermath(col, seed=2, radius=420.0, keep=(), far=1400.0):
+    """flattened city: brown mud over everything, a carpet of wreckage (instanced clusters), wall stubs, a few concrete
+    shells, tossed cars, a fishing boat far inland. keep: list of (x0,x1,y0,y1) left clear (mosque grounds)."""
     rnd = random.Random(seed)
     o = []
     mud = mud_mat()
-    o.append(J.box("mud_ground", (0, 0, 0.0), (3000, 3000, 0.06), mud))
-    rub = _M.get("rub") or _M.setdefault("rub", pbr("rubble_m", "rubble", scale=2.0, tint=(0.78, 0.74, 0.68), macro=0.4))
+    o.append(J.box("mud_ground", (0, 0, 0.0), (6000, 6000, 0.06), mud))
+    libs = [_debris_cluster(f"wreck{k}", 40 + k) for k in range(8)]
+    _M["wreck_libs"] = libs
     pl = K.plaster()
+    conc = _M.get("conc") or _M.setdefault("conc", pbr("conc_m", "dirty_concrete", scale=2.0, tint=(0.62, 0.58, 0.52), macro=0.3))
     def kept(x, y, pad=0):
         return any(a - pad < x < b + pad and c - pad < y < d + pad for a, b, c, d in keep)
-    for gx in range(-int(radius / 20), int(radius / 20) + 1):
-        for gy in range(-int(radius / 20), int(radius / 20) + 1):
-            cx, cy = gx * 20.0 + rnd.uniform(-6, 6), gy * 20.0 + rnd.uniform(-6, 6)
-            if kept(cx, cy, 6) or math.hypot(cx, cy) > radius:
+    step = 9.0
+    n = int(far / step)
+    for gx in range(-n, n + 1):
+        for gy in range(-n, n + 1):
+            cx, cy = gx * step + rnd.uniform(-3, 3), gy * step + rnd.uniform(-3, 3)
+            d = math.hypot(cx, cy)
+            if kept(cx, cy, 3) or d > far:
                 continue
-            r = rnd.random()
-            if r < 0.55:
-                # house footprint: floor slab + broken wall stubs
-                w, d = rnd.uniform(5, 9), rnd.uniform(5, 8)
-                rz = rnd.choice((0, math.pi / 2)) + rnd.uniform(-0.05, 0.05)
-                o.append(J.box("slab", (cx, cy, 0.12), (w, d, 0.2), rub, rot_z=rz))
-                for k in range(rnd.randint(1, 4)):
-                    hh = rnd.uniform(0.3, 1.8)
-                    ln = rnd.uniform(1.0, w * 0.7)
-                    side = rnd.choice((-1, 1))
-                    ca, sa = math.cos(rz), math.sin(rz)
-                    if rnd.random() < 0.5:
-                        px, py = cx + ca * rnd.uniform(-w / 3, w / 3) - sa * side * d / 2, cy + sa * rnd.uniform(-w / 3, w / 3) + ca * side * d / 2
-                        o.append(J.box("stub", (px, py, hh / 2), (ln, 0.15, hh), pl, rot_z=rz))
-                    else:
-                        px, py = cx + ca * side * w / 2, cy + sa * side * w / 2
-                        o.append(J.box("stub", (px, py, hh / 2), (0.15, ln, hh), pl, rot_z=rz))
-            elif r < 0.8:
-                # rubble heap
-                bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=1.0)
-                for v in bm.verts:
-                    v.co.z = max(0, v.co.z) * rnd.uniform(0.5, 0.9); v.co.x *= rnd.uniform(0.8, 1.2); v.co.y *= rnd.uniform(0.8, 1.2)
-                me = bpy.data.meshes.new("heap"); bm.to_mesh(me); bm.free()
-                h = J.link(bpy.data.objects.new("heap", me)); h.data.materials.append(rub)
-                s = rnd.uniform(2.0, 4.0); h.location = (cx, cy, 0); h.scale = (s, s * rnd.uniform(0.6, 1.0), rnd.uniform(0.5, 1.2))
-                o.append(h)
-            elif r < 0.9 and math.hypot(cx, cy) > 90:
-                # concrete shell: columns + one slab (ruko frame that survived)
-                w, d = 9.0, 12.0
-                conc = _M.get("conc") or _M.setdefault("conc", pbr("conc_m", "dirty_concrete", scale=2.0, tint=(0.70, 0.68, 0.64), macro=0.3))
+            if d > radius and rnd.random() < min(0.85, (d - radius) / 600):
+                continue
+            o.append(E.instance(rnd.choice(libs), (cx, cy, 0.0), rnd.uniform(0, 6.28), rnd.uniform(0.9, 1.8)))
+            if d < radius and rnd.random() < 0.18:
+                w, dd = rnd.uniform(5, 9), rnd.uniform(5, 8)
+                rz = rnd.uniform(0, 3.14)
+                o.append(J.box("slab", (cx, cy, 0.1), (w, dd, 0.16), conc, rot_z=rz))
+                for k in range(rnd.randint(1, 3)):
+                    hh = rnd.uniform(0.4, 2.2)
+                    o.append(J.box("stub", (cx + rnd.uniform(-3, 3), cy + rnd.uniform(-3, 3), hh / 2), (rnd.uniform(1, 4), 0.15, hh), pl, rot_z=rz + rnd.choice((0, 1.5708))))
+            elif 120 < d < far and rnd.random() < 0.012:
+                # concrete frame that survived (ruko / office): columns, one or two slabs, broken infill
+                w, dd = 9.0, 12.0
+                fl = rnd.choice((1, 2, 2))
                 for sx in (-1, 1):
                     for sy in (-1, 0, 1):
-                        o.append(J.box("col", (cx + sx * w / 2, cy + sy * d / 2, 1.8), (0.35, 0.35, 3.6), conc))
-                o.append(J.box("slab2", (cx, cy, 3.7), (w + 0.6, d + 0.6, 0.25), conc))
-            # debris mat around (planks, sheets) lying on the mud
-            for k in range(rnd.randint(2, 6)):
-                kk = rnd.choice((_plank, _sheet, _beam, _plank))
-                dob = kk(rnd)
-                dob.location = (cx + rnd.uniform(-8, 8), cy + rnd.uniform(-8, 8), 0.1 + rnd.uniform(0, 0.3))
-                dob.rotation_euler = (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), rnd.uniform(0, 6.28))
-                o.append(dob)
-    # a few cars tossed about, a fishing boat far inland
-    for k in range(14):
+                        o.append(J.box("col", (cx + sx * w / 2, cy + sy * dd / 2, fl * 1.8), (0.35, 0.35, fl * 3.6), conc))
+                for f in range(1, fl + 1):
+                    o.append(J.box("slab2", (cx, cy, f * 3.6), (w + 0.6, dd + 0.6, 0.25), conc))
+                o.append(J.box("infill", (cx - w / 2, cy, 1.0), (0.2, dd * 0.6, 2.0), pl))
+    for k in range(24):
         c = car(rnd, "wreck")
-        x, y = rnd.uniform(-radius * 0.7, radius * 0.7), rnd.uniform(-radius * 0.7, radius * 0.7)
+        x, y = rnd.uniform(-radius * 0.8, radius * 0.8), rnd.uniform(-radius * 0.8, radius * 0.8)
         if kept(x, y, 8):
             continue
         c.location = (x, y, 0.05); c.rotation_euler = (rnd.uniform(-0.4, 0.4), rnd.choice((0, 0, math.pi)) + rnd.uniform(-0.3, 0.3), rnd.uniform(0, 6.28))
