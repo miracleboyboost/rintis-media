@@ -108,3 +108,4 @@ Tidak ada #05; nomor dilompati.
 
 ### #11 Woyla (14 Des) — pelajaran
 - Render Colab pertama (3.570 frame) harus diulang sebagian (±880 frame): rumput bandara berpola petak dan apron abu-abu polos saat dilihat dari udara (penutup 14 dtk), kamera menembus dinding hangar (dtk 63–65), pesawat terpotong (dtk ±100). Penyebab: sebelum Colab hanya dites beberapa frame pilihan. Teguran user: "nextnya jangan sampai salah ya" → aturan 45 (preview seluruh jalur kamera tiap 12 frame sebelum Colab).
+- Feedback user setelah tayang: "kamera dronenya terlalu aneh muter muter ga jelas, bikin orang pusing". Diukur: 79 dari 148 detik memutar > 20°/dtk atau > 60° per 5 dtk. → aturan 46 (kamera lurus dan pelan, cek `camcheck.py`).

@@ -102,3 +102,15 @@ Kejadian: adegan Drip (close-up dripstick di bawah sayap) dan Calc/Quiz (pesawat
     - Titik rawan = frame DI ANTARA dua kunci kamera (interpolasi bisa melewati dinding atau menunduk ke lantai) dan setiap kamera naik ke ketinggian > 30 m di atas set buatan.
     - Set buatan (bandara, lapangan) yang terlihat dari udara wajib pakai tekstur anti-pola (dua sampel skala besar + variasi warna besar) dan sambungan beton; cek dari ketinggian 50–300 m.
     - Baru setelah preview bersih: commit, push, kirim link Colab ke user.
+
+## Kamera tenang, TIDAK muter-muter (teguran user 14 Des, #11 Woyla: "kamera dronenya terlalu aneh muter muter ga jelas, bikin orang pusing")
+46. Aturan 44 (nyambung tanpa cut) TETAP berlaku, tapi caranya dengan gerak LURUS dan PELAN, bukan memutar. Di #11, 79 dari 148 detik memutar > 20°/dtk atau > 60° per 5 dtk (sampai 164° dalam 1 detik).
+    - Gerak yang boleh: dorong maju (push-in), mundur (pull-back), naik/turun lurus, geser samping lurus (truck), dan panning pelan. Satu kalimat narasi = satu jenis gerak.
+    - DILARANG: mengorbit/mengelilingi objek, putaran spiral, whip pan, arah pandang bolak-balik kiri-kanan, kamera berputar sambil terbang. Arah pandang hampir sejajar dengan arah terbang (seperti drone sungguhan yang maju), bukan menyamping sambil memutar.
+    - Batas angka (dicek otomatis `handoff/arsip/tools/camcheck.py`, wajib 0 pelanggaran sebelum preview aturan 45):
+      - putaran arah pandang (yaw) ≤ 20°/dtk, dan ≤ 60° dalam 5 dtk;
+      - tidak bolak-balik kiri-kanan dalam 3 dtk;
+      - perubahan menunduk/mendongak (pitch) ≤ 15°/dtk.
+    - Pindah lokasi jauh (kota ke kota, peta): naik lurus → terbang lurus menghadap tujuan → turun lurus. Arah pandang diputar sekali saja, pelan, saat masih tinggi.
+    - Pindah sudut di lokasi yang sama: lebih baik kamera DIAM / bergerak sedikit dan objeknya yang bergerak (orang jalan, pesawat taxi), daripada kamera mengitari objek.
+    - Kunci kamera lebih sedikit dan berjarak lebih jauh (≥ 3 dtk antar kunci); setiap kunci baru dicek camcheck dulu.

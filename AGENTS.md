@@ -43,6 +43,7 @@ Diperbarui: **9 Des 2026, 17.10 WIB**.
 
 **Cerita**
 - **Transisi antar adegan WAJIB smooth, tidak boleh kepotong (teguran user 10 Des, #08).** Kamera zoom masuk/mundur menyambung, perubahan waktu terjadi di dalam adegan (misalnya air surut/naik), lokasi info tetap di tempat cerita. Detail: STANDAR_VIDEO.md aturan 44.
+- **Kamera TIDAK boleh muter-muter (teguran user 14 Des, #11).** Gerak lurus dan pelan: dorong maju, mundur, naik/turun, geser. Tidak boleh mengorbit, berputar, atau whip pan. Yaw ≤ 20°/dtk dan ≤ 60° per 5 dtk, dicek `handoff/arsip/tools/camcheck.py` sebelum preview. Detail: STANDAR_VIDEO.md aturan 46.
 - **Alur naskah MASALAH → PENANGANAN → SOLUSI dengan klimaks (feedback user #10, 13 Des).** Bukan sekadar cerita kejadian + daftar tindakan. Detail: KISAHDARIBUMI.md bagian Naskah.
 - **Ending tidak boleh berhenti mendadak.** Setelah kalimat callback ke hook, beri penutup sekitar 3–5 detik: kalimat yang "mengendap", kamera mundur pelan, musik memudar.
 - Tanpa kuis (default sejak #06). Ajakan komentar cukup di caption.
