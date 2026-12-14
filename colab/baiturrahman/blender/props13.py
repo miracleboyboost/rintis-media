@@ -90,7 +90,7 @@ def front_wave(col, y_range, x_start, x_end, f0, f1, h=2.4, name="front"):
     """leading edge of the tsunami running down a street toward -X: a rounded tongue of water, 600 m long behind it."""
     L = 600.0
     bm = bmesh.new()
-    prof = [(0.0, 0.0), (0.6, 0.9), (1.4, 1.7), (2.6, h * 0.95), (4.5, h), (L, h)]
+    prof = [(-14.0, 0.03), (-6.0, 0.10), (0.0, 0.35), (1.2, h * 0.55), (3.0, h * 0.85), (6.0, h), (L, h)]   # thin sheet runs ahead
     ny = 40
     ya, yb = y_range
     rows = []
@@ -98,7 +98,7 @@ def front_wave(col, y_range, x_start, x_end, f0, f1, h=2.4, name="front"):
     for j in range(ny + 1):
         y = ya + (yb - ya) * j / ny
         wob = 0.8 * math.sin(j * 0.9) + rnd.uniform(-0.4, 0.4)
-        rows.append([bm.verts.new((x + wob, y, z * (1 + 0.08 * math.sin(j * 1.7)))) for x, z in prof])
+        rows.append([bm.verts.new((x + wob * (1 if x >= 0 else 0.3), y, z * (1 + 0.06 * math.sin(j * 1.7)))) for x, z in prof])
     for a, b in zip(rows, rows[1:]):
         for i in range(len(prof) - 1):
             bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
@@ -111,8 +111,8 @@ def front_wave(col, y_range, x_start, x_end, f0, f1, h=2.4, name="front"):
     fe.location = (-(x_start - x_end) * 1.3, 0, 0); fe.keyframe_insert("location", frame=f1)
     J.interp(fe, "LINEAR")
     sub = ob.modifiers.new("sub", "SUBSURF"); sub.levels = 1; sub.render_levels = 2
-    tx = bpy.data.textures.new(name + "_tx", "CLOUDS"); tx.noise_scale = 1.4
-    d = ob.modifiers.new("waves", "DISPLACE"); d.texture = tx; d.texture_coords = "OBJECT"; d.texture_coords_object = fe; d.strength = 0.5
+    tx = bpy.data.textures.new(name + "_tx", "CLOUDS"); tx.noise_scale = 3.0
+    d = ob.modifiers.new("waves", "DISPLACE"); d.texture = tx; d.texture_coords = "OBJECT"; d.texture_coords_object = fe; d.strength = 0.18
     ob.data.materials.append(flood_mat(name + "_m", fe))
     ob.location = (x_start, 0, 0); ob.keyframe_insert("location", index=0, frame=f0)
     ob.location = (x_end, 0, 0); ob.keyframe_insert("location", index=0, frame=f1)

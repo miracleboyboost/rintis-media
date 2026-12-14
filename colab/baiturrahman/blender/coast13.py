@@ -61,8 +61,8 @@ def coast(col, f0, f1):
         me = bpy.data.meshes.new("rock"); bm.to_mesh(me); bm.free()
         r = J.link(bpy.data.objects.new("rock", me)); r.data.materials.append(stone)
         r.location = (x, y, beach_z(x, y) - 0.1); r.scale = (1, rnd.uniform(0.6, 1.0), rnd.uniform(0.4, 0.7)); o.append(r)
-    for i in range(5):
-        x = rnd.uniform(X0 + 50, X0 + 160); y = rnd.uniform(-60, 120)
+    for i in range(6):
+        x = X0 + 35 + i * 16 + rnd.uniform(-4, 4); y = rnd.uniform(-20, 40)
         b = J.boat((x, y, 0.3), rot=rnd.uniform(0, 3.14), L=rnd.uniform(8, 12), col=rnd.choice([(40, 92, 120), (150, 60, 40), (60, 110, 80)]), seed=i)
         bed = beach_z(x, y) + 0.45
         b.location.z = 0.3 + 0.2; b.keyframe_insert("location", index=2, frame=f0)
@@ -86,7 +86,7 @@ def coast(col, f0, f1):
     paths = []
     for i in range(5):
         y = rnd.uniform(-14, 30)
-        paths.append([(X0 - 10 + rnd.uniform(-4, 4), y), (X0 + 60 + rnd.uniform(0, 30), y + rnd.uniform(-6, 6))])
+        paths.append([(X0 + 4 + rnd.uniform(-3, 3), y - 8), (X0 + 40 + rnd.uniform(0, 20), y + rnd.uniform(-4, 4))])
     arms = P.runners(col, paths, f0, f1, seed=3, z=1.2)
     for a in arms:   # walking pace, and follow the beach down
         fcs = [fc for fc in J.fcurves(a.animation_data.action) if fc.data_path == "location" and fc.array_index == 2] if False else []
@@ -122,7 +122,7 @@ def far_city(col, seed=17):
         c = bpy.data.collections.new(f"farhouse{k}"); bpy.context.scene.collection.children.link(c)
         w, d, h = rnd.uniform(7, 12), rnd.uniform(7, 12), rnd.choice((3.2, 3.2, 6.4, 9.6))
         b = J.box("fh", (0, 0, h / 2), (w, d, h), K.plaster())
-        r = J.box("fhr", (0, 0, h + 0.15), (w + 0.8, d + 0.8, 0.2), K.roof_mat(rnd.choice(("rust", "zinc", "tile"))))
+        r = J.box("fhr", (0, 0, h + 0.15), (w + 0.8, d + 0.8, 0.2), K.roof_mat(rnd.choice(("rust", "zinc", "zinc", "zinc"))))
         W.to_col([b, r], c)
         bpy.context.view_layer.layer_collection.children[c.name].exclude = True
         protos.append(c)
@@ -130,7 +130,7 @@ def far_city(col, seed=17):
     out = []
     for gx in range(-90, 300):
         for gy in range(-240, 240, 1):
-            if rnd.random() > 0.035:
+            if rnd.random() > 0.03:
                 continue
             x = gx * 10.0 + rnd.uniform(-4, 4); y = gy * 10.0 + rnd.uniform(-4, 4)
             if math.hypot(x, y) < 430 or x > X0 - 60:

@@ -233,16 +233,16 @@ def shot_J(col, f0, f1, spec):
     _sun()
     import coast13 as CO
     CO.coast(col, f0, f1)
-    return _cam((CO.X0 - 22, -46, 7.5), (CO.X0 + 110, 24, -1.2), 30)
+    return _cam((CO.X0 + 8, -34, 3.2), (CO.X0 + 95, 8, -0.6), 28)
 
 
 def shot_K(col, f0, f1, spec):
     """black water full of debris enters the city: the tongue comes down the front street toward the camera."""
     pagi(col, people=None, radius=220)
     xs, xe = 52.0, -4.0
-    P.front_wave(col, (-118, -96), xs, xe, f0, f1, h=3.0)
+    P.front_wave(col, (-118, -96), xs, xe, f0, f1, h=1.9)
     v = (xe - xs) / ((f1 - f0) / 24.0)
-    P.debris(col, 46, (xs + 1.5, xs + 60, -116, -98), seed=21, level=2.9, f0=f0, f1=f1, drift=(v, 0.0),
+    P.debris(col, 46, (xs + 0.5, xs + 60, -116, -98), seed=21, level=1.85, f0=f0, f1=f1, drift=(v, 0.0),
              kinds=("plank", "sheet", "beam", "trunk", "plank", "sheet", "car"))
     return _cam((-22, -104, 2.4), (20, -104, 2.6), 26)
 
