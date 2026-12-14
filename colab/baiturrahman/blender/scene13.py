@@ -343,6 +343,10 @@ def shot_R(col, f0, f1, spec):
 def shot_S(col, f0, f1, spec):
     """from the porch roof: houses beyond the north-east fence lift off and drift away one by one."""
     _flood_state(col, level=WL, radius=200)
+    # the block the houses drift through: clear the static town there (they are the houses being carried away)
+    for o in list(bpy.data.objects):
+        if o.type == "MESH" and o.name.startswith(("blk", "k_", "r_")) and 60 < o.location.x < 230 and -260 < o.location.y < -112:
+            bpy.data.objects.remove(o, do_unlink=True)
     rnd = random.Random(51)
     for i in range(7):
         x = rnd.uniform(112, 168); y = rnd.uniform(-190, -142)
