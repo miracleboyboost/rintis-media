@@ -536,15 +536,19 @@ def city(col, seed=7, radius=420.0, near=True, ruined=False):
             d = math.hypot(cx, cy)
             if d > radius:
                 continue
+            # one building per 20 m quadrant: overlapping boxes with coplanar roofs rendered as black squares
+            quads = [(-10, -10), (10, -10), (-10, 10), (10, 10)]
             if d < 170:
-                for k in range(4):
-                    hx = cx + rnd.uniform(-12, 12); hy = cy + rnd.uniform(-12, 12)
-                    o += K.house(hx, hy, rnd.uniform(6, 9), rnd.uniform(5, 8), rnd.choice((1, 2, 2, 3)), rnd, face=rnd.choice((-1, 1)))
+                for qx, qy in quads:
+                    w, dd = rnd.uniform(6, 9), rnd.uniform(5, 8)
+                    jx, jy = max(0.0, (17.0 - w) / 2), max(0.0, (17.5 - dd) / 2)
+                    hx = cx + qx + rnd.uniform(-jx, jx); hy = cy + qy + rnd.uniform(-jy, jy)
+                    o += K.house(hx, hy, w, dd, rnd.choice((1, 2, 2, 3)), rnd, face=rnd.choice((-1, 1)))
             else:
-                for k in range(3):
-                    w, dd = rnd.uniform(8, 16), rnd.uniform(8, 16)
+                for qx, qy in rnd.sample(quads, 3):
+                    w, dd = rnd.uniform(8, 17), rnd.uniform(8, 17)
                     h = rnd.choice((3.5, 6.5, 6.5, 9.5, 12.5))
-                    hx = cx + rnd.uniform(-10, 10); hy = cy + rnd.uniform(-10, 10)
+                    hx = cx + qx + rnd.uniform(-(18.4 - w) / 2, (18.4 - w) / 2); hy = cy + qy + rnd.uniform(-(18.4 - dd) / 2, (18.4 - dd) / 2)
                     o.append(J.box("blk", (hx, hy, h / 2), (w, dd, h), K.plaster()))
                     o.append(J.box("blk_roof", (hx, hy, h + 0.1), (w + 0.6, dd + 0.6, 0.15), K.roof_mat(rnd.choice(("rust", "zinc", "tile")))))
     to_col(o, col)
