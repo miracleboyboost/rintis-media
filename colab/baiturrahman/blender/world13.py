@@ -41,8 +41,9 @@ def mats(waterline=None):
         return _M[key]
     wl = -50.0 if waterline is None else waterline
     d = {}
-    d["white"] = J.stained_plaster(f"bw_white{key}", base=(214, 208, 194), waterline=wl, tid="damaged_plaster", clean=0.7)
-    d["trim"] = J.stained_plaster(f"bw_trim{key}", base=(204, 198, 184), waterline=wl, tid="damaged_plaster", clean=0.7)
+    # white paint kept well under #d8d8d2 in full morning sun (rule 42)
+    d["white"] = J.stained_plaster(f"bw_white{key}", base=(166, 162, 152), waterline=wl, tid="damaged_plaster", clean=0.7)
+    d["trim"] = J.stained_plaster(f"bw_trim{key}", base=(158, 154, 144), waterline=wl, tid="damaged_plaster", clean=0.7)
     d["dome"] = _dome_mat()
     d["gold"] = J.flat("bw_gold", (150, 116, 52), 0.35, metal=1.0)
     d["dark"] = J.flat("bw_dark", (34, 30, 27), 0.6)

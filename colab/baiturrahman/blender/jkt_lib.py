@@ -26,7 +26,8 @@ def mesh_obj(name, verts, faces, mat=None):
 
 def box(name, c, s, mat=None, rot_z=0.0):
     bm = bmesh.new()
-    bmesh.ops.create_cube(bm, size=1.0)
+    bm.loops.layers.uv.new("UVMap")          # UVs give the normal maps a tangent space (flat tops rendered black without)
+    bmesh.ops.create_cube(bm, size=1.0, calc_uvs=True)
     bmesh.ops.scale(bm, vec=s, verts=bm.verts)
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     o = link(bpy.data.objects.new(name, me))
@@ -38,7 +39,8 @@ def box(name, c, s, mat=None, rot_z=0.0):
 
 def cyl(name, c, r, h, mat=None, verts=12, rot=(0, 0, 0)):
     bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=verts, radius1=r, radius2=r, depth=h)
+    bm.loops.layers.uv.new("UVMap")
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=verts, radius1=r, radius2=r, depth=h, calc_uvs=True)
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     o = link(bpy.data.objects.new(name, me))
     o.location = c; o.rotation_euler = rot

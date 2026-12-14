@@ -380,7 +380,7 @@ def evac_building(col, loc, rot=0.0, w=36.0, d=24.0, floors=4, fh=4.2):
     """tsunami evacuation building (Banda Aceh 2009 type): open ground floor on columns so water passes under,
     upper floors with balconies, ramp, flat roof refuge with parapet and helipad mark."""
     conc = pbr("evac_conc", "concrete_wall_008", scale=3.0, tint=(0.80, 0.78, 0.73), macro=0.3)
-    paint = J.stained_plaster("evac_paint", base=(196, 190, 176), waterline=-50, tid="damaged_plaster", clean=0.7)
+    paint = J.stained_plaster("evac_paint", base=(170, 164, 152), waterline=-50, tid="damaged_plaster", clean=0.7)
     accent = flat("evac_accent", (170, 120, 50), 0.6)
     glass = flat("k_glass", (26, 30, 32), 0.15)
     root = bpy.data.objects.new("evac", None); J.link(root)
@@ -418,8 +418,8 @@ def evac_building(col, loc, rot=0.0, w=36.0, d=24.0, floors=4, fh=4.2):
 
 def umbrellas(col, open_=1.0):
     """12 giant courtyard umbrellas (2015-17): grey-white steel column ~15 m, square folding canopy ~22 m wide."""
-    st = flat("umb_col", (176, 174, 166), 0.45, 0.3)
-    mem = J.flat("umb_mem", (196, 192, 180), 0.8)
+    st = flat("umb_col", (156, 154, 146), 0.45, 0.3)
+    mem = J.flat("umb_mem", (168, 166, 156), 0.8)
     try:
         mem.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.0
     except Exception:
