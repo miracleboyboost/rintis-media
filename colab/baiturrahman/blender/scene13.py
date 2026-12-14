@@ -322,10 +322,10 @@ def shot_R(col, f0, f1, spec):
     _flood_state(col, level=WL)
     rnd = random.Random(41)
     out = []
-    for i in range(22):
-        k = rnd.choice(("plank", "sheet", "beam", "trunk", "plank", "car" if i < 2 else "plank"))
+    for i in range(40):
+        k = "car" if i < 3 else rnd.choice(("plank", "sheet", "beam", "trunk", "plank", "sheet"))
         o = {"plank": P._plank, "sheet": P._sheet, "beam": P._beam, "trunk": P._trunk, "car": P.car}[k](rnd)
-        y = rnd.uniform(-14, 12); xs = rnd.uniform(36, 70)
+        y = rnd.uniform(-20, 4); xs = rnd.uniform(34, 62)
         stop = 29.0 + rnd.uniform(0.3, 1.8)
         sp = rnd.uniform(3.0, 5.0)
         rz = rnd.uniform(0, 6.28)
@@ -345,17 +345,17 @@ def shot_S(col, f0, f1, spec):
     _flood_state(col, level=WL, radius=200)
     rnd = random.Random(51)
     for i in range(7):
-        x = rnd.uniform(96, 150); y = rnd.uniform(-170, -110)
+        x = rnd.uniform(112, 168); y = rnd.uniform(-190, -142)
         a = f0 + i * 8
         P.drifting_house(col, x, y, rnd, a, f1, WL, drift=(-2.6, 0.8), tilt=0.2 + rnd.uniform(0, 0.15), collapse=i % 3 == 2)
-    P.debris(col, 40, (80, 160, -180, -100), seed=52, level=WL, f0=f0, f1=f1, drift=(-2.8, 0.6))
-    return _cam((24, -26, 12.0), (110, -140, 1.0), 30)
+    P.debris(col, 40, (90, 170, -200, -135), seed=52, level=WL, f0=f0, f1=f1, drift=(-2.8, 0.6))
+    return _cam((70, -118, 6.0), (140, -172, 1.5), 30)
 
 
 def shot_T(col, f0, f1, spec):
     _flood_state(col, level=WL)
     P.debris(col, 70, (-70, 70, -150, 40), seed=61, level=WL)
-    return _cam((30, -150, 3.0), (0, -20, 10), 28)
+    return _cam((-30, -90, 2.6), (0, -18, 9), 24)
 
 
 def shot_U(col, f0, f1, spec):
@@ -366,7 +366,7 @@ def shot_U(col, f0, f1, spec):
         spots.append((rnd.uniform(-24, 24), rnd.uniform(W.POR_Y + 0.6, W.HALL[2] - 0.6), W.PL + 0.05, math.pi + rnd.uniform(-0.5, 0.5)))
     P.crowd(col, spots)
     P.debris(col, 26, (-30, 30, -60, -30), seed=72, level=WL)
-    return _cam((11, -47, 2.3), (0, -22, 4.0), 30)
+    return _cam((-6, -40, 2.4), (-10, -21, 3.2), 30)
 
 
 def shot_V(col, f0, f1, spec):
