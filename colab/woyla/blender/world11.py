@@ -63,7 +63,7 @@ CAM = [
     (640, gp(mid(G.PEN, G.DMK, 0.35) + np.array((0, -330e3, 0)), 720e3), gp(mid(G.PEN, G.DMK, 0.62), 0), 24),
     (712, gp(G.DMK + np.array((-60e3, -180e3, 0)), 160e3), gp(G.DMK, 0), 24),
     (760, dm(-500, -1100, 1100), dm(0, 0, 0), 28), (805, dm(-62, -64, 14), dm(0, 8, 3), 26),
-    (865, dm(-36, 26, 6), dm(0, 5, 3), 24), (915, dm(-82, 44, 2.2), dm(0, 0, 3), 28), (930, dm(-84, 42, 4), dm(0, 0, 3), 28),
+    (865, dm(-36, 26, 6), dm(0, 5, 3), 24), (915, dm(-82, 44, 2.2), dm(0, 0, 3), 28), (930, dm(-84, 42, 4), dm(0, 0, 3), 28), (946, dm(-900, -1300, 3500), dm(0, -300, 0), 26),
     # C  south to Jakarta at night; Benny names Sintong; into the Garuda hangar
     (962, gp(G.DMK + np.array((0, -150e3, 0)), 430e3), gp(G.DMK + np.array((0, -600e3, 0)), 0), 24),
     (986, gp(mid(G.DMK, G.KMY, 0.55), 760e3), gp(mid(G.DMK, G.KMY, 0.85), 0), 24),
@@ -72,12 +72,12 @@ CAM = [
     (1200, km(3.5, -25.5, 1.8), km(-0.3, -17.6, 1.2), 30), (1255, km(10, -30, 6), km(0, 10, 4), 24),
     (1305, km(8, -8, 7), km(0, 25, 4), 24), (1355, km(14, 22, 4.2), km(0, 30, 2.6), 24),
     (1425, km(9, 17, 3.5), km(0, 19, 2.6), 26), (1485, km(6, 21, 3.3), km(0, 17, 2.6), 26),
-    (1535, km(4.0, 35, 5.4), km(0, 34, 2.0), 22),
+    (1535, km(4.0, 35, 5.4), km(0, 34, 2.0), 22), (1557, km(6, 6, 7.5), km(26, -24, 1.5), 22), (1572, km(13, -12, 8.0), km(40, -16, 1.2), 24),
     # D  firing range beside the hangar
     (1585, km(30, -5, 6), km(46, -14, 1), 24), (1625, km(47.0, -11.3, 1.7), km(46.1, -14.4, 1.0), 30),
     (1705, km(45.2, -11.2, 1.8), km(46.1, -14.4, 1.15), 30), (1795, km(47.0, -11.0, 1.7), km(46.1, -14.3, 1.2), 32),
     (1825, km(47.0, -18.0, 1.7), km(52, -13, 1.4), 26), (1870, km(47.4, -16.8, 1.7), km(49.4, -13.2, 1.3), 30),
-    (1905, km(47.6, -11.8, 1.6), km(46.6, -14.1, 0.85), 34), (1955, km(36, -26, 3), km(40, -22, 1), 26),
+    (1905, km(47.6, -11.8, 1.6), km(46.6, -14.1, 0.85), 34), (1930, km(42, -12, 4.6), km(42, -20, 1.2), 28), (1955, km(36, -26, 3), km(40, -22, 1), 26),
     (1992, km(44.0, -12.0, 1.8), km(56, -12.8, 1.2), 26), (2034, km(58, -18, 2.2), km(73, -13, 1.2), 40),
     # E  north to Bangkok at sunrise; escape over the wing; green light; night of the 31st; teams creep
     (2070, km(30, -60, 420), km(0, 0, 0), 26), (2098, gp(G.KMY + np.array((0, -150e3, 0)), 450e3), gp(G.KMY + np.array((0, 500e3, 0)), 0), 24),
@@ -85,7 +85,7 @@ CAM = [
     (2158, dm(-700, -800, 800), dm(0, 0, 0), 26), (2190, dm(-22, -6, 6), dm(-4, 0, 2), 26),
     (2240, dm(-26, -16, 4), dm(-8, -4, 1.5), 24), (2268, dm(-9.5, 3, 3.6), dm(0, 2, 3.0), 26),
     (2330, dm(-141.4, -120.2, 1.6), dm(-145.6, -116.0, 1.3), 30), (2392, dm(-139, -123, 2.4), dm(-145.6, -116, 1.2), 26),
-    (2445, dm(-90, -165, 60), dm(0, -40, 0), 24), (2505, dm(-40, -152, 24), dm(0, -95, 0.8), 26),
+    (2445, dm(-90, -165, 60), dm(-6, -22, 0), 24), (2505, dm(-40, -152, 24), dm(0, -95, 0.8), 26),
     (2552, dm(-22, -112, 8), dm(0, -60, 1), 26), (2588, dm(-18, -40, 5), dm(-3, 0, 1.5), 26),
     # F  02.40: doors, Untung Suroso in, slides, 2:49, all passengers safe
     (2622, dm(-12, 2, 3), dm(-2, 13, 2), 26), (2662, dm(-10, 6, 3.2), dm(0, 8, 2.4), 24),
@@ -232,6 +232,26 @@ def proj_points(out, f0, f1):
     json.dump(res, open(os.path.join(out, "proj.json"), "w"))
 
 
+def altfac(pos):
+    """0 when the camera is near the ground, 1 from the air: the anti-tiling / apron-joint look of the set grounds only
+    switches on where the aircraft-height views needed it (v2 re-render), low views stay identical to v1"""
+    return np.clip((np.asarray(pos)[:, 2] - 25.0) / 35.0, 0.0, 1.0)
+
+
+def key_altfac(pos):
+    fac = altfac(pos)
+    for so in S.ALTFAC:
+        for f in range(NF):
+            if f == 0 or f == NF - 1 or fac[f] != fac[f - 1] or fac[f] != fac[f + 1]:
+                so.default_value = float(fac[f]); so.keyframe_insert("default_value", frame=f)
+    for mat in bpy.data.materials:
+        if mat.node_tree and mat.node_tree.animation_data:
+            for fc in C.fcurves(mat.node_tree):
+                if "altfac" in fc.data_path:
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "LINEAR"
+
+
 # ---------------------------------------------------------------- build
 def build(sets="woyla,dmk,kmy,people", lite=False):
     sets = set(sets.split(","))
@@ -269,6 +289,7 @@ def build(sets="woyla,dmk,kmy,people", lite=False):
         Pl["root"].parent = Sk["root"]
         if "people" in sets:
             S.kmy_people(Sk, Pl); S.kmy_weapons(Sk)
+    key_altfac(pos)
     overlays(pos)
     G.bake(cam, pos, tgt, lens, NF, origin_override=origin_override(pos))
     sc.camera = cam

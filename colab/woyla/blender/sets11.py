@@ -62,6 +62,71 @@ def keys(ob, path, pairs, interp="BEZIER"):
                 k.interpolation = interp
 
 
+ALTFAC = []   # Value sockets: 0 near the ground (looks exactly like the first render), 1 from the air (keyed in world11)
+
+
+def _altfac(N):
+    v = N.new("ShaderNodeValue"); v.name = "altfac"; v.outputs[0].default_value = 1.0; ALTFAC.append(v.outputs[0])
+    return v.outputs[0]
+
+
+def antitile(m, scale2, rot=0.63, mix_scale=0.011, big=None, scale1=None):
+    """kill the visible repeat of a Poly Haven ground texture seen from altitude: a second sample of the Diffuse map at
+    another scale/rotation blended by a noise mask, plus (big) large field-scale colour patches like mown/dry grass."""
+    nt = m.node_tree; N, L = nt.nodes, nt.links
+    dif = [n for n in N if n.type == "TEX_IMAGE" and "Diffuse" in (n.image.filepath if n.image else "")][0]
+    outs = [(lk.to_node, lk.to_socket) for lk in dif.outputs["Color"].links]
+    tc = N.new("ShaderNodeTexCoord")
+    mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / scale2,) * 3; mp.inputs["Rotation"].default_value = (0, 0, rot)
+    L.new(tc.outputs["Object"], mp.inputs["Vector"])
+    t2 = N.new("ShaderNodeTexImage"); t2.image = dif.image; t2.projection = dif.projection; L.new(mp.outputs["Vector"], t2.inputs["Vector"])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = mix_scale; nz.inputs["Detail"].default_value = 3
+    L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.42; mr.inputs["From Max"].default_value = 0.58
+    L.new(nz.outputs["Fac"], mr.inputs["Value"])
+    mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; L.new(mr.outputs[0], mx.inputs["Factor"])
+    a_out = dif.outputs["Color"]
+    if scale1:      # from the air: replace the base sample too (its short repeat is what reads as a grid)
+        mp1 = N.new("ShaderNodeMapping"); mp1.inputs["Scale"].default_value = (1 / scale1,) * 3; mp1.inputs["Rotation"].default_value = (0, 0, -0.29)
+        L.new(tc.outputs["Object"], mp1.inputs["Vector"])
+        t1 = N.new("ShaderNodeTexImage"); t1.image = dif.image; t1.projection = dif.projection; L.new(mp1.outputs["Vector"], t1.inputs["Vector"])
+        a_out = t1.outputs["Color"]
+    L.new(a_out, mx.inputs[6]); L.new(t2.outputs["Color"], mx.inputs[7])
+    col = mx.outputs[2]
+    if big:
+        for sc_, amp in ((0.0025, 1.0), (0.009, 0.6)):
+            nb = N.new("ShaderNodeTexNoise"); nb.inputs["Scale"].default_value = sc_; nb.inputs["Detail"].default_value = 2
+            L.new(tc.outputs["Object"], nb.inputs["Vector"])
+            rp = N.new("ShaderNodeValToRGB"); a, b = big
+            rp.color_ramp.elements[0].position = 0.35; rp.color_ramp.elements[1].position = 0.65
+            rp.color_ramp.elements[0].color = tuple(1 + (c - 1) * amp for c in a) + (1,)
+            rp.color_ramp.elements[1].color = tuple(1 + (c - 1) * amp for c in b) + (1,)
+            L.new(nb.outputs["Fac"], rp.inputs["Fac"])
+            mu = N.new("ShaderNodeMix"); mu.data_type = "RGBA"; mu.blend_type = "MULTIPLY"; mu.inputs["Factor"].default_value = 1
+            L.new(col, mu.inputs[6]); L.new(rp.outputs["Color"], mu.inputs[7]); col = mu.outputs[2]
+    fm = N.new("ShaderNodeMix"); fm.data_type = "RGBA"; L.new(_altfac(N), fm.inputs["Factor"])
+    L.new(dif.outputs["Color"], fm.inputs[6]); L.new(col, fm.inputs[7]); col = fm.outputs[2]
+    for nd, so in outs:
+        L.new(col, so)
+    return m
+
+
+def slabs(m, size=7.5, joint=(0.55, 0.55, 0.55), vary=0.07):
+    """concrete apron: expansion joints every `size` m and slightly different tone per slab"""
+    nt = m.node_tree; N, L = nt.nodes, nt.links
+    b = N["Principled BSDF"]; src = b.inputs["Base Color"].links[0].from_socket
+    tc = N.new("ShaderNodeTexCoord")
+    br = N.new("ShaderNodeTexBrick"); br.offset = 0.0; br.squash = 1.0
+    br.inputs["Scale"].default_value = 1.0 / size; br.inputs["Brick Width"].default_value = 1.0; br.inputs["Row Height"].default_value = 1.0
+    br.inputs["Mortar Size"].default_value = 0.018; br.inputs["Mortar Smooth"].default_value = 0.3; br.inputs["Bias"].default_value = 0.0
+    br.inputs["Color1"].default_value = (1 - vary, 1 - vary, 1 - vary, 1); br.inputs["Color2"].default_value = (1 + vary * 0.6,) * 3 + (1,)
+    br.inputs["Mortar"].default_value = joint + (1,)
+    L.new(tc.outputs["Object"], br.inputs["Vector"])
+    mu = N.new("ShaderNodeMix"); mu.data_type = "RGBA"; mu.blend_type = "MULTIPLY"; L.new(_altfac(N), mu.inputs["Factor"])
+    L.new(src, mu.inputs[6]); L.new(br.outputs["Color"], mu.inputs[7]); L.new(mu.outputs[2], b.inputs["Base Color"])
+    return m
+
+
 def faded_ground(name, x0, x1, y0, y1, mat_name, tex, scale, tint, fade=250.0):
     """ground plane whose outer `fade` metres blend into transparency, so the set melts into the real map below"""
     bm = bmesh.new()
@@ -73,6 +138,7 @@ def faded_ground(name, x0, x1, y0, y1, mat_name, tex, scale, tint, fade=250.0):
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     ob = J.link(bpy.data.objects.new(name, me))
     m = E.pbr(mat_name, tex, scale, tint=tint, macro=0.4)
+    antitile(m, scale * 4.1, big=((0.84, 0.9, 0.74), (1.14, 1.07, 0.9)), scale1=scale * 2.3)
     nt = m.node_tree; N, L = nt.nodes, nt.links
     out = N["Material Output"]; bsdf = out.inputs["Surface"].links[0].from_node
     tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
@@ -183,8 +249,8 @@ def build_dmk(W, want_people=True):
     with Capture(rt):
         grass = faded_ground("dmk_grass", -1600, 1600, -3600, 1600, "dmk_grass_m", "aerial_grass_rock", 14.0, (0.55, 0.74, 0.42))
         grass.location.z = 0.0
-        asphalt = E.pbr("dmk_asphalt", "asphalt_02", 5.0, tint=(0.55, 0.55, 0.53), macro=0.3)
-        conc = B.desat(E.pbr("dmk_conc", "concrete_floor_02", 6.0, macro=0.3), (128, 128, 124))
+        asphalt = antitile(E.pbr("dmk_asphalt", "asphalt_02", 5.0, tint=(0.55, 0.55, 0.53), macro=0.3), 16.3)
+        conc = slabs(antitile(B.desat(E.pbr("dmk_conc", "concrete_floor_02", 6.0, macro=0.3), (128, 128, 124)), 19.7))
         rect("dmk_taxi", -12, 12, -900, 700, 0.03, asphalt)
         rect("dmk_pad", -60, 60, -60, 60, 0.035, conc)
         for k, x in enumerate((210.0, 590.0)):
@@ -444,8 +510,8 @@ def build_kmy(want_people=True):
     S = {"root": rt}
     with Capture(rt):
         faded_ground("kmy_grass", -900, 900, -900, 900, "kmy_grass_m", "aerial_grass_rock", 14.0, (0.5, 0.68, 0.4))
-        asphalt = E.pbr("kmy_asphalt", "asphalt_02", 5.0, tint=(0.55, 0.55, 0.53), macro=0.3)
-        conc = B.desat(E.pbr("kmy_conc", "concrete_floor_02", 6.0, macro=0.3), (124, 124, 120))
+        asphalt = antitile(E.pbr("kmy_asphalt", "asphalt_02", 5.0, tint=(0.55, 0.55, 0.53), macro=0.3), 16.3)
+        conc = slabs(antitile(B.desat(E.pbr("kmy_conc", "concrete_floor_02", 6.0, macro=0.3), (124, 124, 120)), 19.7))
         rect("kmy_apron", -120, 140, -110, 0.5, 0.035, conc)
         rect("kmy_rw", -30, 30, -900, -260, 0.03, asphalt)        # old 17/35 runway (south of the hangars)
         rect("kmy_rw2", -900, 900, -330, -290, 0.03, asphalt)
