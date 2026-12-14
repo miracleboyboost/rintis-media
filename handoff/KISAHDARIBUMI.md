@@ -322,3 +322,12 @@ Syarat: SATU objek jadi panggung sepanjang video (kamera hampir diam, ganti sudu
 5. Jembatan Ampera, Palembang: bagian tengahnya dulu bisa diangkat supaya kapal lewat, lalu berhenti diangkat. Objek: satu jembatan.
 6. Kereta rel gigi Ambarawa–Bedono: tanjakan terlalu curam untuk roda biasa, solusinya rel bergerigi. Objek: satu lokomotif di satu tanjakan.
 Semua angka WAJIB dicek ke sumber sebelum naskah.
+
+## Ide CERITA INDONESIA (diusulkan 14 Des malam, setelah #12 Abu Simbel; gaya "satu objek" + alur MASALAH → PENANGANAN → SOLUSI; tunggu user pilih)
+1. Terowongan Kawah Kelud (1919–1920-an): letusan 1919 menumpahkan danau kawah jadi lahar, ribuan korban. Insinyur Belanda menggali terowongan menembus dinding kawah untuk mengurangi air danau. Objek: satu kawah.
+2. Borobudur dipugar (1973–1983, UNESCO): air merembes dari dalam bukit, dinding miring dan hampir runtuh. Teras dibongkar batu demi batu, diberi fondasi beton dan saluran air, lalu disusun lagi. Objek: satu candi.
+3. PLTD Apung, Aceh (2004): kapal pembangkit listrik ribuan ton terseret tsunami jauh ke tengah kota dan tidak pernah bisa kembali ke laut, lalu jadi monumen. Objek: satu kapal.
+4. Jembatan Ampera, Palembang (1965): bagian tengahnya bisa diangkat supaya kapal lewat, lalu berhenti diangkat dan bandul pemberatnya diturunkan. Objek: satu jembatan.
+5. Kereta rel gigi Ambarawa–Bedono: tanjakan terlalu curam untuk roda biasa, solusinya rel bergerigi. Objek: satu lokomotif di satu tanjakan.
+6. Masjid Raya Baiturrahman, Banda Aceh (2004): tetap berdiri saat tsunami menyapu kota di sekitarnya, jadi tempat berlindung. Objek: satu masjid.
+Semua angka WAJIB dicek ke sumber sebelum naskah.
