@@ -1,6 +1,6 @@
 # Kisah dari Bumi #11: Operasi Woyla 1981
 
-- **File:** kisahdaribumi_11_woyla.mp4 (1080×1920, 24 fps, ±149 dtk, −15 LUFS), thumbnail thumb_11_woyla.jpg
+- **File:** kisahdaribumi_11_woyla.mp4 (1080×1920, 24 fps, 149 dtk, 91 MB, −15 LUFS), thumbnail thumb_11_woyla.jpg
 - **Status:** menunggu dicek user. **Belum dijadwalkan.**
 - **Media:** raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/11-woyla/{kisahdaribumi_11_woyla.mp4, thumb_11_woyla.jpg}
 
