@@ -18,3 +18,14 @@ User mengirim video contoh (akun lain, 60 detik, tentang simpul Dukuh Atas) dan 
 - **Orang harus REAL.** Pakai figur manusia realistis (MakeHuman, seperti #07), bukan boneka kuning seperti di video contoh.
 - **Header krem DIHAPUS** mulai #08.
 - #08 dicoba penuh dengan gaya ini (1 video uji coba). Kalau user suka, gaya ini jadi gaya utama.
+
+## Contoh 4: "Jembatan LRT Nikung 148 Meter di Udara" (Cerita Teknik, dikirim user 14 Des setelah teguran kamera #11)
+Contact sheet per detik: `contoh_lrt_kuningan_contactsheet.jpg` (84 dtk).
+
+Hasil bedah (diukur, bukan kira-kira):
+- **Satu objek sepanjang video**: lengkung LRT Kuningan. Semua adegan = sudut lain dari jembatan yang sama (udara, bawah jembatan, samping, close-up cetakan). Tidak pernah pindah kota.
+- **Kamera hampir diam**: 84% frame nyaris tanpa gerak (#11 Woyla cuma 15%). Gerak hanya dorong/geser sangat pelan. Tidak ada orbit, tidak ada putar.
+- **Ganti sudut pakai potongan bersih tiap ±2,6–3,3 dtk** (26 potongan dalam 84 dtk), selalu di batas kalimat/frasa narasi, dan selalu ke sudut lain dari objek yang SAMA. Tiap sudut dikomposisi rapi (objek utuh, jelas).
+- **Info digambar di objek itu sendiri**: bentang disorot oranye + label "148 m", panah gaya, blok merah "nabrak gedung", tanda X merah, kabel baja oranye di dalam tiang, busur puntiran oranye/biru.
+- **Sisipan penjelas** sebentar lalu balik ke objek: gambar teknik (blueprint) dengan nama perancang, analogi tangan memegang pisang.
+- Ending kembali ke shot pembuka (loop) + pertanyaan ajakan komentar kecil di layar.
