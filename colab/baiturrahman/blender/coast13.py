@@ -159,8 +159,8 @@ def cutaway(col):
     o = []
     y0 = c.y - 2.0
     # soil block with two pits holding the footings (rendered as solid soil around them)
-    o.append(J.box("cut_soilL", (c.x - 1.0, c.y + 3.0, c.z - 2.5), (12.0, 10.0, 5.0), soil))
-    o.append(J.box("cut_soilR", (c.x + 10.5, c.y + 3.0, c.z - 2.5), (11.0, 10.0, 5.0), soil))
+    o.append(J.box("cut_soilL", (c.x - 1.0, c.y + 3.0, c.z - 5.0), (12.0, 10.0, 10.0), soil))
+    o.append(J.box("cut_soilR", (c.x + 10.5, c.y + 3.0, c.z - 5.0), (11.0, 10.0, 10.0), soil))
     o.append(J.box("cut_grass", (c.x + 4.0, c.y + 3.0, c.z + 0.03), (26.0, 10.0, 0.06), grass))
     o.append(J.box("cut_back", (c.x + 4.0, c.y + 60.0, c.z - 0.02), (300.0, 100.0, 0.04), grass))
     # mosque: wide reinforced footing, stem wall, raised plinth, thick brick wall, plaster skin outside

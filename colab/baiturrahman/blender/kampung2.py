@@ -55,7 +55,7 @@ def roof_mat(kind):
     elif kind == "zinc":
         m = pbr("k_roof_zinc", "corrugated_iron_02", scale=1.6, tint=(0.62, 0.62, 0.6), macro=0.35)
     else:
-        m = pbr("k_roof_tile", "box_profile_metal_sheet", scale=0.8, tint=(0.62, 0.30, 0.18), macro=0.35)
+        m = pbr("k_roof_tile", "corrugated_iron_02", scale=1.6, tint=(0.66, 0.34, 0.22), macro=0.35)   # no box-profile normals on flat tops (no UVs)
     _M[key] = m
     return m
 
