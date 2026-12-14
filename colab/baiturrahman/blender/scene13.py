@@ -12,7 +12,7 @@ import props13 as P
 
 WL = 1.4                 # flood level at the mosque (water reaches the top step; silt line on the walls)
 EVAC = Vector((-150.0, -150.0, 0.0))
-SIREN = Vector((62.0, -91.0, 0.0))
+SIREN = Vector((40.0, -84.0, 0.0))
 
 
 def _sun(elev=22.0, rot=-113.0, energy=4.4):
@@ -301,7 +301,7 @@ def shot_P(col, f0, f1, spec):
     CO.cutaway(col)
     spec["proj"] = {"fondasi": f"{CO.CUT.x},{CO.CUT.y},{CO.CUT.z - 2.0}", "dinding": f"{CO.CUT.x},{CO.CUT.y},{CO.CUT.z + 4.0}",
                     "rumah": f"{CO.CUT.x + 9.0},{CO.CUT.y},{CO.CUT.z + 1.6}"}
-    return _cam(CO.CUT + Vector((4.5, -19.0, 2.6)), CO.CUT + Vector((4.5, 0, 0.6)), 32)
+    return _cam(CO.CUT + Vector((3.2, -30.0, 2.2)), CO.CUT + Vector((3.2, 0, 1.6)), 30)
 
 
 def _flood_state(col, f0=None, f1=None, z0=None, level=WL, radius=260, flow=(-3.0, 0.0)):
@@ -391,10 +391,10 @@ def shot_X(col, f0, f1, spec):
     sesudah(col, debris_yard=False)
     spots = []
     for r in range(3):
-        for k in range(16):
-            spots.append((-21 + k * 2.8, W.HALL[2] - 1.4 - r * 1.6, W.PL + 0.05, math.pi))
+        for k in range(18):
+            spots.append((-23 + k * 2.7, -29.6 - r * 1.5, 0.05, math.pi))
     P.crowd(col, spots, seed=91)
-    return _cam((5, -35, 2.7), (0, -18, 3.0), 30)
+    return _cam((10, -52, 3.2), (0, -26, 3.2), 26)
 
 
 # ------------------------------------------------------------------ SOLUSI (today)
@@ -406,7 +406,7 @@ def shot_Y(col, f0, f1, spec):
 def shot_Z(col, f0, f1, spec):
     kini(col, radius=200)
     spec["proj"] = {"sirene": f"{SIREN.x},{SIREN.y},13.5"}
-    return _cam(SIREN + Vector((-14, -21, 1.8)), SIREN + Vector((0, 0, 10.5)), 26)
+    return _cam(SIREN + Vector((7, -13, 1.7)), SIREN + Vector((-1, 0, 10.0)), 24)
 
 
 def shot_AA(col, f0, f1, spec):
@@ -424,7 +424,7 @@ def shot_AA(col, f0, f1, spec):
 def shot_AB(col, f0, f1, spec):
     kini(col, radius=260)
     spec["proj"] = {"evak": f"{EVAC.x},{EVAC.y},19", "masjid": "0,0,30"}
-    return _cam((-40, -300, 34), (-70, -70, 10), 30)
+    return _cam((40, -330, 45), (-70, -110, 8), 22)
 
 
 def shot_AC(col, f0, f1, spec):
@@ -434,7 +434,7 @@ def shot_AC(col, f0, f1, spec):
 
 def shot_AD(col, f0, f1, spec):
     kini(col, radius=260, people=_people_ring(18, (-22, 22, -90, -32), 111))
-    return _cam((21, -95, 3.2), (0, -12, 12.5), 24)
+    return _cam((20, -96, 3.5), (0, -14, 13), 22)
 
 
 def shot_AE(col, f0, f1, spec):

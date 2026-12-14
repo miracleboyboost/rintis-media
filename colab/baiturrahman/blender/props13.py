@@ -404,12 +404,10 @@ def evac_building(col, loc, rot=0.0, w=36.0, d=24.0, floors=4, fh=4.2):
         o.append(J.box("ev_par", (0, s * (d / 2 + 0.55), z + 0.7), (w + 1.2, 0.2, 1.0), paint))
         o.append(J.box("ev_par", (s * (w / 2 + 0.55), 0, z + 0.7), (0.2, d + 1.2, 1.0), paint))
     hp = J.cyl("ev_heli", (0, 0, z + 0.22), 7.0, 0.04, flat("heli", (70, 72, 70), 0.8), 48); o.append(hp)
-    # external ramp along one long side (people walk up instead of only stairs)
+    # stair tower at one end (people climb to the roof refuge)
+    o.append(J.box("ev_stair", (w / 2 + 3.0, 0, floors * fh / 2 + 0.6), (4.6, 7.0, floors * fh + 1.2), paint))
     for f in range(floors):
-        rz = f * fh
-        r = J.box("ev_ramp", (0, -d / 2 - 3.2, rz + fh / 2), (w * 0.9, 2.4, 0.3), conc)
-        r.rotation_euler = (0, math.atan2(fh, w * 0.9) * (1 if f % 2 == 0 else -1), 0)
-        o.append(r)
+        o.append(J.box("ev_sw", (w / 2 + 5.32, 0, f * fh + fh * 0.6), (0.05, 4.0, 1.2), glass))
     o.append(J.box("ev_ground", (0, 0, 0.05), (w + 2, d + 2, 0.1), conc))
     for p in o:
         p.parent = root

@@ -151,7 +151,7 @@ def cutaway(col):
     """ILUSTRASI: section through the ground: mosque footing + plinth + 0.8 m brick wall (left) beside a house wall of
     single planks on a shallow footing (right). The camera looks at the cut face (y = CUT.y - 2)."""
     c = CUT
-    soil = pbr("cut_soil", "excavated_soil_wall", scale=2.0, tint=(0.82, 0.76, 0.66), macro=0.3)
+    soil = pbr("cut_soil", "brown_mud_dry", scale=2.5, tint=(0.72, 0.62, 0.50), macro=0.3)
     brick = pbr("cut_brick", "red_brick_03", scale=1.6, tint=(0.80, 0.74, 0.70), macro=0.2)
     conc = pbr("cut_conc", "concrete_wall_008", scale=2.0, tint=(0.66, 0.64, 0.60), macro=0.2)
     m = W.mats()

@@ -518,7 +518,9 @@ def city(col, seed=7, radius=420.0, near=True, ruined=False):
         o.append(J.box("road", c, s, m["asphalt"]))
     if near:
         # ruko rows facing the mosque across the ring road
-        o += ruko(x0 - 60, y0 - rw, 40, 1, rnd, col=None)                 # front (east) street
+        o += ruko(x0 - 60, y0 - rw, 15, 1, rnd, col=None)                 # front (east) street: rows either side
+        o += ruko(62.0, y0 - rw, 15, 1, rnd, col=None)                     # of the open square in front of the gate
+        o.append(J.box("square", (0, y0 - rw - 60, 0.01), (124, 120, 0.03), m["pave"]))
         o += ruko(x0 - 60, y1 + rw, 40, -1, rnd, col=None)                  # back street
         o += ruko(x0 - rw, y0 - 30, 26, 1, rnd, col=None, along="y")       # south street
         o += ruko(x1 + rw, y0 - 30, 26, -1, rnd, col=None, along="y")      # north street
@@ -527,6 +529,8 @@ def city(col, seed=7, radius=420.0, near=True, ruined=False):
         for gy in range(-int(radius / 40), int(radius / 40) + 1):
             cx, cy = gx * 40.0, gy * 40.0
             if x0 - 40 < cx < x1 + 40 and y0 - 40 < cy < y1 + 40:
+                continue
+            if abs(cx) < 80 and cy < y0:          # open square / field in front of the mosque (camera corridor)
                 continue
             d = math.hypot(cx, cy)
             if d > radius:
