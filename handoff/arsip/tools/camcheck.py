@@ -11,10 +11,13 @@ Batas (feedback user 14 Des, #11 Woyla: "muter muter ga jelas, bikin pusing"):
   - tidak boleh bolak-balik kiri-kanan (>10 derajat tiap arah) dalam 3 detik
   - kemiringan pandang (pitch) berubah                <= 15 derajat/detik
   - frame top-down (pitch < -75) dilewati: yaw di sana tidak bermakna
+  - "aliran" = kecepatan kamera / jarak ke titik tatap <= 0.35 per detik
+    (santai: 3 m dari objek -> maks 1 m/dtk; 100 m -> 35 m/dtk). Di #11 latihan
+    nembak 1.2-2.0/dtk dan lompatan ke Bangkok 7.5/dtk = bikin pusing.
 """
 import numpy as np
 
-YAW_1S, YAW_5S, PITCH_1S, REV_DEG = 20.0, 60.0, 15.0, 10.0
+YAW_1S, YAW_5S, PITCH_1S, REV_DEG, FLOW = 20.0, 60.0, 15.0, 10.0, 0.35
 
 
 def angles(pos, tgt):
@@ -30,6 +33,8 @@ def report(pos, tgt, fps=24, quiet=False):
     ok = pitch > -75
     dy = np.diff(yaw) * (ok[1:] & ok[:-1])
     dp = np.diff(pitch)
+    pos, tgt = np.asarray(pos, float), np.asarray(tgt, float)
+    flow = np.linalg.norm(np.diff(pos, axis=0), axis=1) * fps / np.maximum(np.linalg.norm(tgt - pos, axis=1)[1:], 1.0)
     bad = []
     for s in range(0, n - fps, fps):
         y1 = abs(dy[s:s + fps].sum())
@@ -42,6 +47,8 @@ def report(pos, tgt, fps=24, quiet=False):
         if y5 > YAW_5S: why.append(f"yaw {y5:.0f}° dlm 5 dtk")
         if rev: why.append("bolak-balik kiri-kanan")
         if p1 > PITCH_1S: why.append(f"pitch {p1:.0f}°/dtk")
+        f1 = flow[s:s + fps].mean()
+        if f1 > FLOW: why.append(f"terlalu cepat (aliran {f1:.2f}/dtk)")
         if why:
             bad.append((s // fps, ", ".join(why)))
     if not quiet:
