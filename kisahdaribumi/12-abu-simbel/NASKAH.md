@@ -1,4 +1,4 @@
-# #12 Abu Simbel: naskah v1 (menunggu acc)
+# #12 Abu Simbel: naskah v1 (ACC user 14 Des)
 
 Alur: MASALAH → HAMBATAN → PENANGANAN (3 langkah) → KLIMAKS → TWIST → PENUTUP. ±190 kata, perkiraan 95–110 dtk.
 Gaya edit baru: satu objek (fasad kuil besar Abu Simbel) sepanjang video, kamera hampir diam, ganti sudut tiap ±3 dtk di jeda kalimat, full 3D tanpa header.
