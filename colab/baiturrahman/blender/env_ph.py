@@ -72,7 +72,7 @@ def hdri_world(name, sun_az=None, rot_deg=0.0, light=1.0, sun=3.0, backplate=Tru
     return lamp, d
 
 
-def pbr(name, tex_id, scale=4.0, tint=(1, 1, 1), rough_add=0.0, disp=0.0, macro=0.35, box=False):
+def pbr(name, tex_id, scale=4.0, tint=(1, 1, 1), rough_add=0.0, disp=0.0, macro=0.35, box=False, bump=False):
     """Poly Haven texture set; object-space planar UV (x,y) / scale m. macro: large-scale brightness variation."""
     td = os.path.join(PH, "tex", tex_id)
     m = bpy.data.materials.new(name); m.use_nodes = True
@@ -113,7 +113,12 @@ def pbr(name, tex_id, scale=4.0, tint=(1, 1, 1), rough_add=0.0, disp=0.0, macro=
             L.new(r.outputs["Color"], ad.inputs[0]); L.new(ad.outputs[0], b.inputs["Roughness"])
         else:
             L.new(r.outputs["Color"], b.inputs["Roughness"])
-    if n:
+    if n and bump:
+        # tangent-free relief (flat roof tops with planar mapping went black with the tangent-space normal map)
+        bw = N.new("ShaderNodeRGBToBW"); L.new(d.outputs["Color"], bw.inputs["Color"])
+        bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.25; bp.inputs["Distance"].default_value = 0.02
+        L.new(bw.outputs["Val"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
+    elif n:
         nm = N.new("ShaderNodeNormalMap"); L.new(n.outputs["Color"], nm.inputs["Color"]); L.new(nm.outputs["Normal"], b.inputs["Normal"])
     try:
         b.inputs["Specular IOR Level"].default_value = 0.3

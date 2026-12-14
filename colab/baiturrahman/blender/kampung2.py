@@ -51,11 +51,11 @@ def roof_mat(kind):
     if key in _M:
         return _M[key]
     if kind == "rust":
-        m = pbr("k_roof_rust", "corrugated_iron_02", scale=1.6, tint=(0.62, 0.40, 0.28), macro=0.45)
+        m = pbr("k_roof_rust", "corrugated_iron_02", scale=1.6, tint=(0.62, 0.40, 0.28), macro=0.45, bump=True)
     elif kind == "zinc":
-        m = pbr("k_roof_zinc", "corrugated_iron_02", scale=1.6, tint=(0.62, 0.62, 0.6), macro=0.35)
+        m = pbr("k_roof_zinc", "corrugated_iron_02", scale=1.6, tint=(0.62, 0.62, 0.6), macro=0.35, bump=True)
     else:
-        m = pbr("k_roof_tile", "corrugated_iron_02", scale=1.6, tint=(0.66, 0.34, 0.22), macro=0.35)   # no box-profile normals on flat tops (no UVs)
+        m = pbr("k_roof_tile", "corrugated_iron_02", scale=1.6, tint=(0.66, 0.34, 0.22), macro=0.35, bump=True)   # no box-profile normals on flat tops (no UVs)
     _M[key] = m
     return m
 
