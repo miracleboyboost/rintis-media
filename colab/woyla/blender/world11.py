@@ -101,6 +101,9 @@ CAM = [
 ]
 
 
+DETOURS = [(1870, 1905, km(47.9, -15.9, 2.6), km(46.7, -14.3, 0.8))]
+
+
 def camera_arrays():
     frames = np.arange(NF)
     keys = []
@@ -130,6 +133,14 @@ def camera_arrays():
         for i, f in enumerate(fr):
             wp, R = woyla_xf(f)
             pos[f] = wp + np.array(R @ V(tuple(lp[i]))); tgt[f] = wp + np.array(R @ V(tuple(lt[i])))
+    # detours: bend the path inside (f0, f1) only (sin^2 weight, zero at both ends with zero slope), so frames
+    # outside stay bit-identical to the Colab render. (v3, 14 Dec: 1871-1904 passed through the shooter's legs)
+    for f0, f1, P, Tg in DETOURS:
+        fm = (f0 + f1) // 2
+        dp, dt = P[1] - pos[fm], Tg[1] - tgt[fm]
+        for f in range(f0 + 1, f1):
+            w = math.sin(math.pi * (f - f0) / (f1 - f0)) ** 2
+            pos[f] = pos[f] + w * dp; tgt[f] = tgt[f] + w * dt
     return pos, tgt, lens
 
 
