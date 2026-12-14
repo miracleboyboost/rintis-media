@@ -312,3 +312,13 @@ Dunia:
 7. Kiruna, Swedia: satu kota dipindah (gereja diangkut utuh) karena tambang di bawahnya.
 8. Terowongan Channel 1990: dua tim menggali dari Inggris & Prancis, bertemu meleset cuma ±35 cm.
 Semua angka WAJIB dicek ke sumber sebelum naskah.
+
+## Ide baru (diusulkan 14 Des, setelah #11 Woyla; gaya edit baru "satu objek" ala contoh LRT; tunggu user pilih)
+Syarat: SATU objek jadi panggung sepanjang video (kamera hampir diam, ganti sudut tiap ±3 dtk), alur MASALAH → PENANGANAN → SOLUSI + klimaks.
+1. Gedung Citicorp, New York (1978): pertanyaan mahasiswa membongkar cacat desain, gedung bisa roboh kena angin samping; sambungan dilas diam-diam tiap malam, lalu badai datang. Objek: satu gedung.
+2. Menara Pisa diselamatkan (1990–2001): miringnya terus bertambah, ditutup, pemberat timah, percobaan yang malah bikin menara bergerak, lalu tanah di bawahnya dikorek sedikit demi sedikit. Objek: satu menara.
+3. Kuil Abu Simbel dipindah (1964–1968): mau tenggelam oleh danau bendungan Aswan, dipotong jadi ribuan blok lalu disusun lagi lebih tinggi. Objek: satu kuil.
+4. Borobudur dipugar (1970-an, UNESCO): air merusak dari dalam, teras dibongkar batu demi batu untuk dipasang saluran air lalu disusun lagi. Objek: satu candi.
+5. Jembatan Ampera, Palembang: bagian tengahnya dulu bisa diangkat supaya kapal lewat, lalu berhenti diangkat. Objek: satu jembatan.
+6. Kereta rel gigi Ambarawa–Bedono: tanjakan terlalu curam untuk roda biasa, solusinya rel bergerigi. Objek: satu lokomotif di satu tanjakan.
+Semua angka WAJIB dicek ke sumber sebelum naskah.

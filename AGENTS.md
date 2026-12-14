@@ -44,6 +44,7 @@ Diperbarui: **9 Des 2026, 17.10 WIB**.
 **Cerita**
 - **Transisi antar adegan WAJIB smooth, tidak boleh kepotong (teguran user 10 Des, #08).** Kamera zoom masuk/mundur menyambung, perubahan waktu terjadi di dalam adegan (misalnya air surut/naik), lokasi info tetap di tempat cerita. Detail: STANDAR_VIDEO.md aturan 44.
 - **Kamera TIDAK boleh muter-muter (teguran user 14 Des, #11).** Gerak lurus dan pelan: dorong maju, mundur, naik/turun, geser. Tidak boleh mengorbit, berputar, atau whip pan. Adegan pendukung ditaruh DEKAT objek utama (contoh: latihan nembak di samping pesawat, bukan lapangan jauh), kamera geser santai. Yaw ≤ 20°/dtk, ≤ 60° per 5 dtk, kecepatan ÷ jarak objek ≤ 0,35/dtk, dicek `handoff/arsip/tools/camcheck.py` sebelum preview. Detail: STANDAR_VIDEO.md aturan 46.
+- **Gaya edit sejak 14 Des (contoh LRT Kuningan, `handoff/referensi_gaya/README.md` contoh 4):** satu objek utama sepanjang video, kamera hampir diam, ganti sudut dengan potongan bersih tiap ±3 dtk di jeda kalimat (ke sudut lain objek yang sama), info digambar di objek. Full 3D, TANPA header/judul putih di atas. Detail: STANDAR_VIDEO.md aturan 46.
 - **Alur naskah MASALAH → PENANGANAN → SOLUSI dengan klimaks (feedback user #10, 13 Des).** Bukan sekadar cerita kejadian + daftar tindakan. Detail: KISAHDARIBUMI.md bagian Naskah.
 - **Ending tidak boleh berhenti mendadak.** Setelah kalimat callback ke hook, beri penutup sekitar 3–5 detik: kalimat yang "mengendap", kamera mundur pelan, musik memudar.
 - Tanpa kuis (default sejak #06). Ajakan komentar cukup di caption.
