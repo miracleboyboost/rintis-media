@@ -1,7 +1,15 @@
 # Kisah dari Bumi #11: Operasi Woyla 1981
 
 - **File:** kisahdaribumi_11_woyla.mp4 (1080×1920, 24 fps, 149 dtk, 91 MB, −15 LUFS), thumbnail thumb_11_woyla.jpg
-- **Status:** menunggu dicek user. **Belum dijadwalkan.**
+- **Status:** **TERJADWAL** Senin 14 Des 2026, 17.00 WIB (10.00 UTC) di 5 platform, dengan thumbnail (`customThumbnail: true`). User: "acc, jadwalkan jam 17.00 hari ini".
+
+| Platform | ID jadwal | Link |
+|---|---|---|
+| TikTok | 6b1f8e87e523dfa8291420be | |
+| FB reel | 6b1f8e883a437f18cc363cc3 | |
+| IG (share ke feed) | 6b1f8e89e523dfa82914215b | |
+| Threads (tanpa hashtag) | 6b1f8e8ae523dfa829142179 | |
+| YouTube Shorts | 6b1f8e8ae523dfa82914219a | |
 - **Media:** raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/11-woyla/{kisahdaribumi_11_woyla.mp4, thumb_11_woyla.jpg}
 
 ## Judul YouTube
