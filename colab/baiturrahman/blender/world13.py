@@ -472,7 +472,7 @@ def ruko(x, y, n, face, rnd, floors=3, depth=14.0, unit=4.6, z=0.0, col=None, al
     objs = []
     for k in range(n):
         h = floors * 3.6 + rnd.uniform(-0.2, 0.4)
-        fl = floors if rnd.random() > 0.2 else max(2, floors - 1)
+        fl = floors
         h = fl * 3.6
         if along == "x":
             cx, cy = x + (k + 0.5) * unit, y - face * depth / 2

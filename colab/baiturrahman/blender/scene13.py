@@ -301,7 +301,7 @@ def shot_P(col, f0, f1, spec):
     CO.cutaway(col)
     spec["proj"] = {"fondasi": f"{CO.CUT.x},{CO.CUT.y},{CO.CUT.z - 2.0}", "dinding": f"{CO.CUT.x},{CO.CUT.y},{CO.CUT.z + 4.0}",
                     "rumah": f"{CO.CUT.x + 9.0},{CO.CUT.y},{CO.CUT.z + 1.6}"}
-    return _cam(CO.CUT + Vector((3.2, -30.0, 2.2)), CO.CUT + Vector((3.2, 0, 1.6)), 30)
+    return _cam(CO.CUT + Vector((3.2, -30.0, 1.6)), CO.CUT + Vector((3.2, 0, 1.0)), 36)
 
 
 def _flood_state(col, f0=None, f1=None, z0=None, level=WL, radius=260, flow=(-3.0, 0.0)):
@@ -424,7 +424,7 @@ def shot_AA(col, f0, f1, spec):
 def shot_AB(col, f0, f1, spec):
     kini(col, radius=260)
     spec["proj"] = {"evak": f"{EVAC.x},{EVAC.y},19", "masjid": "0,0,30"}
-    return _cam((80, -300, 50), (-58, -92, 6), 22)
+    return _cam((-205, -235, 24), (-60, -60, 10), 26)
 
 
 def shot_AC(col, f0, f1, spec):

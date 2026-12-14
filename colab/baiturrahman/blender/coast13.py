@@ -164,8 +164,8 @@ def cutaway(col):
     o.append(J.box("cut_grass", (c.x + 4.0, c.y + 3.0, c.z + 0.03), (26.0, 10.0, 0.06), grass))
     o.append(J.box("cut_back", (c.x + 4.0, c.y + 60.0, c.z - 0.02), (300.0, 100.0, 0.04), grass))
     # mosque: wide reinforced footing, stem wall, raised plinth, thick brick wall, plaster skin outside
-    o.append(J.box("cut_footing", (c.x, c.y + 3.0, c.z - 3.3), (4.6, 10.0, 1.0), conc))
-    o.append(J.box("cut_stem", (c.x, c.y + 3.0, c.z - 1.4), (1.4, 10.0, 2.8), conc))
+    o.append(J.box("cut_footing", (c.x, c.y + 3.0 - 0.04, c.z - 3.3), (4.6, 10.0, 1.0), conc))
+    o.append(J.box("cut_stem", (c.x, c.y + 3.0 - 0.04, c.z - 1.4), (1.4, 10.0, 2.8), conc))
     o.append(J.box("cut_plinth", (c.x - 2.0, c.y + 3.0, c.z + W.PL / 2), (5.0, 10.0, W.PL), m["step"]))
     o.append(J.box("cut_wall", (c.x, c.y + 3.0, c.z + W.PL + 4.0), (0.8, 10.0, 8.0), brick))
     o.append(J.box("cut_skin", (c.x + 0.42, c.y + 3.0 + 0.04, c.z + W.PL + 4.0), (0.05, 10.0, 8.0), m["white"]))
@@ -179,7 +179,7 @@ def cutaway(col):
     # house: plank wall on posts with a shallow footing, tin roof
     planks = pbr("cut_planks", "weathered_planks", scale=1.2, macro=0.3, box=True)
     hx = c.x + 9.0
-    o.append(J.box("cut_hfoot", (hx, c.y + 3.0, c.z - 0.25), (0.5, 10.0, 0.5), conc))
+    o.append(J.box("cut_hfoot", (hx, c.y + 3.0 - 0.04, c.z - 0.25), (0.5, 10.0, 0.5), conc))
     o.append(J.box("cut_hwall", (hx, c.y + 3.0, c.z + 1.6), (0.12, 10.0, 3.2), planks))
     o.append(J.box("cut_hfloor", (hx - 2.0, c.y + 3.0, c.z + 0.25), (4.0, 10.0, 0.12), planks))
     r = J.box("cut_hroof", (hx - 1.6, c.y + 3.0, c.z + 3.5), (4.6, 10.0, 0.04), K.roof_mat("rust"))
