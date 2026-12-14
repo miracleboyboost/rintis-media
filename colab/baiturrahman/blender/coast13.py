@@ -40,14 +40,14 @@ def beach_z(x, y):
 
 def coast(col, f0, f1):
     rnd = random.Random(7)
-    sand = pbr("c_sand", "coast_sand_04", scale=3.0, tint=(0.78, 0.74, 0.66), macro=0.35)
+    sand = pbr("c_sand", "coast_sand_04", scale=3.0, tint=(1.15, 1.08, 0.92), macro=0.35)
     floor = P.mud_mat("c_seabed", wet=0.9)
     xs = [X0 - 300 + i * 4.0 for i in range(76)] + [X0 + 4 + i * 6.0 for i in range(200)]
     ys = [-500 + j * 8.0 for j in range(126)]
     _heightfield("land", [x for x in xs if x <= X0 + 30], ys, beach_z, sand, col)
     _heightfield("seabed", [x for x in xs if x >= X0 + 26], ys, beach_z, floor, col)
     # sea: draws back from +0.3 m to -2.8 m
-    sea = J.sea_water(size=2500, rgb=(50, 70, 66), wave=0.2)
+    sea = J.sea_water(size=2500, rgb=(46, 82, 84), wave=0.25)
     sea.location = (X0 + 2500 - 40, 0, 0.3)
     sea.keyframe_insert("location", index=2, frame=f0)
     sea.location.z = -2.8; sea.keyframe_insert("location", index=2, frame=f1)

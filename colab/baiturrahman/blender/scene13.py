@@ -233,16 +233,18 @@ def shot_J(col, f0, f1, spec):
     _sun()
     import coast13 as CO
     CO.coast(col, f0, f1)
-    return _cam((CO.X0 - 40, -8, 5.0), (CO.X0 + 160, 10, 0.0), 40)
+    return _cam((CO.X0 - 22, -46, 7.5), (CO.X0 + 110, 24, -1.2), 30)
 
 
 def shot_K(col, f0, f1, spec):
     """black water full of debris enters the city: the tongue comes down the front street toward the camera."""
     pagi(col, people=None, radius=220)
-    P.front_wave(col, (-118, -96), 70.0, 4.0, f0, f1, h=2.4)
-    lvl = lambda f: 2.2
-    P.debris(col, 40, (4, 70, -116, -98), seed=21, level=lvl, f0=f0, f1=f1, drift=(-6.0, 0.0))
-    return _cam((-34, -104, 2.8), (20, -104, 2.2), 28)
+    xs, xe = 52.0, -4.0
+    P.front_wave(col, (-118, -96), xs, xe, f0, f1, h=3.0)
+    v = (xe - xs) / ((f1 - f0) / 24.0)
+    P.debris(col, 46, (xs + 1.5, xs + 60, -116, -98), seed=21, level=2.9, f0=f0, f1=f1, drift=(v, 0.0),
+             kinds=("plank", "sheet", "beam", "trunk", "plank", "sheet", "car"))
+    return _cam((-22, -104, 2.4), (20, -104, 2.6), 26)
 
 
 def shot_L(col, f0, f1, spec):
@@ -269,22 +271,27 @@ def shot_M(col, f0, f1, spec):
 
 
 def shot_N(col, f0, f1, spec):
+    """hundreds go in: people on the steps and the porch, entering through the arches."""
     pagi(col, radius=200)
     spots = []
     rnd = random.Random(11)
-    for i in range(46):
-        spots.append((rnd.uniform(-26, 26), rnd.uniform(W.POR_Y + 0.8, W.HALL[2] - 0.8), W.PL + 0.05, rnd.uniform(-0.6, 0.6) + math.pi))
+    for i in range(40):
+        spots.append((rnd.uniform(-24, 24), rnd.uniform(W.POR_Y + 0.8, W.HALL[2] - 0.8), W.PL + 0.05, rnd.uniform(-0.6, 0.6) + math.pi))
+    for i in range(30):
+        k = rnd.randint(0, 4)
+        y = W.POR_Y - 2.0 - k * 0.42
+        spots.append((rnd.uniform(-14, 14), y + rnd.uniform(-0.1, 0.1), W.PL * (5 - k) / 5 - 0.05, math.pi + rnd.uniform(-0.3, 0.3)))
+    for i in range(18):
+        spots.append((rnd.uniform(-12, 12), rnd.uniform(-33, W.POR_Y - 3.6), 0.05, math.pi + rnd.uniform(-0.3, 0.3)))
     P.crowd(col, spots)
-    return _cam((9, -37, 2.6), (0, -21, 3.6), 30)
+    return _cam((15, -44, 3.6), (3, -24, 3.2), 26)
 
 
 def shot_O(col, f0, f1, spec):
     """mosque side wall vs a timber/plaster house outside the south fence (labels in Remotion)."""
     pagi(col, radius=200)
-    rnd = random.Random(31)
-    K.house(-92.0, -38.0, 7.0, 6.0, 1, rnd, face=1)
-    spec["proj"] = {"rumah": "-92,-38,4.5", "masjid": "-28,-10,8"}
-    return _cam((-118, -78, 4.2), (-44, -16, 7), 26)
+    spec["proj"] = {"rumah": "-62,-119,11", "masjid": "-28,-10,10"}
+    return _cam((-74, -134, 27), (-22, -30, 6), 26)
 
 
 def shot_P(col, f0, f1, spec):

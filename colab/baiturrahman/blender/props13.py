@@ -38,10 +38,10 @@ def flood_mat(name="flood", flow_ob=None, rgb=(40, 34, 24)):
     L.new(mp.outputs["Vector"], n1.inputs["Vector"])
     rp = N.new("ShaderNodeValToRGB")
     e = rp.color_ramp.elements
-    e[0].position = 0.35; e[0].color = (*J.lin(rgb), 1)
-    e[1].position = 0.72; e[1].color = (*J.lin((96, 80, 58)), 1)
+    e[0].position = 0.45; e[0].color = (*J.lin(rgb), 1)
+    e[1].position = 0.80; e[1].color = (*J.lin((74, 62, 46)), 1)
     L.new(n1.outputs["Fac"], rp.inputs["Fac"]); L.new(rp.outputs["Color"], b.inputs["Base Color"])
-    rr = N.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = 0.16; rr.inputs["To Max"].default_value = 0.55
+    rr = N.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = 0.05; rr.inputs["To Max"].default_value = 0.30
     L.new(n1.outputs["Fac"], rr.inputs["Value"]); L.new(rr.outputs["Result"], b.inputs["Roughness"])
     try:
         b.inputs["Specular IOR Level"].default_value = 0.35
@@ -139,7 +139,8 @@ def _beam(rnd):
 
 def _trunk(rnd):
     m = _M.get("bark") or _M.setdefault("bark", pbr("d_bark", "dark_wood", scale=0.8, macro=0.3, box=True))
-    o = J.cyl("deb_trunk", (0, 0, 0), rnd.uniform(0.15, 0.3), rnd.uniform(4, 8), m, 10, rot=(0, math.pi / 2, 0))
+    o = J.cyl("deb_trunk", (0, 0, 0), rnd.uniform(0.15, 0.3), rnd.uniform(4, 8), m, 10)
+    o.data.transform(__import__("mathutils").Matrix.Rotation(math.pi / 2, 4, "Y"))     # lying along X
     return o
 
 
