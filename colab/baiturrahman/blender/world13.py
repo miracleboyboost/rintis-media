@@ -474,7 +474,7 @@ def ruko(x, y, n, face, rnd, floors=3, depth=14.0, unit=4.6, z=0.0, col=None, al
     for k in range(n):
         h = floors * 3.6 + rnd.uniform(-0.2, 0.4)
         fl = floors
-        h = fl * 3.6
+        h = fl * 3.6 + (0.35 if along == "y" else 0.0)   # side rows overlap the street rows at corners: no coplanar tops (black squares)
         if along == "x":
             cx, cy = x + (k + 0.5) * unit, y - face * depth / 2
             fx, fy = cx, y
