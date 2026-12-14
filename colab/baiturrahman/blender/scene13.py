@@ -199,12 +199,12 @@ def shot_E(col, f0, f1, spec):
 
 def shot_F(col, f0, f1, spec):
     pagi(col, people=_people_ring(6, (-10, 10, -96, -84), 6))
-    return _cam((9, -114, 1.7), (0, -80, 17), 24)
+    return _cam((8, -96, 1.7), (0, -80, 17), 22)
 
 
 def shot_F2(col, f0, f1, spec):
     pagi(col, radius=420)
-    return _cam((-125, -175, 46), (0, -24, 8), 30)
+    return _cam((-72, -128, 40), (0, -22, 6), 28)
 
 
 def shot_G(col, f0, f1, spec):
@@ -219,12 +219,12 @@ def shot_G(col, f0, f1, spec):
 def shot_H(col, f0, f1, spec):
     mq = pagi(col, tower_tilt=2.6)
     _cracks(mq["tower_root"])
-    return _cam((-11, -106, 1.6), (0, -62, 14), 24)
+    return _cam((-10, -96, 1.6), (0, -62, 14), 22)
 
 
 def shot_I(col, f0, f1, spec):
     """street outside the front fence: people gathered after the quake; no warning siren anywhere."""
-    pagi(col, people=_people_ring(18, (-40, 30, -110, -100), 8), tower_tilt=2.6)
+    pagi(col, people=_people_ring(16, (-52, -28, -110, -100), 8), tower_tilt=2.6)
     return _cam((-62, -106, 2.0), (10, -88, 7), 26)
 
 
