@@ -151,9 +151,9 @@ def cutaway(col):
     """ILUSTRASI: section through the ground: mosque footing + plinth + 0.8 m brick wall (left) beside a house wall of
     single planks on a shallow footing (right). The camera looks at the cut face (y = CUT.y - 2)."""
     c = CUT
-    soil = pbr("cut_soil", "brown_mud_dry", scale=2.5, tint=(0.72, 0.62, 0.50), macro=0.3)
-    brick = pbr("cut_brick", "red_brick_03", scale=1.6, tint=(0.80, 0.74, 0.70), macro=0.2)
-    conc = pbr("cut_conc", "concrete_wall_008", scale=2.0, tint=(0.66, 0.64, 0.60), macro=0.2)
+    soil = pbr("cut_soil", "brown_mud_dry", scale=2.5, tint=(0.72, 0.62, 0.50), macro=0.3, box=True)
+    brick = pbr("cut_brick", "red_brick_03", scale=1.6, tint=(0.80, 0.74, 0.70), macro=0.2, box=True)
+    conc = pbr("cut_conc", "concrete_wall_008", scale=2.0, tint=(0.66, 0.64, 0.60), macro=0.2, box=True)
     m = W.mats()
     grass = m["grass"]
     o = []
@@ -177,7 +177,7 @@ def cutaway(col):
     # the dark cut faces of soil are what the camera reads as "underground"; a thin edge line marks the ground
     o.append(J.box("cut_edge", (c.x + 4.0, y0 - 0.01, c.z - 0.03), (26.0, 0.02, 0.06), J.flat("cut_line", (40, 34, 26), 0.9)))
     # house: plank wall on posts with a shallow footing, tin roof
-    planks = pbr("cut_planks", "weathered_planks", scale=1.2, macro=0.3)
+    planks = pbr("cut_planks", "weathered_planks", scale=1.2, macro=0.3, box=True)
     hx = c.x + 9.0
     o.append(J.box("cut_hfoot", (hx, c.y + 3.0, c.z - 0.25), (0.5, 10.0, 0.5), conc))
     o.append(J.box("cut_hwall", (hx, c.y + 3.0, c.z + 1.6), (0.12, 10.0, 3.2), planks))

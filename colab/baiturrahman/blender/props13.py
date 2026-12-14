@@ -403,7 +403,7 @@ def evac_building(col, loc, rot=0.0, w=36.0, d=24.0, floors=4, fh=4.2):
     for s in (-1, 1):
         o.append(J.box("ev_par", (0, s * (d / 2 + 0.55), z + 0.7), (w + 1.2, 0.2, 1.0), paint))
         o.append(J.box("ev_par", (s * (w / 2 + 0.55), 0, z + 0.7), (0.2, d + 1.2, 1.0), paint))
-    hp = J.cyl("ev_heli", (0, 0, z + 0.22), 7.0, 0.04, flat("heli", (70, 72, 70), 0.8), 48); o.append(hp)
+    hp = J.cyl("ev_heli", (0, 0, z + 0.22), 7.0, 0.04, flat("heli", (112, 114, 108), 0.8), 48); o.append(hp)
     # stair tower at one end (people climb to the roof refuge)
     o.append(J.box("ev_stair", (w / 2 + 3.0, 0, floors * fh / 2 + 0.6), (4.6, 7.0, floors * fh + 1.2), paint))
     for f in range(floors):

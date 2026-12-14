@@ -424,7 +424,7 @@ def shot_AA(col, f0, f1, spec):
 def shot_AB(col, f0, f1, spec):
     kini(col, radius=260)
     spec["proj"] = {"evak": f"{EVAC.x},{EVAC.y},19", "masjid": "0,0,30"}
-    return _cam((40, -330, 45), (-70, -110, 8), 22)
+    return _cam((80, -300, 50), (-58, -92, 6), 22)
 
 
 def shot_AC(col, f0, f1, spec):
@@ -434,7 +434,7 @@ def shot_AC(col, f0, f1, spec):
 
 def shot_AD(col, f0, f1, spec):
     kini(col, radius=260, people=_people_ring(18, (-22, 22, -90, -32), 111))
-    return _cam((20, -96, 3.5), (0, -14, 13), 22)
+    return _cam((0, -60, 2.2), (0, -14, 11), 22)
 
 
 def shot_AE(col, f0, f1, spec):
