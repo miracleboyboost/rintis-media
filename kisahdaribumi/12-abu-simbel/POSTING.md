@@ -1,7 +1,16 @@
 # Kisah dari Bumi #12: Kuil Abu Simbel dipindah (1964–68)
 
 - **File:** kisahdaribumi_12_abusimbel.mp4 (1080×1920, 24 fps, 130 dtk), thumbnail thumb_12_abusimbel.jpg
-- **Status:** video jadi, menunggu dicek user. BELUM dijadwalkan.
+- **Status:** **TERJADWAL** Selasa 15 Des 2026, 17.00 WIB (10.00 UTC) di 5 platform, dengan thumbnail (`customThumbnail: true`). User: "acc, jadwalkan jam 17.00 besok".
+
+| Platform | ID jadwal | Link |
+|---|---|---|
+| TikTok | 6b1ffcb23a437f18cc555e45 | |
+| FB reel | 6b1ffcb33a437f18cc555e80 | |
+| IG (share ke feed) | 6b1ffcb4e48a8ec8566e8095 | |
+| Threads (tanpa hashtag) | 6b1ffcb53a437f18cc555ee5 | |
+| YouTube Shorts | 6b1ffcb6e523dfa829332c3e | |
+- **Media:** raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/12-abu-simbel/{kisahdaribumi_12_abusimbel.mp4, thumb_12_abusimbel.jpg}
 
 ## Judul YouTube
 Abu Simbel: Kuil 3.200 Tahun Digergaji & Dipindah #shorts
