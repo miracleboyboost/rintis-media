@@ -11,6 +11,7 @@ Isinya kode dan teks saja: skrip Blender, Remotion `src/`, naskah, POSTING.md, C
 | 05-gimli | #04 | Remotion + three.js |
 | 06-seulawah | #06 | Blender (Colab) + Remotion |
 | 07-istiqlal | #07 | Blender (Colab L4) 80% + Remotion 20% |
+| 11-woyla | #11 | Blender (Colab L4) satu dunia + satu jalur kamera, Remotion; `assembly/` = grade, splice frame, proyeksi label |
 | tools | – | `tts_eleven.py` (TTS ElevenLabs; key dari env/proxy, tidak tersimpan), `commons_*.py` (cari referensi Wikimedia) |
 
 Versi terbaru yang siap dipakai ulang:
