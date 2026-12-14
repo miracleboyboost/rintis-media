@@ -105,3 +105,6 @@ Tidak ada #05; nomor dilompati.
 
 ### 9 Des
 - 17.00 WIB: **#03 Palapa tayang di 5 platform**, semua `success`. Semua video yang sudah jadi kini sudah tayang. Berikutnya #08 Jakarta tenggelam (Kamis).
+
+### #11 Woyla (14 Des) — pelajaran
+- Render Colab pertama (3.570 frame) harus diulang sebagian (±880 frame): rumput bandara berpola petak dan apron abu-abu polos saat dilihat dari udara (penutup 14 dtk), kamera menembus dinding hangar (dtk 63–65), pesawat terpotong (dtk ±100). Penyebab: sebelum Colab hanya dites beberapa frame pilihan. Teguran user: "nextnya jangan sampai salah ya" → aturan 45 (preview seluruh jalur kamera tiap 12 frame sebelum Colab).

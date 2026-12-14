@@ -94,3 +94,11 @@ Kejadian: adegan Drip (close-up dripstick di bawah sayap) dan Calc/Quiz (pesawat
       - Whip/blur hanya ±0,3–0,5 dtk dan hanya antara dua sudut pandang di tempat yang SAMA. Langit/HDRI tidak boleh berubah selama whip.
       - Ending kembali ke komposisi pembuka (video loop mulus).
       - Contoh kedua user (11 Des, "galian pipa PAM Jakarta", handoff/referensi_gaya/contoh_galian_pam_contactsheet.jpg): PANGGUNG PENAMPANG TETAP. Satu potongan samping jalan yang sama (fasad gedung di atas, lapisan tanah + air tanah di bawah) dipakai untuk hampir semua info. Kamera cuma geser pelan / zoom ke pipa lalu mundur; yang berubah adalah isinya (air tanah turun, pipa baru tumbuh, pipa tua bocor), bukan gambarnya. Pembuka dan penutup = jalan galian yang sama dari atas (loop).
+
+## Preview seluruh jalur kamera SEBELUM Colab (teguran user 14 Des, #11 Woyla: "nextnya jangan sampai salah ya")
+45. Render Colab HANYA boleh dikirim ke user setelah PREVIEW PENUH lolos. Tes beberapa frame pilihan TIDAK cukup (di #11 lolos tes tapi gagal di frame antara kunci kamera).
+    - Preview = render lokal SETIAP 12 FRAME (±0,5 dtk) dari frame 0 sampai akhir, semua adegan, res 0.25, samples 8 (`blender/preview11.py`). Lihat contact sheet-nya SATU PER SATU.
+    - Yang wajib dicari di preview: (a) kamera menembus dinding/lantai/orang (frame isi tekstur dinding/lantai saja, atau kepala menutup layar); (b) frame kosong abu-abu/langit saja; (c) objek utama terpotong kiri/kanan (aturan 39); (d) tampilan dari udara: tekstur tanah berpola petak berulang, bidang abu-abu polos (apron/landasan tanpa sambungan), batas set yang kelihatan kotak; (e) putih > 3% (qc_white.py).
+    - Titik rawan = frame DI ANTARA dua kunci kamera (interpolasi bisa melewati dinding atau menunduk ke lantai) dan setiap kamera naik ke ketinggian > 30 m di atas set buatan.
+    - Set buatan (bandara, lapangan) yang terlihat dari udara wajib pakai tekstur anti-pola (dua sampel skala besar + variasi warna besar) dan sambungan beton; cek dari ketinggian 50–300 m.
+    - Baru setelah preview bersih: commit, push, kirim link Colab ke user.
