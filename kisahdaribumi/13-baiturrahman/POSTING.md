@@ -1,0 +1,23 @@
+# Kisah dari Bumi #13: Masjid Raya Baiturrahman (tsunami Aceh 2004)
+
+- **File:** kisahdaribumi_13_baiturrahman.mp4 (1080×1920, 24 fps, 115,6 dtk), thumbnail thumb_13_baiturrahman.jpg
+- **Status:** **MENUNGGU CEK USER.** Belum dijadwalkan (jangan dijadwalkan sebelum user acc).
+- **Media:** raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/13-baiturrahman/{kisahdaribumi_13_baiturrahman.mp4, thumb_13_baiturrahman.jpg}
+
+## Judul YouTube
+Disapu Tsunami, Masjid Ini Tetap Berdiri #shorts
+
+## Caption
+26 Desember 2004, tsunami meratakan rumah-rumah di Banda Aceh. Tapi Masjid Raya Baiturrahman tetap berdiri, dan ratusan orang selamat di dalamnya 🕌 Kamu atau keluargamu punya cerita dari hari itu? Tulis di komentar 👇 #tsunamiaceh #bandaaceh #kisahdaribumi
+
+Threads: sama tanpa hashtag.
+YouTube: tambah 1 baris kredit "Visual 3D buatan sendiri (Blender), bukan rekaman asli. Sumber: USGS, National Geographic, Wikipedia."
+
+## Catatan produksi
+- Gaya LRT: satu objek (masjid + halaman + kota sekitar), kamera hampir diam, 33 sudut dipotong di jeda kalimat, full 3D tanpa header. Still ditahan dengan push pelan 3%, 9 shot animasi (menara retak, laut surut, gelombang di jalan, orang berlari, air naik, puing menghantam, rumah hanyut, air surut, mundur penutup).
+- Render Colab L4 (Cycles 24 sampel anim / 64 still), hasil di branch `baiturrahman-render`.
+- Shot AA (gedung evakuasi): hasil Colab hitam total karena kamera berada di dalam blok kota (grid kota diubah setelah preview AA). Kamera dinaikkan di atas atap, jalur pandang dibersihkan, dirender ulang lokal sebagai still 64 sampel.
+- Tidak menampilkan jenazah. Angka di naskah dicek di RISET.md.
+
+## Kredit
+Visual 3D buatan sendiri (Blender). Tokoh: MakeHuman (CC0). Tekstur dan model pohon: Poly Haven (CC0). Musik dan SFX: Mixkit. Narasi: ElevenLabs Senandika, eleven_v4.
