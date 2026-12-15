@@ -1,7 +1,15 @@
 # Kisah dari Bumi #13: Masjid Raya Baiturrahman (tsunami Aceh 2004)
 
 - **File:** kisahdaribumi_13_baiturrahman.mp4 (1080×1920, 24 fps, 115,6 dtk), thumbnail thumb_13_baiturrahman.jpg
-- **Status:** **MENUNGGU CEK USER.** Belum dijadwalkan (jangan dijadwalkan sebelum user acc).
+- **Status:** **TERJADWAL** Rabu 16 Des 2026, 17.00 WIB (10.00 UTC) di 5 platform, dengan thumbnail (`customThumbnail: true`). User: "buatkan jadwal untuk hari rabu".
+
+| Platform | ID jadwal | Link |
+|---|---|---|
+| TikTok | 6b20f3992290a7f4fdfd23f2 | |
+| FB reel | 6b20f39a2290a7f4fdfd2466 | |
+| IG (share ke feed) | 6b20f39bd5b79ee5b2a497e5 | |
+| Threads (tanpa hashtag) | 6b20f39cd5b79ee5b2a4982f | |
+| YouTube Shorts | 6b20f39db0a9fb8990b239e5 | |
 - **Media:** raw.githubusercontent.com/miracleboyboost/rintis-media/kisahdaribumi/kisahdaribumi/13-baiturrahman/{kisahdaribumi_13_baiturrahman.mp4, thumb_13_baiturrahman.jpg}
 
 ## Judul YouTube
