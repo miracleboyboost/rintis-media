@@ -409,6 +409,19 @@ def shot_Z(col, f0, f1, spec):
     return _cam(SIREN + Vector((7, -13, 1.7)), SIREN + Vector((-1, 0, 10.0)), 24)
 
 
+def _clear_view(eye, target, width=14.0):
+    """remove town blocks standing on the camera's sight line (a block landed on the AA camera after the grid change)."""
+    ex, ey = eye[0], eye[1]; dx, dy = target[0] - ex, target[1] - ey
+    L2 = dx * dx + dy * dy
+    for o in list(bpy.data.objects):
+        if o.type != "MESH" or not o.name.startswith(("blk", "k_", "r_")):
+            continue
+        px, py = o.location.x - ex, o.location.y - ey
+        t = max(0.0, min(0.8, (px * dx + py * dy) / L2))
+        if math.hypot(px - t * dx, py - t * dy) < width + max(o.dimensions.x, o.dimensions.y) / 2:
+            bpy.data.objects.remove(o, do_unlink=True)
+
+
 def shot_AA(col, f0, f1, spec):
     """illustration: water flows under the evacuation building's open ground floor, people safe on the roof."""
     kini(col, radius=220)
@@ -418,7 +431,9 @@ def shot_AA(col, f0, f1, spec):
              kinds=("plank", "sheet", "beam", "trunk"))
     P.crowd(col, _people_ring(26, (EVAC.x - 14, EVAC.x + 14, EVAC.y - 9, EVAC.y + 9), 102, z=4 * 4.2 + 0.2))
     spec["proj"] = {"lantai": f"{EVAC.x},{EVAC.y - 12},2.0", "atap": f"{EVAC.x},{EVAC.y},18"}
-    return _cam(EVAC + Vector((52, -58, 6.0)), EVAC + Vector((0, 0, 7.0)), 28)
+    eye, tgt = EVAC + Vector((62, -70, 20.0)), EVAC + Vector((3, 0, 8.0))   # above the roof line: people on the roof, water under the open floor
+    _clear_view(eye, tgt)
+    return _cam(eye, tgt, 24)
 
 
 def shot_AB(col, f0, f1, spec):
