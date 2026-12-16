@@ -5,7 +5,7 @@ channel video pendek **"Kisah dari Bumi"**. File ini adalah titik masuk. Baca
 seluruhnya dulu, lalu buka file lain sesuai urutan di bawah. Jangan minta user
 menjelaskan dari awal; semua yang pernah terjadi ada di repo ini.
 
-Diperbarui: **9 Des 2026, 17.10 WIB**.
+Diperbarui: **16 Des 2026** (pindah dari Claude Code ke Antigravity karena limit).
 
 ## 1. Urutan baca (wajib)
 
@@ -90,9 +90,12 @@ Diperbarui: **9 Des 2026, 17.10 WIB**.
 - Caption 1 baris dengan kata kunci kuning.
 - Orang tetap real.
 
-**Langkah berikutnya:**
-1. Setelah tiap jadwal tayang, cek statusnya di Repliz. Kalau `error`, retry sekali. Kalau kena limit 5 jam, lanjutkan nanti.
-2. Kamis 10 Des: lanjutkan #08 Jakarta tenggelam dari `kisahdaribumi/08-jakarta-tenggelam/RISET.md`. Cek angka, tulis naskah, kirim ke user, dan tunggu "acc".
+**Langkah berikutnya (16 Des):**
+1. **Rab 16 Des setelah 17.00 WIB:** cek 5 jadwal #13 Baiturrahman di Repliz (ID di `kisahdaribumi/13-baiturrahman/POSTING.md`). Kalau `error`, retry sekali. Isi kolom Link, ubah status #13 di tabel ini jadi Tayang, commit + push, kabari user.
+2. **Video #14:** user minta ide format **"Kok bisa…?"**. 10 ide ada di `handoff/IDE_KOKBISA.md`. Rekomendasi: Garuda mendarat di Bengawan Solo 2002, atau Jembatan Ampera yang dulu bisa diangkat. Tunggu user pilih, riset + cek angka, kirim naskah, tunggu "acc".
+3. **Alur kerja yang dipakai #12–#13 (ikuti lagi):** naskah → TTS (paragraf p00..pNN + `words.json`) → Blender (`colab/<slug>/blender/`: world/props/scene/tl/shots) → preview lokal kecil (res 0.3, 12 sampel) semua sudut + QC putih + camcheck → notebook Colab (`colab/render_<slug>.ipynb`, hasil di branch `<slug>-render`) → user render → Remotion (salin `handoff/arsip/13-baiturrahman/video/`: SCENES dari tl, label `At` dari proj.json, BigNum, Pill, Tag ILUSTRASI) → QC per detik → loudnorm → thumbnail → kirim → jadwal setelah acc.
+4. **Pelajaran #13 (wajib dicek):** setelah ubah tata letak global (grid kota dsb.), preview ulang SEMUA sudut, karena gedung bisa jatuh di posisi kamera (shot AA hitam total di Colab). Boks bertumpuk dengan atap sama tinggi jadi kotak hitam. Dinding putih di bawah matahari: base color ±(166,162,152). Angka BigNum putih besar bisa lewat 3%, pakai `#d8d8d2`. Detail: `handoff/arsip/13-baiturrahman/README.md`.
+5. **Hemat kuota:** satu sesi per video, jangan satu sesi panjang untuk banyak video.
 
 ## 5. Alur produksi satu video (ringkas)
 
