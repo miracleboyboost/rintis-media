@@ -10,6 +10,7 @@ Diperbarui: **16 Des 2026** (pindah dari Claude Code ke Antigravity karena limit
 ## 1. Urutan baca (wajib)
 
 1. `AGENTS.md` (file ini): ringkasan, status terkini, aturan inti.
+1b. **`handoff/PANDUAN_LENGKAP.md`: SEMUA aturan + cara bikin konten langkah demi langkah dalam satu file (baca ini kalau mau langsung kerja).**
 2. `handoff/HANDOFF.md`: status lengkap, jadwal, cara kerja, langkah video berikutnya.
 3. `handoff/KISAHDARIBUMI.md`: aturan lengkap channel, feedback user, semua daftar ide.
 4. `handoff/STANDAR_VIDEO.md`: standar kualitas 3D (aturan 1–43).
