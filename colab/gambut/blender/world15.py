@@ -206,6 +206,12 @@ def ground_mat(name="ground"):
     fnz = nb.noise(xy, 0.045, 6, 0.6)
     fcol = nb.mix(nb.mr(fnz, 0.35, 0.65), rgba((26, 40, 20)), rgba((54, 70, 32)))
     fcol = nb.mix(0.25, fcol, forest_floor, "MULTIPLY")
+    cr = nb.N.new("ShaderNodeTexVoronoi"); cr.inputs["Scale"].default_value = 0.11; cr.inputs["Randomness"].default_value = 0.9
+    nb.set(cr.inputs["Vector"], xy)
+    gap = nb.mr(cr.outputs["Distance"], 0.35, 0.62)
+    crc = nb.mix(nb.mr(nb.noise(xy, 0.3, 2), 0.35, 0.65), rgba((40, 58, 26)), rgba((70, 86, 38)))
+    crc = nb.mix(nb.math("MULTIPLY", nb.mr(nb.noise(xy, 0.0025, 3), 0.6, 0.7), 0.6), crc, rgba((98, 92, 52)))
+    fcol = nb.mix(nb.math("MULTIPLY", nb.math("SUBTRACT", 1.0, gap), 1.0), rgba((16, 22, 12)), crc)
     # zone masks (wobbly edges)
     wob = nb.mr(nb.noise(xy, 0.02, 3), 0, 1, -22, 22)
     xw = nb.math("ADD", X, wob)
@@ -226,12 +232,18 @@ def ground_mat(name="ground"):
     pat = nb.mr(nb.noise(xy, 0.00042, 3), 0.6, 0.63)
     farb = nb.math("MULTIPLY", far, pat)
     burnt_all = nb.math("MAXIMUM", burnt, farb)
-    brnc = nb.mix(1.0, brn, rgba((112, 104, 98)), "MULTIPLY")
-    charp = nb.mr(nb.noise(xy, 0.06, 5), 0.45, 0.6)
-    brnc = nb.mix(nb.math("MULTIPLY", charp, 0.7), brnc, rgba((22, 19, 17)))
+    brn2 = nb.img("burned_ground_01", "Diffuse", nb.scale(xy, 1 / 13.0))
+    bsel = nb.mr(nb.noise(xy, 0.03, 3), 0.4, 0.6)
+    brnc = nb.mix(bsel, brn, brn2)
+    brnc = nb.mix(1.0, brnc, rgba((112, 104, 98)), "MULTIPLY")
+    m1 = nb.noise(xy, 0.012, 5, 0.6); m2 = nb.noise(xy, 0.05, 5, 0.6); m3 = nb.noise(nb.scale(xy, 1.7), 0.02, 4)
+    charp = nb.mr(m2, 0.42, 0.58)
+    brnc = nb.mix(nb.math("MULTIPLY", charp, 0.8), brnc, rgba((20, 18, 16)))
+    ashp = nb.mr(m1, 0.55, 0.68)
+    brnc = nb.mix(nb.math("MULTIPLY", ashp, 0.75), brnc, nb.mix(nb.mr(m2, 0.3, 0.7), rgba((112, 108, 102)), rgba((78, 76, 72))))
+    scor = nb.mr(m3, 0.6, 0.7)
+    brnc = nb.mix(nb.math("MULTIPLY", scor, 0.8), brnc, nb.mix(nb.mr(m2, 0.3, 0.7), rgba((74, 54, 36)), rgba((96, 86, 54))))
     brnc = nb.mix(1.0, brnc, nb.vec(macc, macc, macc), "MULTIPLY")
-    ash = nb.mr(nb.noise(xy, 0.3, 4), 0.55, 0.75)
-    brnc = nb.mix(nb.math("MULTIPLY", ash, 0.3), brnc, rgba((84, 80, 76)))
     col = nb.mix(forest, degc, fcol)
     col = nb.mix(burnt_all, col, brnc)
     # far canal lines in the degraded zone (blackwater)
@@ -254,7 +266,7 @@ def ground_mat(name="ground"):
     spray_on = nb.value("spray_wet", [(0, 0.0), (T.T_SPRAY[0], 0.0), (T.T_SPRAY[0] + 4, 1.0)])
     wet_w = nb.math("MULTIPLY", nb.mr(nb.math("ADD", wd.outputs["Value"], wnz), 10, 5), spray_on)
     wet = nb.math("MAXIMUM", wet_h, wet_w)
-    col = nb.mix(nb.math("MULTIPLY", wet, 0.55), col, rgba((20, 16, 12)))
+    col = nb.mix(nb.math("MULTIPLY", wet, 0.35), col, rgba((30, 24, 18)))
     nb.set(b.inputs["Base Color"], col)
     nb.set(b.inputs["Roughness"], nb.mixf(wet, 0.92, 0.42))
     # smouldering spots: strong in a band behind the front, sparse further back (months), none where wetted
@@ -283,8 +295,8 @@ def bank_mat():
     tex = nb.img("mud_forest", "Diffuse", nb.scale(nb.vec(Y, X, Z), 1 / 2.5))
     lvl = nb.value("bank_lvl", [(t, v) for t, v in T.CANAL_KEYS])
     above = nb.mr(nb.math("SUBTRACT", Z, lvl), 0.0, 0.25)
-    wetc = nb.mix(1.0, tex, rgba((70, 58, 46)), "MULTIPLY")
-    dryc = nb.mix(1.0, tex, rgba((150, 126, 100)), "MULTIPLY")
+    wetc = nb.mix(1.0, tex, rgba((96, 80, 62)), "MULTIPLY")
+    dryc = nb.mix(1.0, tex, rgba((190, 164, 128)), "MULTIPLY")
     nb.set(b.inputs["Base Color"], nb.mix(above, wetc, dryc))
     nb.set(b.inputs["Roughness"], nb.mixf(above, 0.4, 0.92))
     return m
@@ -724,6 +736,11 @@ def forest(col, opts):
         except Exception as e:
             print("tree missing", aid, e)
     pach = variants("pachira_aquatica_01")
+    for c, h in trees + pach:
+        for o in c.objects:
+            for ms in o.material_slots:
+                if ms.material and "leaf" not in ms.material.name.lower() and "leaves" not in ms.material.name.lower():
+                    darken(ms.material, (0.55, 0.52, 0.48))
     # particles do not expand nested collection instances: give them real mesh objects (shared, transformed copies)
     def flat_copy(c, sx, sz, cname):
         src = [o for o in c.objects if o.type == "MESH"][0]
