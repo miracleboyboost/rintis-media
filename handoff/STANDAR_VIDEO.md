@@ -125,7 +125,9 @@ Kejadian: adegan Drip (close-up dripstick di bawah sayap) dan Calc/Quiz (pesawat
 ## Kamera nyambung zoom in/out, tidak patah-patah (permintaan user 17 Des, #14 Lapindo)
 47. Mulai #14, MENGGANTIKAN potongan bersih gaya LRT (aturan 46 bagian "GAYA EDIT BARU"): "kamera yang zoom in zoom out, jangan patah-patah, yang enak dilihat, kecepatan zoom diatur biar nggak pusing".
     - Satu jalur kamera NYAMBUNG sepanjang video (tanpa cut). Pindah dari satu titik cerita ke titik berikutnya dengan zoom out pelan lalu zoom in pelan (dolly lurus, boleh naik/turun), di panggung yang sama.
-    - Kecepatan: setiap gerak pakai ease in/out minimal 1,5 dtk; kecepatan ÷ jarak objek ≤ 0,20/dtk (lebih ketat dari 0,35); yaw ≤ 10°/dtk; tidak ada orbit/putar. Di antara gerak ada jeda diam/geser sangat pelan ±1–2 dtk supaya mata istirahat.
+    - Kecepatan: setiap gerak pakai ease in/out 1,5 dtk; jarak kamera ke objek berubah geometris (laju zoom tampak rata); rata-rata per detik kecepatan ÷ jarak ≤ 0,33 (sebagian besar ≤ 0,25); yaw ≤ 12°/dtk; tidak ada orbit/putar. Di antara gerak ada jeda diam/geser sangat pelan ±1 dtk supaya mata istirahat. Ganti target jauh→dekat pakai pan sudut rata (bukan kamera terbang mengejar target).
+    - Tawarkan VIDEO PREVIEW kasar gerak kamera ke user sebelum Colab (boleh dilewati kalau user bilang langsung render, seperti #14).
     - Perubahan waktu (sawah 2006 → danau lumpur sekarang) terjadi DI DALAM shot (lumpur naik), bukan dipotong.
     - Penampang bawah tanah: kamera turun pelan menembus bidang potong, lalu naik lagi.
     - Tetap full 3D tanpa header; caption 1 baris, label di objek, angka besar.
+    - Cahaya (permintaan user 17 Des): jangan terang menyilaukan. Siang dibuat teduh: matahari lembut (energi ±3), langit biru kalem, exposure ±−0,45, tanpa glare.
