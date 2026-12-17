@@ -26,3 +26,17 @@ Angka masih perkiraan, WAJIB dicek ke sumber saat riset.
 8. Kok bisa Candi Prambanan disusun lagi dari ribuan batu yang berserakan? (pemugaran ala puzzle raksasa, gempa 2006)
 9. Kok bisa MRT Jakarta menggali terowongan di bawah kota yang tanahnya lunak? (mesin bor TBM, air tanah, gedung di atasnya)
 10. Kok bisa Burj Khalifa setinggi 828 m berdiri di atas pasir? (tiang pancang yang "menempel" karena gesekan, rakit beton)
+
+## Ide "Kok bisa…?" batch 3 (diminta user 17 Des: "carikan lainnya lagi"; tunggu user pilih)
+Tidak mengulang ide lama (Tacoma, Nyos, Pompeii sudah pernah diusulkan). Angka WAJIB dicek saat riset.
+
+1. Kok bisa Pulau Run di Banda yang mungil "ditukar" dengan Manhattan? (pala lebih mahal dari emas, Perjanjian Breda 1667) ← rekomendasi 1
+2. Kok bisa bahasa orang Madagaskar mirip bahasa Dayak Ma'anyan di Kalimantan? (pelaut Nusantara menyeberangi Samudra Hindia ±1.000+ tahun lalu) ← rekomendasi 2
+3. Kok bisa Venesia berdiri di atas air ratusan tahun? (jutaan tiang kayu di lumpur tanpa oksigen jadi sekeras batu) ← rekomendasi 3
+4. Kok bisa satu kapal (Ever Given) menyumbat Terusan Suez 6 hari, lalu bisa lepas? (angin, kapal raksasa, kapal keruk + pasang naik)
+5. Kok bisa ubur-ubur di Danau Kakaban (Derawan) tidak menyengat? (danau terkurung, tanpa pemangsa)
+6. Kok bisa gambut Kalimantan terbakar di BAWAH tanah berbulan-bulan? (kabut asap 2015, api merambat di lapisan gambut)
+7. Kok bisa ada "cahaya surga" di dasar Gua Jomblang? (gua vertikal hasil runtuhan, berkas cahaya siang)
+8. Kok bisa letusan Hunga Tonga 2022 gelombangnya mengelilingi Bumi? (gunung bawah laut, letusan terkuat abad ini)
+9. Kok bisa ada tsunami setinggi ratusan meter di Teluk Lituya, Alaska (1958)? (longsor batu ke teluk sempit, kapal nelayan selamat)
+10. Kok bisa terowongan kereta 57 km menembus Pegunungan Alpen? (Gotthard: batu panas, mesin bor, meleset cuma beberapa cm)
