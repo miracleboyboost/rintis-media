@@ -121,3 +121,11 @@ Kejadian: adegan Drip (close-up dripstick di bawah sayap) dan Calc/Quiz (pesawat
       - Video FULL 3D dari atas sampai bawah: tanpa pita/header krem dan tanpa judul bagian di atas. Yang tampil di atas 3D hanya caption 1 baris, label/pill di objek, angka besar, dan kredit kecil.
       - Info digambar di objeknya (sorot warna, panah, label jarak, tanda X), sisipan penjelas singkat (gambar teknik, analogi) lalu balik ke objek. Ending kembali ke shot pembuka.
 
+
+## Kamera nyambung zoom in/out, tidak patah-patah (permintaan user 17 Des, #14 Lapindo)
+47. Mulai #14, MENGGANTIKAN potongan bersih gaya LRT (aturan 46 bagian "GAYA EDIT BARU"): "kamera yang zoom in zoom out, jangan patah-patah, yang enak dilihat, kecepatan zoom diatur biar nggak pusing".
+    - Satu jalur kamera NYAMBUNG sepanjang video (tanpa cut). Pindah dari satu titik cerita ke titik berikutnya dengan zoom out pelan lalu zoom in pelan (dolly lurus, boleh naik/turun), di panggung yang sama.
+    - Kecepatan: setiap gerak pakai ease in/out minimal 1,5 dtk; kecepatan ÷ jarak objek ≤ 0,20/dtk (lebih ketat dari 0,35); yaw ≤ 10°/dtk; tidak ada orbit/putar. Di antara gerak ada jeda diam/geser sangat pelan ±1–2 dtk supaya mata istirahat.
+    - Perubahan waktu (sawah 2006 → danau lumpur sekarang) terjadi DI DALAM shot (lumpur naik), bukan dipotong.
+    - Penampang bawah tanah: kamera turun pelan menembus bidang potong, lalu naik lagi.
+    - Tetap full 3D tanpa header; caption 1 baris, label di objek, angka besar.
