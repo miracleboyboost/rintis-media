@@ -40,3 +40,17 @@ Tidak mengulang ide lama (Tacoma, Nyos, Pompeii sudah pernah diusulkan). Angka W
 8. Kok bisa letusan Hunga Tonga 2022 gelombangnya mengelilingi Bumi? (gunung bawah laut, letusan terkuat abad ini)
 9. Kok bisa ada tsunami setinggi ratusan meter di Teluk Lituya, Alaska (1958)? (longsor batu ke teluk sempit, kapal nelayan selamat)
 10. Kok bisa terowongan kereta 57 km menembus Pegunungan Alpen? (Gotthard: batu panas, mesin bor, meleset cuma beberapa cm)
+
+## Ide "Kok bisa…?" batch 4 (diminta user 18 Des, setelah #15 Gambut; tunggu user pilih)
+Tidak mengulang batch 1–3. Angka masih perkiraan, WAJIB dicek ke sumber saat riset.
+
+1. Kok bisa Gunung Kelud dibor terowongan sejak zaman Belanda? (letusan 1919 mengubah danau kawah jadi lahar, ±5.000 tewas; terowongan membuang air danau) ← rekomendasi 1
+2. Kok bisa tanggul Situ Gintung jebol tengah malam (2009)? (tanggul tanah peninggalan Belanda, hujan deras, air menerjang permukiman; dibangun ulang) ← rekomendasi 2
+3. Kok bisa ratusan orang di Dieng tewas tanpa terbakar (Kawah Sinila 1979)? (gas CO₂ tak berbau mengalir turun ke lembah; kini ada alat deteksi gas)
+4. Kok bisa separuh Jawa gelap total seharian (blackout 4 Agustus 2019)? (gangguan SUTET Ungaran–Pemalang, efek domino pembangkit, MRT berhenti di terowongan)
+5. Kok bisa banjir batu "galodo" turun dari Gunung Marapi (Mei 2024)? (abu letusan + hujan jadi lahar dingin; solusinya sabo dam)
+6. Kok bisa kereta uap Ambarawa menanjak curam pakai rel bergigi? (roda gigi mengunci rel tengah; salah satu dari sedikit yang tersisa di dunia)
+7. Kok bisa kapal pinisi raksasa dibuat tanpa gambar teknik? (ilmu turun-temurun Bulukumba, lambung dulu baru rangka)
+8. Kok bisa Bandung dulunya danau raksasa? (letusan Gunung Sunda membendung Citarum, danau purba lalu jebol di Sanghyang Tikoro)
+9. Kok bisa 2.000 orang tewas padahal bendungan Vajont (Italia, 1963) tidak jebol? (longsor masuk waduk, gelombang melompati bendungan) ← rekomendasi 3
+10. Kok bisa Titanic yang "tak bisa tenggelam" tenggelam dalam 2 jam 40 menit? (sekat kedap air tidak sampai atas, air meluap dari satu ruang ke ruang lain)
