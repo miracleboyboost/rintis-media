@@ -68,3 +68,17 @@ Tidak mengulang batch 1–4. Angka masih perkiraan, WAJIB dicek ke sumber saat r
 8. Kok bisa reaktor Chernobyl meledak, dan kenapa sekarang ditutup kubah raksasa? (uji keselamatan yang salah; kubah baja digeser di atas rel)
 9. Kok bisa kapal perang Vasa tenggelam 20 menit setelah berlayar (1628), lalu diangkat utuh 333 tahun kemudian? (terlalu berat di atas; air dingin Baltik mengawetkan kayu)
 10. Kok bisa Apollo 13 pulang selamat setelah tabung oksigennya meledak? (modul pendarat jadi sekoci, filter CO₂ dirakit dari barang seadanya)
+
+## Ide "Kok bisa…?" batch 6 (diminta user 18 Des: "carikan lainnya lagi"; tunggu user pilih)
+Tidak mengulang batch 1–5. Angka masih perkiraan, WAJIB dicek ke sumber saat riset.
+
+1. Kok bisa sampah Jakarta jadi "gunung" setinggi gedung belasan lantai di Bantargebang? (ribuan ton per hari, longsor sampah, solusi pabrik RDF/PLTSa) ← rekomendasi 1
+2. Kok bisa minyak di Wonocolo, Bojonegoro masih ditimba pakai tali seperti sumur air? (sumur tua zaman Belanda, minyak dangkal, ditarik mesin truk) ← rekomendasi 2
+3. Kok bisa Bandara YIA Kulon Progo dirancang tahan tsunami? (dekat pantai selatan, bangunan jadi tempat evakuasi, sabuk cemara udang)
+4. Kok bisa jalan layang Simpang Susun Semanggi melengkung panjang tanpa tiang di tengah? (box girder dan kabel prategang)
+5. Kok bisa Sungai Citarum pernah disebut salah satu sungai terkotor di dunia, dan bagaimana dibersihkan? (limbah pabrik dan rumah tangga, program Citarum Harum)
+6. Kok bisa sepertiga Belanda ada di bawah permukaan laut tapi tidak tenggelam? (polder, pompa, Delta Works; nyambung ke rencana tanggul laut Jakarta)
+7. Kok bisa Air Terjun Niagara pernah "dimatikan" (1969)? (air dialihkan dengan bendungan sementara untuk memeriksa batu yang rontok) ← rekomendasi 3
+8. Kok bisa beton Bendungan Hoover butuh 100+ tahun untuk dingin, lalu selesai dalam 2 tahun? (dicor per blok, didinginkan pipa air es)
+9. Kok bisa Bandara Kansai di Jepang pelan-pelan tenggelam? (pulau buatan di atas lumpur laut, turun belasan meter, dongkrak di tiang gedung)
+10. Kok bisa kapal Endurance ditemukan utuh di dasar laut Antartika 107 tahun kemudian? (terjepit es 1915, air dingin tanpa cacing kayu)
