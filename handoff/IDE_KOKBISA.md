@@ -54,3 +54,17 @@ Tidak mengulang batch 1–3. Angka masih perkiraan, WAJIB dicek ke sumber saat r
 8. Kok bisa Bandung dulunya danau raksasa? (letusan Gunung Sunda membendung Citarum, danau purba lalu jebol di Sanghyang Tikoro)
 9. Kok bisa 2.000 orang tewas padahal bendungan Vajont (Italia, 1963) tidak jebol? (longsor masuk waduk, gelombang melompati bendungan) ← rekomendasi 3
 10. Kok bisa Titanic yang "tak bisa tenggelam" tenggelam dalam 2 jam 40 menit? (sekat kedap air tidak sampai atas, air meluap dari satu ruang ke ruang lain)
+
+## Ide "Kok bisa…?" batch 5 (diminta user 18 Des: "carikan lainnya lagi"; tunggu user pilih)
+Tidak mengulang batch 1–4. Angka masih perkiraan, WAJIB dicek ke sumber saat riset.
+
+1. Kok bisa ada ombak raksasa di tengah sungai (Bono, Sungai Kampar, Riau)? (pasang laut masuk muara corong, ombak berjalan puluhan km, bisa diselancari) ← rekomendasi 1
+2. Kok bisa jembatan Youtefa Papua dibangun di Surabaya lalu dikirim lewat laut? (bentang lengkung baja ±112 m diangkut kapal ±3.000+ km, dipasang utuh) ← rekomendasi 2
+3. Kok bisa Pura Tanah Lot tidak habis digerus ombak? (karang keropos, diselamatkan dengan tetrapod & batu buatan)
+4. Kok bisa Bendung Katulampa di Bogor jadi "alarm" banjir Jakarta? (pintu air 1911, air butuh ±10–12 jam sampai Jakarta)
+5. Kok bisa terumbu karang di Pemuteran, Bali tumbuh pakai listrik? (biorock: arus listrik kecil bikin kapur menempel di rangka besi)
+6. Kok bisa Lawang Sewu tetap adem tanpa AC? (dinding tebal, langit-langit tinggi, ruang bawah tanah berair, ventilasi silang)
+7. Kok bisa gedung Taipei 101 tidak goyang dihantam topan? (bola baja ±660 ton tergantung di puncak sebagai peredam) ← rekomendasi 3
+8. Kok bisa reaktor Chernobyl meledak, dan kenapa sekarang ditutup kubah raksasa? (uji keselamatan yang salah; kubah baja digeser di atas rel)
+9. Kok bisa kapal perang Vasa tenggelam 20 menit setelah berlayar (1628), lalu diangkat utuh 333 tahun kemudian? (terlalu berat di atas; air dingin Baltik mengawetkan kayu)
+10. Kok bisa Apollo 13 pulang selamat setelah tabung oksigennya meledak? (modul pendarat jadi sekoci, filter CO₂ dirakit dari barang seadanya)
