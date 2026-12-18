@@ -14,6 +14,7 @@ sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounc
 sc.cycles.transmission_bounces = 2; sc.cycles.transparent_max_bounces = 8; sc.cycles.volume_bounces = 0
 sc.cycles.adaptive_threshold = 0.05; sc.cycles.adaptive_min_samples = 8
 sc.cycles.volume_step_rate = 4.0; sc.cycles.volume_max_steps = 96
+sc.cycles.volume_biased = True
 sc.render.use_persistent_data = False
 import scene15 as S
 cam = S.build(o)

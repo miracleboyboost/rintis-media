@@ -18,6 +18,7 @@ sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 sc.cycles.adaptive_threshold = 0.05; sc.cycles.adaptive_min_samples = 8
 try:
     sc.cycles.volume_step_rate = 4.0; sc.cycles.volume_max_steps = 96
+    sc.cycles.volume_biased = True     # Blender 5: unbiased volume octree is ~100x slower on these procedural plumes
 except Exception:
     pass
 
