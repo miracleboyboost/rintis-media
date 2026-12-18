@@ -1,7 +1,8 @@
 # #16 Kok bisa sampah jadi gunung? Bantargebang
 
-- Video: `kisahdaribumi_16_bantargebang.mp4` (116,5 dtk, 1080×1920, 24 fps, −15 LUFS)
+- Video: `kisahdaribumi_16_bantargebang.mp4` (116,5 dtk, 1080×1920, 24 fps, 71 MB, −15 LUFS)
 - Thumbnail: `thumb_16_bantargebang.jpg`
+- QC per detik: putih maks 2,44% (aturan 42 lolos)
 - Status: **menunggu acc user** (belum dijadwalkan)
 
 ## Caption (draft)
