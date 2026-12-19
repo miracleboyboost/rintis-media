@@ -82,3 +82,14 @@ Tidak mengulang batch 1–5. Angka masih perkiraan, WAJIB dicek ke sumber saat r
 8. Kok bisa beton Bendungan Hoover butuh 100+ tahun untuk dingin, lalu selesai dalam 2 tahun? (dicor per blok, didinginkan pipa air es)
 9. Kok bisa Bandara Kansai di Jepang pelan-pelan tenggelam? (pulau buatan di atas lumpur laut, turun belasan meter, dongkrak di tiang gedung)
 10. Kok bisa kapal Endurance ditemukan utuh di dasar laut Antartika 107 tahun kemudian? (terjepit es 1915, air dingin tanpa cacing kayu)
+## Ide "Kok bisa…?" batch 7 (diminta user 19 Des, setelah #16 Bantargebang: "carikan lainnya lagi"; tunggu user pilih)
+1. Kok bisa ada tsunami di Selat Sunda tanpa gempa (22 Des 2018)? (separuh tubuh Anak Krakatau longsor ke laut; malam hari, konser di pantai; kini ada sensor & radar) ← rekomendasi 1 (pas momen 8 tahun)
+2. Kok bisa satu rumah di Pulau Sebatik dapurnya di Malaysia, ruang tamunya di Indonesia? (garis batas lurus 4°10' LU dari perjanjian Inggris–Belanda 1891 memotong pulau) ← rekomendasi 2
+3. Kok bisa hewan Bali dan Lombok beda jauh padahal cuma dipisah selat 35 km? (Garis Wallace: Selat Lombok dalam, tidak pernah jadi daratan saat zaman es) ← rekomendasi 3
+4. Kok bisa Batavia yang dijuluki "Ratu dari Timur" ditinggalkan penghuninya? (kanal mampet & malaria abad 18, kota pindah ke selatan/Weltevreden)
+5. Kok bisa puncak Monas berlapis emas puluhan kilogram? (lidah api perunggu, lembaran emas, sebagian sumbangan saudagar Aceh Teuku Markam)
+6. Kok bisa awan panas Semeru memutus Jembatan Gladak Perak (Des 2021)? (kubah lava runtuh diguyur hujan, awan panas guguran menyusuri Curah Kobokan)
+7. Kok bisa Pulau Bungin di Sumbawa sepadat itu sampai kambingnya makan kertas? (pulau karang kecil, rumah terus ditambah dengan menimbun karang)
+8. Kok bisa jembatan Tacoma Narrows "menari" lalu ambruk cuma karena angin (1940)? (jembatan gantung tipis berayun makin besar; sejak itu jembatan dites di terowongan angin)
+9. Kok bisa bentuk tubuh warga Pompeii masih terlihat setelah 1.900 tahun? (abu Vesuvius mengeras, tubuh hilang meninggalkan rongga, diisi gips tahun 1863)
+10. Kok bisa ada pulau baru lahir dari tengah laut (Surtsey, Islandia, 1963)? (letusan bawah laut, uap + abu menumpuk jadi pulau; kini laboratorium alam tertutup)
