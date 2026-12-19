@@ -3,7 +3,7 @@
 - Video: `kisahdaribumi_16_bantargebang.mp4` (116,5 dtk, 1080×1920, 24 fps, 71 MB, −15 LUFS)
 - Thumbnail: `thumb_16_bantargebang.jpg`
 - QC per detik: putih maks 2,44% (aturan 42 lolos)
-- Status: **TERJADWAL** Sab 19 Des 2026 17.00 WIB (10.00 UTC) di 5 platform dengan thumbnail. User: "diuploud nanti jam 5 sore ya".
+- Status: **TAYANG** Sab 19 Des 2026 17.00 WIB (10.00 UTC) di 5 platform dengan thumbnail, semua `success`. User: "diuploud nanti jam 5 sore ya".
 
 ## Caption (draft)
 
@@ -28,8 +28,8 @@ Kok bisa sampah jadi gunung setinggi gedung 16 lantai? Di rumahmu sampah sudah d
 
 | Platform | ID jadwal | Link |
 |---|---|---|
-| TikTok | 6b25b05e82aae6c8ca68cc95 | |
-| FB reel | 6b25b05f82aae6c8ca68ccaa | |
-| IG (share ke feed) | 6b25b05fc72486f12881e4e6 | |
-| Threads (tanpa hashtag) | 6b25b060c72486f12881e507 | |
-| YouTube Shorts | 6b25b061c72486f12881e52d | |
+| TikTok | 6b25b05e82aae6c8ca68cc95 | https://www.tiktok.com/@kisahdaribumi/video/7720952998725176628 |
+| FB reel | 6b25b05f82aae6c8ca68ccaa | https://www.facebook.com/1438151139386793_122111622543569198 |
+| IG (share ke feed) | 6b25b05fc72486f12881e4e6 | https://www.instagram.com/reel/DhIEO4ZhTMw/ |
+| Threads (tanpa hashtag) | 6b25b060c72486f12881e507 | https://www.threads.com/@kisahdaribumi/post/DhIEPCaizLF |
+| YouTube Shorts | 6b25b061c72486f12881e52d | https://www.youtube.com/watch?v=X8FRDeQtmfo |
