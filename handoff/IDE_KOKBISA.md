@@ -93,3 +93,14 @@ Tidak mengulang batch 1–5. Angka masih perkiraan, WAJIB dicek ke sumber saat r
 8. Kok bisa jembatan Tacoma Narrows "menari" lalu ambruk cuma karena angin (1940)? (jembatan gantung tipis berayun makin besar; sejak itu jembatan dites di terowongan angin)
 9. Kok bisa bentuk tubuh warga Pompeii masih terlihat setelah 1.900 tahun? (abu Vesuvius mengeras, tubuh hilang meninggalkan rongga, diisi gips tahun 1863)
 10. Kok bisa ada pulau baru lahir dari tengah laut (Surtsey, Islandia, 1963)? (letusan bawah laut, uap + abu menumpuk jadi pulau; kini laboratorium alam tertutup)
+## Ide "Kok bisa…?" batch 8 (diminta user 20 Des: "jangan bencana mulu, coba tentang teknologi atau lainnya"; tunggu user pilih)
+1. Kok bisa kapal raksasa "naik bukit" melewati Terusan Panama? (pintu air bertingkat mengangkat kapal ±26 m ke Danau Gatun lalu turun lagi, tanpa pompa: pakai gravitasi) ← rekomendasi 1
+2. Kok bisa ribuan panel surya mengapung di Waduk Cirata? (PLTS terapung terbesar di Asia Tenggara, pelampung + jangkar, air mendinginkan panel) ← rekomendasi 2
+3. Kok bisa roket setinggi gedung 20 lantai mendarat lagi berdiri tegak? (Falcon 9: sirip kisi, mesin dinyalakan ulang, kaki pendarat; roket dipakai ulang) ← rekomendasi 3
+4. Kok bisa kereta Maglev melaju 400+ km/jam tanpa menyentuh rel? (magnet mengangkat dan mendorong, tanpa gesekan roda)
+5. Kok bisa teleskop James Webb melihat cahaya dari 13 miliar tahun lalu? (cermin emas 6,5 m dilipat seperti origami, perisai matahari seukuran lapangan tenis)
+6. Kok bisa ada air terjun 40 m di dalam bandara (Jewel Changi)? (air hujan ditampung atap kaca berbentuk donat, dipompa ulang)
+7. Kok bisa crane di gedung pencakar langit "memanjat" sendiri makin tinggi? (menara crane dipanjangkan dari bawah pakai dongkrak hidrolik)
+8. Kok bisa tol layang dibangun di atas tol yang lalu lintasnya tetap jalan? (Tol Layang MBZ: girder pracetak dipasang malam hari, tiang di median)
+9. Kok bisa kapal selam tenggelam lalu naik lagi sesukanya? (tangki pemberat diisi air atau ditiup udara bertekanan)
+10. Kok bisa pesawat N219 buatan Bandung mendarat di landasan pendek pegunungan Papua? (pesawat perintis, sayap tinggi, bisa lepas landas di landasan ratusan meter)
