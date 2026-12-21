@@ -100,8 +100,8 @@ T_DRAINOUT = (143.6, 149.2)             # discharge boil at the sea end
 T_DROUGHT = (150.6, 155.0)              # lake 26 -> 24.2
 T_RAIN = (163.0, 172.0)                 # lake recovers to 26
 T_OPEN = (166.6, 169.2)                 # east lane lake gate opens ("membuka pintunya"), tanker S2 moves out
-T_NEWDIG = (134.6, 136.0)               # new locks site dug (in view, time-lapse)
-T_NEWGROW = (136.0, 138.6)              # new lock walls rise
+T_NEWDIG = (136.4, 137.6)               # new locks site dug (in view, time-lapse)
+T_NEWGROW = (137.6, 140.0)              # new lock walls rise
 
 
 def interp(keys, t):

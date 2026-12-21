@@ -57,7 +57,7 @@ def grow_keys(extra=()):
 _MAT = {}
 
 
-def concrete(name, stain_z=None, tint=(0.80, 0.78, 0.74)):
+def concrete(name, stain_z=None, tint=(0.66, 0.64, 0.60)):
     """old poured concrete (box-mapped photo texture), darker + greenish below the high-water line."""
     if name in _MAT:
         return _MAT[name]
@@ -102,8 +102,8 @@ def bx(name, x0, x1, y0, y1, z0, z1, mat=None):
 
 def apply_transform(o):
     me = o.data
-    me.transform(o.matrix_world)
-    o.matrix_world = __import__("mathutils").Matrix.Identity(4)
+    me.transform(o.matrix_basis.copy())  # matrix_basis follows loc/rot/scale at once (matrix_world waits for a depsgraph update)
+    o.location = (0, 0, 0); o.rotation_euler = (0, 0, 0); o.scale = (1, 1, 1)
 
 
 def merge(objs, name):
@@ -356,7 +356,7 @@ def rails(col):
 def control_house(col):
     cx, cy = T.CTRL
     z = T.wall_top(1)
-    cream = flat("ctrl_wall", (176, 168, 150), 0.8)
+    cream = flat("ctrl_wall", (156, 150, 134), 0.8)
     roof = flat("ctrl_roof", (120, 58, 40), 0.75)
     win = flat("ctrl_win", (36, 42, 46), 0.2)
     ps = [bx("ch_body", cx - 7, cx + 7, cy - 22, cy + 22, z, z + 9.5, cream),
@@ -374,7 +374,7 @@ def control_house(col):
 
 # ------------------------------------------------------------------ Agua Clara (2016)
 def new_locks(col):
-    cm = concrete("conc_new", stain_z=None, tint=(0.84, 0.83, 0.80))
+    cm = concrete("conc_new", stain_z=None, tint=(0.70, 0.69, 0.66))
     out = []
     x0, x1 = T.NX - T.NW / 2, T.NX + T.NW / 2
     for k in range(3):

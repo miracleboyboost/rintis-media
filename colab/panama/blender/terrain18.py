@@ -134,11 +134,7 @@ def cut_shape(X, Y, h):
     inside = (Y > T.CUT_Y[0] - 40) & (Y < T.CUT_Y[1] + 60)
     taper = ss(T.CUT_Y[0] - 40, T.CUT_Y[0] + 60, Y)
     prof = prof + (1 - taper) * 60.0
-    hc = np.where(inside, np.minimum(h, prof), h)
-    # landslide scar on the west wall (covered by the slab until it slides)
-    sx, sy = T.SLIDE
-    e = np.hypot((X - sx) / 26.0, (Y - sy) / 48.0)
-    return hc - 4.5 * np.clip(1 - e, 0, 1) ** 0.6 * (e < 1)
+    return np.where(inside, np.minimum(h, prof), h)
 
 
 def height(X, Y, old_cut=True, new_cut=True, dug=True):
@@ -184,6 +180,8 @@ def grid(name, x0, x1, y0, y1, step, zfun, holes=(), lower_in=None, attrs=None):
     me.polygons.foreach_set("loop_total", np.full(len(F), 4, np.int32))
     me.update(); me.validate()
     me.polygons.foreach_set("use_smooth", np.ones(len(F), bool))
+    if hasattr(me, "shade_smooth"):
+        me.shade_smooth()
     if attrs:
         for an, fn in attrs.items():
             at = me.attributes.new(an, "FLOAT", "POINT")
@@ -217,6 +215,10 @@ def ground_mat(name="ground", soil_value=None):
     nb.set(crown.inputs["Fac"], nb.math("ADD", nb.math("MULTIPLY", sepc.outputs[0], 0.6), nb.math("MULTIPLY", tone, 0.5)))
     shade = nb.mr(vc.outputs["Distance"], 0.2, 0.75, 1.0, 0.45)          # dark gaps between crowns
     canopy = nb.mix(1.0, crown.outputs["Color"], nb.vec(shade, shade, shade), "MULTIPLY")
+    # leaf clumps inside each crown: breaks the flat voronoi cells (read as low-poly facets up close)
+    leaf = nb.noise(P, 0.55, 8)
+    lf = nb.mr(leaf, 0.3, 0.7, 0.62, 1.18)
+    canopy = nb.mix(1.0, canopy, nb.vec(lf, lf, lf), "MULTIPLY")
     # grass / clearings (dull, slightly yellow)
     gtone = nb.noise(P, 0.03, 4)
     grass = nb.mix(gtone, rgba((78, 88, 46)), rgba((104, 104, 60)))
@@ -253,7 +255,7 @@ def ground_mat(name="ground", soil_value=None):
     return m
 
 
-def water_mat(name, rgb=(46, 66, 62), rough=0.62, boil_keys=None):
+def water_mat(name, rgb=(46, 66, 62), rough=0.62, boil_keys=None, spec=0.22):
     """matte water (rule: glossy water mirrors the sky white). boil_keys: [(t, 0..1)] -> turbulent lighter patch."""
     m, nb = new_mat(name)
     boil = nb.value("boil", boil_keys, "BEZIER") if boil_keys else None
@@ -277,7 +279,7 @@ def water_mat(name, rgb=(46, 66, 62), rough=0.62, boil_keys=None):
     nb.set(b.inputs["Base Color"], col)
     nb.set(b.inputs["Roughness"], rough)
     try:
-        b.inputs["Specular IOR Level"].default_value = 0.22
+        b.inputs["Specular IOR Level"].default_value = spec
     except Exception:
         pass
     return m
@@ -328,7 +330,7 @@ def ground(col):
     LK.add_cap_mod(nnat, [(0, 120.0), (T.T_NEWDIG[0], 120.0), (T.T_NEWDIG[1] - 0.1, -24.0)], noise=2.0, floor_attr="zcut")
     # ---- French cut: shape key natural -> dug, soil colour follows the digging
     dig = [(0, 1.0), (T.T_PAST - 0.05, 1.0), (T.T_PAST, 0.0), (T.T_DIG[0], 0.0), (T.T_DIG[1], 1.0)]
-    cm = bpy.data.materials.new("ground_cut"); cm = gm.copy(); cm.name = "ground_cut"
+    cm = gm.copy(); cm.name = "ground_cut"
     nbc = NB(cm)
     # soil colour only while the French dig (bare earth); before 1881 and after 1914 the cut is overgrown
     dv = nbc.value("digval", [(0, 0.0), (T.T_DIG[0], 0.0), (T.T_DIG[1], 1.0), (T.T_DAM[0], 1.0), (T.T_DAM[0] + 0.05, 0.25)])
@@ -358,12 +360,12 @@ def ground(col):
 
 def seas(col):
     """sea (z=0) with holes over both lock sites; lake (keyed level); swamps."""
-    sm = water_mat("sea", (40, 66, 70), 0.6)
+    sm = water_mat("sea", (40, 66, 70), 0.78, spec=0.05)
     def flat0(X, Y):
         return np.zeros_like(X)
     sea, *_ = grid("sea", -6000, 6000, T.DAM_Y, 9000, 60.0, flat0, holes=[(-60, 60, -520, 480), (300, 620, -700, T.NY0)])
     sea.data.materials.append(sm)
-    lm = water_mat("lake", (52, 72, 58), 0.62)
+    lm = water_mat("lake", (46, 70, 60), 0.75, spec=0.08)
     lake, X, Y, _ = grid("lake", -4800, 4800, -5200, -470, 40.0, flat0)
     me = lake.data
     # keep faces south of the dam crest, the old upper approach, the new upper approach
@@ -413,29 +415,52 @@ def dam(col):
     return o
 
 
+def slide_mat():
+    """fresh, damp earth: darker and lumpier than the dry cut, so the moving mass reads."""
+    m = bpy.data.materials.get("slide_earth")
+    if m:
+        return m
+    m, nb = new_mat("slide_earth"); b = nb.bsdf()
+    P, X, Y, Z = nb.pos()
+    n = nb.noise(P, 0.35, 6)
+    nb.set(b.inputs["Base Color"], nb.mix(n, rgba((72, 52, 36)), rgba((112, 84, 58))))
+    nb.set(b.inputs["Roughness"], 0.92)
+    bp = nb.N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.7; bp.inputs["Distance"].default_value = 0.6
+    nb.set(bp.inputs["Height"], nb.noise(P, 1.1, 5)); nb.set(b.inputs["Normal"], bp.outputs["Normal"])
+    return m
+
+
 def slide_slab(col):
-    """chunk of the cut's west wall: sits in its scar until T_SLIDE, then slides into the cut (rests on the floor)."""
-    sx, sy = T.SLIDE
-    def top(X, Y):
-        return height(X, Y, dug=True) + 4.5 * np.clip(1 - np.hypot((X - sx) / 26.0, (Y - sy) / 48.0), 0, 1) ** 0.6
-    o, X, Y, Z = grid("slide_slab", sx - 26, sx + 26, sy - 48, sy + 48, 2.0, top,
-                      attrs={"soil": lambda X, Y: np.full_like(X, 0.85), "clear": lambda X, Y: np.zeros_like(X)})
-    # keep only inside the ellipse, give it thickness
+    """landslide as mass transfer (no floating plate): a bulge of the cut wall deflates while the same earth piles up
+    on the floor at its toe. Both are shape-keyed mounds whose rims sit on the dug surface."""
     import bmesh
-    bm = bmesh.new(); bm.from_mesh(o.data)
-    kill = [f for f in bm.faces if math.hypot((f.calc_center_median().x - sx) / 26.0, (f.calc_center_median().y - sy) / 48.0) > 0.97]
-    bmesh.ops.delete(bm, geom=kill, context="FACES")
-    bm.to_mesh(o.data); bm.free()
-    s = o.modifiers.new("sol", "SOLIDIFY"); s.thickness = 4.0; s.offset = -1.0
-    o.data.materials.append(bpy.data.materials["ground_cut"])
+    sx, sy = T.SLIDE
     a, b = T.T_SLIDE
-    slid = (14.0, 4.0, -9.0)
-    key_series(o, "location", [(0, slid[0]), (T.T_PAST - 0.05, slid[0]), (T.T_PAST, 0.0), (a, 0.0), (b, slid[0])], index=0, interp="BEZIER")
-    key_series(o, "location", [(0, slid[1]), (T.T_PAST - 0.05, slid[1]), (T.T_PAST, 0.0), (a, 0.0), (b, slid[1])], index=1, interp="BEZIER")
-    key_series(o, "location", [(0, slid[2]), (T.T_PAST - 0.05, slid[2]), (T.T_PAST, 0.0), (a, 0.0), (b, slid[2])], index=2, interp="BEZIER")
-    key_series(o, "rotation_euler", [(0, -0.12), (T.T_PAST - 0.05, -0.12), (T.T_PAST, 0.0), (a, 0.0), (b, -0.12)], index=1, interp="BEZIER")
-    to_col([o], col)
-    return o
+    hx, hy = sx + 20.0, sy + 4.0
+    out = []
+    for name, cx, cy, rx, ry, amp, pw, keys, vis in (
+            ("slide_slab", sx - 28.0, sy, 18.0, 42.0, 9.0, 0.8, [(0, 1.0), (a, 1.0), (b - 0.3, 0.0)], [(T.T_PAST, b)]),
+            ("slide_heap", hx, hy, 20.0, 38.0, 9.0, 0.8, [(0, 0.0), (a + 0.3, 0.0), (b, 1.0)], [(a, T.T_DAM[0])])):
+        def base(X, Y):
+            return height(X, Y, dug=True) - 0.35          # flat = hidden under the 5 m cut mesh; the mound emerges
+        o, X, Y, Z = grid(name, cx - rx, cx + rx, cy - ry, cy + ry, 1.5, base,
+                          attrs={"soil": lambda X, Y: np.full_like(X, 0.85), "clear": lambda X, Y: np.zeros_like(X)})
+        R = np.clip(1 - np.hypot((X - cx) / rx, (Y - cy) / ry), 0, 1).ravel()
+        o.shape_key_add(name="Basis")
+        kb = o.shape_key_add(name="mound")
+        co = np.zeros(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3); co[:, 2] += amp * (R * R * (3 - 2 * R)) ** pw   # smooth rim
+        kb.data.foreach_set("co", co.ravel())
+        bm = bmesh.new(); bm.from_mesh(o.data)          # keep the mound only (outside it would z-fight the cut floor)
+        kill = [f for f in bm.faces if math.hypot((f.calc_center_median().x - cx) / rx, (f.calc_center_median().y - cy) / ry) > 0.97]
+        bmesh.ops.delete(bm, geom=kill, context="FACES")
+        bm.to_mesh(o.data); bm.free()
+        o.data.materials.append(bpy.data.materials["ground_cut"])
+        key_series(o.data.shape_keys.key_blocks["mound"], "value", keys, interp="BEZIER")
+        vis_keys(o, vis)
+        out.append(o)
+    to_col(out, col)
+    return out[0]
 
 
 def trees(col, n=1400, seed=4):
@@ -543,7 +568,7 @@ def tree_objects():
 _CAM = {}
 
 
-def cam_free(X, Y, Z, top=34.0, r=40.0):
+def cam_free(X, Y, Z, top=26.0, r=40.0):
     """False where a tree (top above Z) would come within r m (horizontal) of a low camera."""
     if "p" not in _CAM:
         import cam18

@@ -357,7 +357,7 @@ def build(col):
     cp, cg, _ = cam18.sample(30.3)
     dv = (cg - cp) / np.linalg.norm(cg - cp)
     c0 = cp + dv * 9.0
-    out.append(swarm("mosq_cam", tuple(float(v) for v in c0), (5.0, 5.0, 2.4), 2600,
+    out.append(swarm("mosq_cam", tuple(float(v) for v in c0), (5.0, 5.0, 2.4), 900,
                      [(0, 0.0), (H0, 0.0), (H0 + 0.1, 1.0), (33.0, 1.0), (33.1, 0.0)], col, amp=1.1, seed=4))
     out.append(swarm("mosq1", (s1x - 46, s1y - 2, 2.6), (14, 10, 1.6), 9000, [(0, 0.0), (H0, 0.0), (H0 + 0.1, 1.0), (T.T_MOSQ_END - 1.0, 1.0), (T.T_MOSQ_END, 0.0)], col, seed=1))
     out.append(swarm("mosq_camp", (cx - 6, cy - 14, 4.0), (26, 14, 3.0), 14000,

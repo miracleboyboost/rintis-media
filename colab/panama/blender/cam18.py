@@ -9,13 +9,14 @@ K = [
     (0.0, (-230, -380, 62), (-25, 0, 18), 34),
     (8.8, (-165, -262, 52), (-25, 0, 18), 36),
     # "dulu, kapal ... memutari ujung Amerika Selatan": rise, look out to sea (ships at anchor)
-    (15.0, (-60, 250, 170), (700, 2100, 0), 28),
+    (15.0, (150, -150, 420), (650, 1400, -60), 28),
     # "Atlantik dan Pasifik cuma dipisah daratan" -> turn east to the hills along the coast (works vanish at 24.2,
     # behind the camera)
-    (23.6, (600, 720, 70), (1100, 600, 90), 30),
+    (23.6, (600, 720, 70), (1100, 680, 70), 30),
     # "berbukit, berhutan, dan penuh nyamuk": down to the swamp, mosquitoes right in front of the lens
-    (30.0, (660, 585, 4.5), (720, 545, 2.0), 30),
-    (30.6, (661, 584, 4.5), (720, 545, 2.0), 30),
+    (26.2, (570, 608, 54), (720, 545, 2.0), 30),
+    (30.0, (652, 590, 6.0), (720, 545, 2.0), 30),
+    (30.6, (653, 589, 6.0), (720, 545, 2.0), 30),
     # 1881, the French dig: the cut in the hill, excavators ride down with the floor
     (36.0, (720, 470, 95), (960, 200, 40), 30),
     (41.0, (880, 310, 115), (975, 150, 20), 32),
@@ -30,8 +31,8 @@ K = [
     (62.4, (765, -235, 80), (668, -392, 8), 32),
     (65.6, (725, -285, 62), (650, -360, 20), 34),
     # "ganti akal": rise high, the valley: the dam rises, the lake fills
-    (73.2, (280, 0, 160), (-500, -500, 20), 28),
-    (75.8, (281, -1, 160), (-490, -500, 20), 28),
+    (73.2, (150, -380, 260), (-700, -760, 0), 30),
+    (75.8, (151, -381, 260), (-690, -760, 0), 30),
     # locks rise out of the ground, chambers fill, ships float up
     (82.6, (280, 0, 160), (30, 125, 5), 28),
     # "tangga air ... kolam 320 m ... pintu baja": ship H enters the sea chamber, gate closes

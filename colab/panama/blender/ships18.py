@@ -123,7 +123,7 @@ def cont_mat():
     return m
 
 
-def superstructure(name, y0, y1, half_w, z0, decks, white=(190, 188, 180)):
+def superstructure(name, y0, y1, half_w, z0, decks, white=(158, 156, 148)):
     wm = flat("ss_white", white, 0.6)
     wn = flat("ss_window", (30, 36, 40), 0.2)
     ps = [bx(name + "_blk", -half_w, half_w, y0, y1, z0, z0 + decks * 2.9, wm)]
@@ -234,7 +234,7 @@ def car_carrier(name="pctc", L=200.0, B=32.2):
     tc = nb.N.new("ShaderNodeTexCoord"); sp = nb.N.new("ShaderNodeSeparateXYZ"); nb.set(sp.inputs[0], tc.outputs["Object"])
     z = sp.outputs["Z"]
     col = nb.mix(nb.mr(z, 0.6, 0.9), rgba((120, 40, 34)), rgba((34, 46, 86)))
-    col = nb.mix(nb.mr(z, 11.0, 11.4), col, rgba((182, 180, 172)))
+    col = nb.mix(nb.mr(z, 11.0, 11.4), col, rgba((160, 158, 150)))
     col = nb.mix(nb.math("MULTIPLY", nb.mr(z, 28.8, 29.0), nb.mr(z, 29.6, 29.4)), col, rgba((34, 46, 86)))
     nb.set(b.inputs["Base Color"], col); nb.set(b.inputs["Roughness"], 0.5)
     dm = flat("deck_grey", (70, 72, 70), 0.8)
@@ -313,7 +313,7 @@ def build(col):
     for i in range(12):
         x = rnd.uniform(-1800, 2200); y = rnd.uniform(1500, 3600)
         e = put(libs[kinds[i % 5]], f"anch{i}", (x, y, 0.0), rnd.uniform(0, 6.28), col)
-        vis_keys(e, [(0, T.T_PAST), (T.T_DAM[0], T.END + 1)])
+        vis_keys(e, [(0, 27.0), (T.T_DAM[0], T.END + 1)])  # out of frame from 26.5
     lake = []
     for i in range(9):
         x = -300 - 260 * (i % 3) + rnd.uniform(-60, 60); y = -1150 - 330 * (i // 3) + rnd.uniform(-80, 80)
