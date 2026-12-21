@@ -1,0 +1,7 @@
+node_modules
+out
+build
+public/shots
+public/voice.mp3
+public/sfx
+public/fonts
