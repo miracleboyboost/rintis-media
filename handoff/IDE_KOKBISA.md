@@ -104,3 +104,15 @@ Tidak mengulang batch 1–5. Angka masih perkiraan, WAJIB dicek ke sumber saat r
 8. Kok bisa tol layang dibangun di atas tol yang lalu lintasnya tetap jalan? (Tol Layang MBZ: girder pracetak dipasang malam hari, tiang di median)
 9. Kok bisa kapal selam tenggelam lalu naik lagi sesukanya? (tangki pemberat diisi air atau ditiup udara bertekanan)
 10. Kok bisa pesawat N219 buatan Bandung mendarat di landasan pendek pegunungan Papua? (pesawat perintis, sayap tinggi, bisa lepas landas di landasan ratusan meter)
+## Ide "Kok bisa…?" batch 9: teknologi (diminta user 22 Des untuk #19; tunggu user pilih)
+Tidak mengulang batch 1–8. Angka masih perkiraan, WAJIB dicek ke sumber saat riset.
+1. Kok bisa chip HP berisi miliaran transistor yang lebih kecil dari virus? (mesin litografi EUV: tetes timah ditembak laser puluhan ribu kali per detik jadi cahaya 13,5 nm, cermin super rata) ← rekomendasi 1
+2. Kok bisa GPS tahu posisi HP-mu dari satelit 20.000 km di atas? (jam atom di satelit, 4 satelit sekaligus, jam satelit harus dikoreksi ±38 mikrodetik/hari karena relativitas) ← rekomendasi 2
+3. Kok bisa satu satelit (SATRIA-1, 2023) bawa internet ke puluhan ribu sekolah dan puskesmas pelosok? (orbit geostasioner ±36.000 km, ratusan "sorotan" sinyal; nyambung ke Palapa #03) ← rekomendasi 3
+4. Kok bisa LRT Jabodebek jalan tanpa masinis? (sinyal CBTC: kereta "ngobrol" terus dengan pusat kendali, rem dan jarak antar-kereta diatur otomatis)
+5. Kok bisa ada "baterai raksasa" dari air di Upper Cisokan, Jawa Barat? (PLTA pumped storage: siang air dipompa ke waduk atas, malam dijatuhkan lagi jadi listrik)
+6. Kok bisa jet tempur melesat dari 0 ke ±250 km/jam dalam 2 detik di kapal induk? (katapel uap/elektromagnetik, mendarat ditangkap kawat baja)
+7. Kok bisa stasiun luar angkasa ISS melaju 28.000 km/jam dan nggak jatuh ke Bumi? (sebenarnya jatuh terus, tapi selalu "meleset"; tiap beberapa bulan didorong naik)
+8. Kok bisa Bendungan Tiga Ngarai di Cina bikin rotasi Bumi melambat? (puluhan miliar m³ air diangkat; hari bertambah sepersekian mikrodetik; plus lift kapal raksasa)
+9. Kok bisa roda raksasa Falkirk Wheel mengangkat kapal 24 m cuma pakai listrik setara beberapa ketel? (dua gondola air saling menyeimbangkan, prinsip Archimedes; adik dari #18 Panama)
+10. Kok bisa kapal pemecah es membelah es setebal beberapa meter? (haluan menaiki es lalu menekannya dengan berat kapal, lambung baja tebal, gelembung udara pelumas)
