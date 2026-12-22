@@ -422,6 +422,22 @@ BEACON = (255, 204, 80)
 CIRC_COL = [(244, 200, 60), (70, 200, 236), (244, 128, 60), (112, 222, 112)]
 
 
+F_HERO = 5400.0 * 24.0 / 2500.0     # frame height of the hero close-up (cam19.HERO)
+
+
+def boost(t, cam_fn):
+    """(scale factor, ramp) for S1 during the dives: on screen it grows ~12x over the dive instead of
+    ~1200x, so it is never just a dot. ramp 0 -> 1 over 1.5 s from the wide end (true size there)."""
+    for t0, t1, wide in T.BOOST:
+        if t0 <= t <= t1:
+            p, g, l = cam_fn(t)
+            F = float(np.linalg.norm(np.asarray(g) - np.asarray(p))) * 24.0 / l
+            ramp = min(max(((t - t0) if wide == 0 else (t1 - t)) / 1.5, 0.0), 1.0)
+            ramp = ramp * ramp * (3 - 2 * ramp)
+            return max(1.0, F / F_HERO) ** (0.65 * ramp), ramp
+    return 1.0, 0.0
+
+
 def satellites(col, cam_fn=None):
     k = G.SAT_SCALE / 1000.0
     # hero S1 (cutaway) at the origin, identity orientation (nadir = -Z, wings along X)
@@ -437,6 +453,16 @@ def satellites(col, cam_fn=None):
     for t, ang in ((0, 0), (a, 0), (b, 105), (c, 105), (d, 0)):
         door.rotation_euler = (math.radians(ang), 0, 0); door.keyframe_insert("rotation_euler", frame=fr(t))
     set_interp(door, "BEZIER")
+    # dives: draw S1 bigger than true scale so it stays a satellite on the way in/out (tl19.BOOST)
+    if cam_fn is not None:
+        for t0, t1, wide in T.BOOST:
+            hero.scale = (k, k, k)
+            for f in (fr(t0) - 1, fr(t1) + 1):
+                hero.keyframe_insert("scale", frame=f)
+            for f in range(fr(t0), fr(t1) + 1):
+                b_, _ = boost(f / T.FPS, cam_fn)
+                hero.scale = (k * b_,) * 3; hero.keyframe_insert("scale", frame=f)
+        set_interp(hero, "LINEAR")
     # the other 30: one shared mesh
     base_parts, _ = sat_parts("sb_", col, cut=False)
     base = join(base_parts, "sat_base")
@@ -473,7 +499,7 @@ def satellites(col, cam_fn=None):
                 p, g, l = cam_fn(tt)
                 FH = np.linalg.norm(np.asarray(g) - p) * 24.0 / l
                 k_ = min(max((FH - 900.0) / 1600.0, 0.0), 1.0) if tt > t_in + 0.5 else min((tt - t_in) / 0.5, 1.0)
-                r = 0.0055 * FH * k_ / 210.0
+                r = 0.0055 * FH * k_ * (1.0 - boost(tt, cam_fn)[1]) / 210.0
                 o.scale = (max(r, 1e-4),) * 3; o.keyframe_insert("scale", frame=f)
         beacons.append(o)
     # wide-shot sats are tiny: hide the instanced models when the camera is far (beacons do the work)

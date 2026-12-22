@@ -39,3 +39,8 @@ T_CIRC_OFF = 85.0                 # circles hidden (camera left)
 T_CLOCK2 = (92.0, 106.5)          # relativity: satellite clock runs fast (Remotion numbers on the cutaway)
 T_UPLINK = (115.4, 119.2)         # ground station (Diego Garcia) uplink beam -> S1
 T_CUT_CLOSE = (108.0, 109.4)      # hero panel closes again
+
+# dives between the wide views and the hero close-up: S1 is drawn bigger than true scale so it stays a
+# satellite (not a dot) on the way in/out. (t0, t1, wide end). Also the frames re-rendered after render 1.
+BOOST = [(29.0, 38.4, 0), (87.0, 93.6, 0), (106.6, 114.4, 1)]
+RERENDER = [(29.0, 38.4), (83.0, 93.6), (106.6, 114.4)]

@@ -116,6 +116,14 @@ def sample_keys(K, t):
     return np.array(k[1], float), np.array(k[2], float), k[3], nz(k[4])
 
 
+# fix after the first Colab render: 83 -> 92 kept S1 outside the frame (camera above Jakarta at almost the
+# satellite's height). Go through the side view (Earth + S1, like 50.6) and dive along the same axis as the
+# other dives; arrive at 93.6 on the old push so the frames after 93.6 stay as rendered.
+_p, _g, _l, _u = sample_keys(K_SPACE, 93.6)
+_i = [k[0] for k in K_SPACE].index(92.0)
+K_SPACE[_i:_i + 1] = [(87.0, *side(TT, 30500, 26)[:2], 26, UPZ), (93.6, tuple(_p), tuple(_g), _l, tuple(_u))]
+
+
 def space(t):
     p, g, l, u = sample_keys(K_SPACE, t)
     return p, g, l
