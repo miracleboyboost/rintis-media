@@ -1,6 +1,6 @@
 """ElevenLabs TTS per paragraph with character timestamps -> voice.mp3 + words.json + paras.json.
 
-Usage: python3 tts_eleven.py <naskah_marked.txt> <outdir> [gap_seconds]
+Usage: [GAPS="i:sec,..."] python3 tts_eleven.py <naskah_marked.txt> <outdir> [gap_seconds]
 Markers {display|spoken} show `display` in captions but speak `spoken`.
 API key is injected by the network proxy (header value is a placeholder).
 """
@@ -10,6 +10,8 @@ VOICE = "eESTQeTcGUli0jYysKtx"  # Senandika
 MODEL = os.environ.get("TTS_MODEL", "eleven_v4")  # setelan user: v4, stability 0.5, similarity 0.75, clone strength rendah, Indonesian
 src, out = sys.argv[1], sys.argv[2]
 gap = float(sys.argv[3]) if len(sys.argv) > 3 else 0.45
+# per-paragraph pause after paragraph i, e.g. GAPS="5:2.0,6:2.3" (aturan 48: beri waktu peragaan)
+GAPS = {int(k): float(v) for k, v in (x.split(":") for x in os.environ.get("GAPS", "").split(",") if x)}
 os.makedirs(out, exist_ok=True)
 paras = [p.strip() for p in open(src).read().split("\n") if p.strip()]
 MARK = re.compile(r"\{([^|}]+)\|([^}]+)\}")
@@ -83,14 +85,14 @@ for i, p in enumerate(paras):
         words.append({"w": tok, "s": round(t0 + grp[0][1], 3), "e": round(t0 + grp[-1][2], 3), "p": i})
     d = dur(f"{out}/p{i:02d}.mp3")
     meta.append({"i": i, "start": round(t0, 3), "end": round(t0 + d, 3), "text": MARK.sub(lambda m: m.group(1), p)})
-    t0 += d + gap
+    t0 += d + GAPS.get(i, gap)
     print(f"p{i:02d} {d:.2f}s words={len(spans)} disp={sum(n for _, n in disp_tokens)}", flush=True)
 
 # concat with silence gaps
 lst = []
 for i in range(len(paras)):
     lst.append(f"{out}/p{i:02d}.mp3")
-fc = "".join(f"[{i}:a]apad=pad_dur={gap}[a{i}];" for i in range(len(lst))) + "".join(f"[a{i}]" for i in range(len(lst))) + f"concat=n={len(lst)}:v=0:a=1[o]"
+fc = "".join(f"[{i}:a]apad=pad_dur={GAPS.get(i, gap)}[a{i}];" for i in range(len(lst))) + "".join(f"[a{i}]" for i in range(len(lst))) + f"concat=n={len(lst)}:v=0:a=1[o]"
 cmd = ["ffmpeg", "-y", "-v", "error"]
 for f in lst:
     cmd += ["-i", f]

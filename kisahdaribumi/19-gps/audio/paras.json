@@ -1,0 +1,92 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "end": 9.482,
+  "text": "HP-mu nggak pernah mengirim sinyal ke satelit GPS. Tapi dia tahu kamu sedang berdiri di sini, sampai selisih beberapa meter. Kok bisa?"
+ },
+ {
+  "i": 1,
+  "start": 10.282,
+  "end": 22.795,
+  "text": "Tahun 1983, pesawat Korean Air keluar jalur dan masuk wilayah udara Uni Soviet. Pesawat itu ditembak jatuh. 269 orang tewas."
+ },
+ {
+  "i": 2,
+  "start": 23.245,
+  "end": 30.873,
+  "text": "Dua minggu kemudian, Amerika mengumumkan: sistem satelit militernya, GPS, akan dibuka untuk pesawat sipil."
+ },
+ {
+  "i": 3,
+  "start": 31.323,
+  "end": 44.332,
+  "text": "Caranya begini. 31 satelit mengitari Bumi, 20 ribu kilometer di atas kita. Masing-masing membawa jam atom, dan terus memancarkan pesan: \"Ini aku, dan sekarang jam segini.\""
+ },
+ {
+  "i": 4,
+  "start": 44.782,
+  "end": 56.328,
+  "text": "HP-mu cuma mendengarkan. Sinyal itu melaju secepat cahaya, tapi tetap butuh sekitar tujuh perseratus detik untuk sampai. Dari selisih waktu itu, HP menghitung jarak."
+ },
+ {
+  "i": 5,
+  "start": 57.328,
+  "end": 61.455,
+  "text": "Satu satelit: kamu ada di mana saja di garis lingkaran ini."
+ },
+ {
+  "i": 6,
+  "start": 63.455,
+  "end": 67.165,
+  "text": "Satelit kedua: lingkarannya bertemu di dua titik."
+ },
+ {
+  "i": 7,
+  "start": 69.465,
+  "end": 72.234,
+  "text": "Satelit ketiga: tinggal satu titik."
+ },
+ {
+  "i": 8,
+  "start": 75.434,
+  "end": 82.748,
+  "text": "Satelit keempat mengoreksi jam HP-mu, yang jauh kalah teliti dari jam atom. Ketemu: kamu."
+ },
+ {
+  "i": 9,
+  "start": 83.948,
+  "end": 91.576,
+  "text": "Tapi ada masalah yang lebih aneh. Meleset sepersejuta detik saja, posisimu sudah meleset 300 meter."
+ },
+ {
+  "i": 10,
+  "start": 92.026,
+  "end": 106.471,
+  "text": "Dan jam di satelit itu berjalan lebih cepat dari jam di Bumi. Bukan rusak. Di atas sana gravitasi lebih lemah, dan menurut teori relativitas, waktu ikut berjalan lebih cepat. 38 mikrodetik setiap hari."
+ },
+ {
+  "i": 11,
+  "start": 106.921,
+  "end": 111.754,
+  "text": "Kalau dibiarkan, titik birumu bergeser sekitar 10 kilometer per hari."
+ },
+ {
+  "i": 12,
+  "start": 113.254,
+  "end": 125.688,
+  "text": "Jadi jam satelit sengaja disetel lebih lambat sejak masih di Bumi, lalu terus dikoreksi dari stasiun darat. Hasilnya, di tempat terbuka, HP bisa tahu posisimu sampai sekitar lima meter."
+ },
+ {
+  "i": 13,
+  "start": 126.388,
+  "end": 136.759,
+  "text": "Jadi tiap kali kamu membuka peta, HP-mu diam-diam mendengarkan jam atom dari luar angkasa, dan memakai teori relativitas, untuk tahu kamu ada di mana."
+ },
+ {
+  "i": 14,
+  "start": 137.559,
+  "end": 139.832,
+  "text": "Semua itu, dalam sekejap."
+ }
+]
