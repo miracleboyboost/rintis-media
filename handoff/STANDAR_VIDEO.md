@@ -131,3 +131,14 @@ Kejadian: adegan Drip (close-up dripstick di bawah sayap) dan Calc/Quiz (pesawat
     - Penampang bawah tanah: kamera turun pelan menembus bidang potong, lalu naik lagi.
     - Tetap full 3D tanpa header; caption 1 baris, label di objek, angka besar.
     - Cahaya (permintaan user 17 Des): jangan terang menyilaukan. Siang dibuat teduh: matahari lembut (energi ±3), langit biru kalem, exposure ±−0,45, tanpa glare.
+
+## Cara kerja WAJIB diperagakan, latar tidak boleh gelap (feedback user 22 Des, setelah #17 dan #18)
+48. **Peragaan cara kerja harus kelihatan jelas (teguran #18 Panama: "kayak nggak ada pengangkatan prakteknya, angkat kapalnya gimana").** Bagian "cara kerja" adalah inti video, bukan latar.
+    - Tunjukkan prosesnya bergerak LANGSUNG di layar, sebab → akibat: misalnya air masuk → permukaan naik → kapal naik. Jangan cuma label di atas adegan diam.
+    - Pakai potongan (cutaway) atau dinding transparan berbatas tegas, panah arah, dan skala/penanda (garis ketinggian, meteran) supaya perubahan bisa diukur mata.
+    - Perubahan harus BESAR dan cukup lama: minimal 4–6 dtk per langkah, kamera diam/dekat dan sejajar objek yang berubah, objek utama ≥ 30% tinggi frame.
+    - Tiap langkah narasi ("satu satelit… dua… tiga…") punya visual sendiri yang muncul tepat saat kata itu diucapkan.
+    - Sebelum Colab: buat preview khusus bagian peragaan dan tanya diri sendiri "kalau suaranya dimatikan, apakah orang paham caranya?" Kalau tidak, ulang.
+49. **Latar tidak boleh terlalu gelap (teguran #17 James Webb: "background luar angkasa terlalu gelap").**
+    - Adegan luar angkasa: Bumi/planet yang tersinari matahari mengisi ≥ 40% frame, atau latar diberi cahaya (bukan hitam pekat).
+    - QC per detik: rata-rata kecerahan frame (0–255) ≥ 70 dan piksel sangat gelap (< 20) ≤ 30% frame. Frame yang gagal harus diperbaiki sebelum kirim ke user.

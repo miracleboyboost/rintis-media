@@ -1,0 +1,17 @@
+HP-mu nggak pernah mengirim sinyal ke satelit GPS. Tapi dia tahu kamu sedang berdiri di sini, sampai selisih beberapa meter. Kok bisa?
+
+Tahun 1983, pesawat Korean Air keluar jalur dan masuk wilayah udara Uni Soviet. Pesawat itu ditembak jatuh. Dua ratus enam puluh sembilan orang tewas. Dua minggu kemudian, Amerika mengumumkan: sistem satelit militernya, GPS, akan dibuka untuk pesawat sipil.
+
+Caranya begini. Tiga puluh satu satelit mengitari Bumi, dua puluh ribu kilometer di atas kita. Masing-masing membawa jam atom, dan terus memancarkan pesan: "Ini aku, dan sekarang jam segini."
+
+HP-mu cuma mendengarkan. Sinyal itu melaju secepat cahaya, tapi tetap butuh sekitar tujuh perseratus detik untuk sampai. Dari selisih waktu itu, HP menghitung jarak.
+
+Satu satelit: kamu ada di mana saja di garis lingkaran ini. Satelit kedua: lingkarannya bertemu di dua titik. Satelit ketiga: tinggal satu titik. Satelit keempat mengoreksi jam HP-mu, yang jauh kalah teliti dari jam atom. Ketemu: kamu.
+
+Tapi ada masalah yang lebih aneh. Meleset sepersejuta detik saja, posisimu sudah meleset tiga ratus meter. Dan jam di satelit itu berjalan lebih cepat dari jam di Bumi. Bukan rusak. Di atas sana gravitasi lebih lemah, dan menurut teori relativitas, waktu ikut berjalan lebih cepat. Tiga puluh delapan mikrodetik setiap hari. Kalau dibiarkan, titik birumu bergeser sekitar sepuluh kilometer per hari.
+
+Jadi jam satelit sengaja disetel lebih lambat sejak masih di Bumi, lalu terus dikoreksi dari stasiun darat. Hasilnya, di tempat terbuka, HP bisa tahu posisimu sampai sekitar lima meter.
+
+Jadi tiap kali kamu membuka peta, HP-mu diam-diam mendengarkan jam atom dari luar angkasa, dan memakai teori relativitas, untuk tahu kamu ada di mana.
+
+Semua itu, dalam sekejap.
