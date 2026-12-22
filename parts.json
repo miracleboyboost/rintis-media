@@ -1,0 +1,50 @@
+[
+ {
+  "shot": "city",
+  "file": "city_0000.mp4",
+  "f0": 0,
+  "n": 261
+ },
+ {
+  "shot": "city",
+  "file": "city_3042.mp4",
+  "f0": 3042,
+  "n": 414
+ },
+ {
+  "shot": "space",
+  "file": "space_0301.mp4",
+  "f0": 301,
+  "n": 480
+ },
+ {
+  "shot": "space",
+  "file": "space_0781.mp4",
+  "f0": 781,
+  "n": 480
+ },
+ {
+  "shot": "space",
+  "file": "space_1261.mp4",
+  "f0": 1261,
+  "n": 480
+ },
+ {
+  "shot": "space",
+  "file": "space_1741.mp4",
+  "f0": 1741,
+  "n": 480
+ },
+ {
+  "shot": "space",
+  "file": "space_2221.mp4",
+  "f0": 2221,
+  "n": 480
+ },
+ {
+  "shot": "space",
+  "file": "space_2701.mp4",
+  "f0": 2701,
+  "n": 311
+ }
+]
