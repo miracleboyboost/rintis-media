@@ -131,3 +131,17 @@ Format: sudut pandang "kamu", langkah demi langkah membangun/menjalankan, ada ma
 8. Kok bisa kereta uap Ambarawa menanjak curam? (roda gigi mengunci rel bergigi di tengah)
 9. Kok bisa Venesia berdiri di atas air ratusan tahun? (jutaan tiang kayu di lumpur tanpa oksigen)
 10. Kok bisa bagian tengah Jembatan Ampera dulu bisa diangkat? (bandul pemberat, kapal lewat; kenapa berhenti)
+
+## Ide "Kok bisa…?" batch 10 (diminta user 23 Des untuk #21; tunggu user pilih)
+Semua topik baru (belum pernah diusulkan), fokus "cara bangunnya / cara kerjanya", bukan bencana.
+
+1. Kok bisa Candi Borobudur berdiri 1.200 tahun tanpa semen? (±2 juta balok andesit dikunci takik seperti puzzle, 100 pancuran air; dipugar 1973–83) ← rekomendasi 1
+2. Kok bisa jalur layang Kereta Cepat Whoosh dipasang dari girder ±900 ton? (mesin pemasang girder "berjalan" di atas tiang, rel tanpa balas untuk 350 km/jam) ← rekomendasi 2
+3. Kok bisa rumah adat Nias tetap berdiri saat gempa M8,6 tahun 2005? (tiang kayu silang miring "diwa", tiang diletakkan di atas batu, bukan ditanam) ← rekomendasi 3
+4. Kok bisa Jembatan Suramadu 5,4 km dibangun di selat berarus deras? (pondasi bor dari ponton, bentang tengah kabel 434 m, menara 146 m)
+5. Kok bisa Menara Eiffel selesai cuma 2 tahun dari 18.038 potongan besi? (dirakit seperti Meccano, 2,5 juta paku keling, crane memanjat kaki menara)
+6. Kok bisa Piramida Giza dibangun 4.500 tahun lalu tanpa mesin? (2,3 juta blok, kereta luncur di pasir basah, batu dikirim lewat kanal Nil)
+7. Kok bisa "kapal" sepanjang 340 m nangkring di atas 3 menara Marina Bay Sands? (SkyPark dirakit di bawah, diangkat dongkrak kabel 200 m, kantilever 67 m)
+8. Kok bisa Jembatan Akashi Kaikyo bertambah panjang ±1 m? (jembatan gantung terpanjang 1.991 m, gempa Kobe 1995 menggeser menaranya saat masih dibangun)
+9. Kok bisa jam Big Ben tetap akurat 160+ tahun cuma disetel pakai koin? (bandul 4 m, 1 koin penny mempercepat 0,4 detik per hari)
+10. Kok bisa pesawat A380 seberat 575 ton bisa terbang? (sayap bikin beda tekanan udara, flap dan slat dipanjangkan saat lepas landas)
