@@ -116,3 +116,18 @@ Tidak mengulang batch 1–8. Angka masih perkiraan, WAJIB dicek ke sumber saat r
 8. Kok bisa Bendungan Tiga Ngarai di Cina bikin rotasi Bumi melambat? (puluhan miliar m³ air diangkat; hari bertambah sepersekian mikrodetik; plus lift kapal raksasa)
 9. Kok bisa roda raksasa Falkirk Wheel mengangkat kapal 24 m cuma pakai listrik setara beberapa ketel? (dua gondola air saling menyeimbangkan, prinsip Archimedes; adik dari #18 Panama)
 10. Kok bisa kapal pemecah es membelah es setebal beberapa meter? (haluan menaiki es lalu menekannya dengan berat kapal, lambung baja tebal, gelembung udara pelumas)
+
+## Ide "Kok bisa…?" batch 7 (diminta user 23 Des, gaya "kalau kamu bikin sendiri" ala video TikTok terowongan benam; BUKAN terowongan; tunggu user pilih)
+
+Format: sudut pandang "kamu", langkah demi langkah membangun/menjalankan, ada masalah → solusi cerdik di klimaks.
+
+1. Kok bisa gedung Taipei 101 nggak goyang dihantam topan? (bola baja ±660 ton digantung di puncak, berayun melawan gedung) ← rekomendasi 1
+2. Kok bisa Menara Pisa yang mau roboh malah ditegakkan lagi? (tanah lunak; 1990–2001 tanah di sisi utara disedot sedikit demi sedikit) ← rekomendasi 2
+3. Kok bisa MRT Jakarta menggali terowongan di bawah Thamrin tanpa merobohkan gedung? (mesin bor TBM, cincin beton dipasang sambil jalan, tekanan tanah dijaga) ← rekomendasi 3
+4. Kok bisa crane menara di gedung pencakar langit memanjangkan badannya sendiri? (menyisipkan potongan tiang dari bawah kepala crane)
+5. Kok bisa Burj Khalifa setinggi 828 m berdiri di atas pasir? (tiang pancang menempel karena gesekan, rakit beton tebal)
+6. Kok bisa bentang Jembatan Youtefa dirakit di Surabaya lalu dikirim lewat laut ke Papua? (lengkung baja diangkut kapal, dipasang utuh)
+7. Kok bisa kapal selam tenggelam lalu naik lagi sesukanya? (tangki pemberat diisi air / ditiup udara bertekanan)
+8. Kok bisa kereta uap Ambarawa menanjak curam? (roda gigi mengunci rel bergigi di tengah)
+9. Kok bisa Venesia berdiri di atas air ratusan tahun? (jutaan tiang kayu di lumpur tanpa oksigen)
+10. Kok bisa bagian tengah Jembatan Ampera dulu bisa diangkat? (bandul pemberat, kapal lewat; kenapa berhenti)
