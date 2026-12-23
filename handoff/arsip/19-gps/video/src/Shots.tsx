@@ -47,7 +47,7 @@ const Tag: React.FC<{ text: string; at: number; out: number }> = ({ text, at, ou
 /** dark glass card used by the clocks / timer / formula */
 const Card: React.FC<{ p: number; top: number; children: React.ReactNode; w?: number }> = ({ p, top, children, w = 900 }) => (
   <div style={{ position: "absolute", left: (1080 - w) / 2, width: w, top, opacity: p, transform: `translateY(${(1 - p) * 20}px)` }}>
-    <div style={{ background: "rgba(12,18,30,0.80)", borderRadius: 28, padding: "22px 34px", boxShadow: "0 10px 30px rgba(0,0,0,0.35)", border: "2px solid rgba(255,255,255,0.10)" }}>{children}</div>
+    <div style={{ background: "rgba(30,44,72,0.74)", borderRadius: 28, padding: "22px 34px", boxShadow: "0 10px 30px rgba(0,0,0,0.35)", border: "2px solid rgba(255,255,255,0.10)" }}>{children}</div>
   </div>
 );
 const Lbl: React.FC<{ children: React.ReactNode; c?: string }> = ({ children, c = "#9fb3c8" }) => (
@@ -208,7 +208,7 @@ const Drift: React.FC = () => {
           <circle cx={sx + dx} cy={sy + dy} r={26} fill="#2876ec" stroke="#d4d6d8" strokeWidth={9} />
         </svg>
         <div style={{ position: "absolute", left: sx - 70, top: sy + 30, fontFamily: sans, fontWeight: 800, fontSize: 30, color: "white", background: "#ff4d42", borderRadius: 999, padding: "2px 16px" }}>kamu</div>
-        <div style={{ position: "absolute", right: 24, bottom: 22, fontFamily: mono, fontWeight: 800, fontSize: 30, color: K.ink, background: "rgba(255,255,255,0.92)", borderRadius: 12, padding: "4px 14px" }}>
+        <div style={{ position: "absolute", right: 24, bottom: 22, fontFamily: mono, fontWeight: 800, fontSize: 30, color: K.ink, background: "rgba(216,216,210,0.95)", borderRadius: 12, padding: "4px 14px" }}>
           +{(10 * u).toFixed(1).replace(".", ",")} km
         </div>
       </div>

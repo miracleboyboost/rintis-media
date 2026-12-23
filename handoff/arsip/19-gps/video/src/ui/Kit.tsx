@@ -160,7 +160,7 @@ export const Pill: React.FC<{
           left: px,
           top: py,
           transform: `translate(-50%, -50%) scale(${0.85 + 0.15 * p})`,
-          background: "rgba(255,255,255,0.96)",
+          background: "rgba(216,216,210,0.97)",
           borderRadius: 999,
           padding: sub ? "10px 26px 12px 20px" : "9px 26px 11px 20px",
           display: "flex",
@@ -203,7 +203,7 @@ export const BigNum: React.FC<{ at: number; out?: number; num: string; unit?: st
         {unit ? <span style={{ fontFamily: sans, fontWeight: 800, fontSize: size * 0.4, color, ...stroke, WebkitTextStroke: `${Math.round(size * 0.035)}px #12171a` }}>{unit}</span> : null}
       </div>
       {sub ? (
-        <div style={{ marginTop: 14, background: "rgba(255,255,255,0.96)", color: K.ink, fontFamily: sans, fontWeight: 800, fontSize: 34, padding: "8px 24px 10px", borderRadius: 999, whiteSpace: "nowrap", boxShadow: "0 6px 18px rgba(0,0,0,0.3)" }}>
+        <div style={{ marginTop: 14, background: "rgba(216,216,210,0.97)", color: K.ink, fontFamily: sans, fontWeight: 800, fontSize: 34, padding: "8px 24px 10px", borderRadius: 999, whiteSpace: "nowrap", boxShadow: "0 6px 18px rgba(0,0,0,0.3)" }}>
           {sub}
         </div>
       ) : null}

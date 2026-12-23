@@ -44,6 +44,10 @@ def main():
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "24", "-i", "-",
                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     from PIL import Image
+    # city shot: the lit phone screen and sunlit pavers clip to near-white (QC rule 42: <= 3 % per frame);
+    # compress the top of the range (linear up to 178, then 178..255 -> 178..209), as on #09
+    lut = np.arange(256, dtype=np.float32)
+    lut = np.where(lut <= 178, lut, 178 + (lut - 178) * (209 - 178) / (255 - 178)).round().astype(np.uint8)
     for f in range(T.NF):
         if pa[0] <= f <= pa[1] or pb[0] <= f <= pb[1]:
             d = "portalA" if f <= pa[1] else "portalB"
@@ -51,6 +55,8 @@ def main():
         else:
             src = next((p for p in fix if p.f0 <= f < p.f0 + p.n), None) or next(p for p in base if p.f0 <= f < p.f0 + p.n)
             b = src.read(f)
+            if f < pa[0] or f > pb[1]:
+                b = lut[np.frombuffer(b, np.uint8)].tobytes()
         enc.stdin.write(b)
         if f % 480 == 0:
             print("frame", f, flush=True)
