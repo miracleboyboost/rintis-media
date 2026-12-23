@@ -222,7 +222,7 @@ def village(seed=3):
     for ly in lanes_y:
         x = x0
         while x < x1 - 4:
-            w = rnd.uniform(4.5, 7.0); dd = rnd.uniform(5.0, 7.0)
+            w = rnd.uniform(4.5, 7.0); dd = rnd.uniform(4.0, 5.0)
             for side in (-1, 1):
                 if rnd.random() < 0.1:
                     continue
@@ -230,11 +230,6 @@ def village(seed=3):
                 house(bm, (x + w / 2, ly + side * (dd / 2 + 1.6), 0.0), w - 0.3, dd, hh)
                 doors.append((x + w / 2 + rnd.uniform(-w / 4, w / 4), ly + side * 1.58))
             x += w
-    # enclosure wall around the town
-    for (a, b) in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1))):
-        c = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 1.3)
-        s = (abs(b[0] - a[0]) + 0.8, abs(b[1] - a[1]) + 0.8, 2.6)
-        L.bm_box(bm, c, (max(s[0], 0.8), max(s[1], 0.8), s[2]))
     hs = L.mesh_from_bm("village_houses", bm, m["plaster"])
     bm = bmesh.new()
     for dx, dy in doors:

@@ -18,9 +18,9 @@ def view(tgt, d, elev_deg, lens, az_deg):
 def hook(t_dist, z_cam, lens, side_m):
     """behind Khufu (hook): looking at the pyramid over his shoulder (side_m: metres to his right)."""
     kx, ky = T.KH_HOOK
-    tgt = np.array([0.0, 0.0, 48.0])
     h = np.array([kx, ky, 0.0]); h /= np.linalg.norm(h)
     perp = np.array([h[1], -h[0], 0.0])
+    tgt = np.array([0.0, 0.0, 48.0]) + perp * 16.0
     pos = np.array([kx, ky, 0.0]) + h * t_dist + perp * side_m
     pos[2] = z_cam
     return (pos, tgt, lens)
@@ -29,9 +29,9 @@ def hook(t_dist, z_cam, lens, side_m):
 G = (T.GNOMON[0], T.GNOMON[1], 1.0)
 G2 = (T.GNOMON[0], T.GNOMON[1] + 1.2, 0.9)
 K = [
-    (0.0, *hook(6.5, 2.4, 18, 1.3)),
-    (9.5, *hook(5.0, 2.6, 18, 1.1)),
-    (15.6, *hook(4.0, 3.0, 18, 0.9)),
+    (0.0, *hook(6.5, 2.4, 17, 1.3)),
+    (9.5, *hook(5.0, 2.6, 17, 1.1)),
+    (15.6, *hook(4.0, 2.9, 17, 0.5)),
     # rise to the whole base square while the pyramid rewinds and the sand is stripped
     (24.2, *view((0.0, -12.0, 0.0), 760, 31.0, 24, -56)),
     (27.4, *view((10.0, -20.0, 0.0), 700, 32.0, 25, -57)),
