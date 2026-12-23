@@ -49,7 +49,8 @@ def build_casing():
         k += 1
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
     bm.normal_update()
-    m = L.smooth_stone("casing", (176, 160, 130), tscale=7.0, macro=0.12, rough_add=0.4)
+    m = L.block_stone("casing", base=(168, 148, 116), tex="beige_wall_001", tscale=5.0, brick_w=1.9, row_h=T.COURSE, var=0.09,
+                      mortar=0.012, mortar_dark=0.72, rough_add=0.35, top_thr=0.9, macro=0.22)
     o = L.mesh_from_bm("casing", bm, m)
     L.add_zk(o)
     return o

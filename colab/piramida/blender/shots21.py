@@ -34,7 +34,7 @@ t0 = time.time()
 NOPEOPLE = bool(o.get("nopeople"))
 
 # ---------------------------------------------------------------- light: clear Egyptian sky, equinox sun at Giza (30 N)
-H_BASE = 22.0
+H_BASE = 40.0
 d0 = PR.sun_dir(H_BASE)
 sun = C.sky(sun_elev=math.degrees(math.asin(d0.z)), sun_rot=math.degrees(math.atan2(d0.y, d0.x)), strength=0.36,
             sun_energy=4.3, dust=0.6, sun_color=(1.0, 0.91, 0.8), cam_sky=((62, 116, 188), (166, 192, 214)), cam_sky_strength=1.0)

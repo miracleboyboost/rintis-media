@@ -148,7 +148,7 @@ def tinted(name, tex, rgb, scale=4.0, macro=0.2, rough_add=0.0, box=False, bump=
     return EP.pbr(name, tex, scale=scale, tint=tint_for(tex, rgb), rough_add=rough_add, macro=macro, box=box, bump=bump)
 
 
-def _uvz(N, L):
+def _uvz(N, L, top_thr=0.7):
     """vector for block patterns: side faces -> (along-face, z), top faces -> (x, y). Object space metres."""
     tc = N.new("ShaderNodeTexCoord")
     sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
@@ -161,7 +161,7 @@ def _uvz(N, L):
     def add(a, b):
         m = N.new("ShaderNodeMath"); m.operation = "ADD"; L.new(a, m.inputs[0]); L.new(b, m.inputs[1]); return m.outputs[0]
     u_side = add(mul(sep.outputs["X"], ab(ns.outputs["Y"])), mul(sep.outputs["Y"], ab(ns.outputs["X"])))
-    top = N.new("ShaderNodeMath"); top.operation = "GREATER_THAN"; top.inputs[1].default_value = 0.7
+    top = N.new("ShaderNodeMath"); top.operation = "GREATER_THAN"; top.inputs[1].default_value = top_thr
     L.new(ab(ns.outputs["Z"]), top.inputs[0])
     cs = N.new("ShaderNodeCombineXYZ"); L.new(u_side, cs.inputs[0]); L.new(sep.outputs["Z"], cs.inputs[1])
     ct = N.new("ShaderNodeCombineXYZ"); L.new(sep.outputs["X"], ct.inputs[0]); L.new(sep.outputs["Y"], ct.inputs[1])
@@ -171,13 +171,13 @@ def _uvz(N, L):
 
 
 def block_stone(name, base=(168, 142, 106), tex="old_sandstone_02", tscale=2.5, brick_w=1.45, row_h=T.COURSE,
-                var=0.16, mortar=0.025, mortar_dark=0.62, rough_add=0.15):
+                var=0.16, mortar=0.025, mortar_dark=0.62, rough_add=0.15, top_thr=0.7, macro=0.18):
     """limestone laid in blocks: Poly Haven stone detail x per-block brightness (Brick texture) x mortar joints."""
-    m = EP.pbr(name, tex, scale=tscale, tint=tint_for(tex, base), rough_add=rough_add, macro=0.18, bump=True, box=True)
+    m = EP.pbr(name, tex, scale=tscale, tint=tint_for(tex, base), rough_add=rough_add, macro=macro, bump=True, box=True)
     N, L = m.node_tree.nodes, m.node_tree.links
     b = N["Principled BSDF"]
     src = b.inputs["Base Color"].links[0].from_socket
-    v = _uvz(N, L)
+    v = _uvz(N, L, top_thr)
     br = N.new("ShaderNodeTexBrick")
     br.inputs["Scale"].default_value = 1.0
     br.inputs["Brick Width"].default_value = brick_w; br.inputs["Row Height"].default_value = row_h

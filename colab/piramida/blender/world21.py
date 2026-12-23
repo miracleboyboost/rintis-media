@@ -100,7 +100,7 @@ def _grid(name, x0, x1, y0, y1, dx, zfn, mats, mat_fn):
 
 
 def materials():
-    return [L.tinted("sand", "coast_sand_01", (184, 158, 120), scale=5.0, macro=0.28, rough_add=0.2),           # 0 desert sand
+    return [L.tinted("sand", "coast_sand_01", (176, 148, 110), scale=5.0, macro=0.28, rough_add=0.2),           # 0 desert sand
             L.block_stone("quarry_rock", base=(166, 144, 110), brick_w=3.2, row_h=1.2, var=0.10, mortar=0.006,
                           mortar_dark=0.8, tscale=3.0),                                               # 1 cut limestone
             L.tinted("flood", "dry_ground_01", (112, 100, 70), scale=14.0, macro=0.3),               # 2 floodplain silt
