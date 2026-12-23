@@ -3,7 +3,7 @@
 - Video: `kisahdaribumi_19_gps.mp4` (144,1 dtk, 1080×1920, 24 fps, 84 MB, −15 LUFS)
 - Thumbnail: `thumb_19_gps.jpg`
 - QC per detik: putih maks 1,52% (aturan 42), kecerahan rata-rata min 70,2 (aturan 49), tidak ada frame hitam
-- Status: **menunggu dilihat user** (belum dijadwalkan)
+- Status: **disetujui user** ("Jadwalkan 17.00 WIB", 23 Des). BELUM terjadwal: semua API Repliz menjawab HTTP 402 "upgrade plan to access this api" (23 Des pagi). Tunggu paket Repliz diperpanjang, lalu jadwalkan.
 
 ## Caption (draft)
 
