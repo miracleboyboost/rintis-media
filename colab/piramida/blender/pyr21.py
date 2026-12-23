@@ -6,26 +6,64 @@ import bpy, bmesh
 import numpy as np
 import tl21 as T
 import lib21 as L
+import jkt_lib as J
 
 WR = 5.5            # spiral ramp width
 RSLOPE = 0.075      # spiral ramp gradient
 R_TOP = 136.0
 
 
-def build_core():
-    bm = bmesh.new(); zk = []
+def build_core(seed=21):
+    """weathered core as individual blocks (random length, slight inset/height jitter, 2 cm joints), like the
+    pyramid today; a filler box per course behind them. Face attrs: zk (course top), blk (random tone)."""
+    rng = np.random.default_rng(seed)
+    V = []; F = []; ZK = []; BK = []
+    quads = np.array([(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+    def box(x0, x1, y0, y1, z0, z1, zk, bk):
+        n = len(V)
+        V.extend([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)])
+        F.extend((quads + n).tolist()); ZK.extend([zk] * 6); BK.extend([bk] * 6)
     k = 0
+    D = 1.0                                   # block depth into the core
     while k * T.COURSE < T.HEIGHT - 0.05:
         z0 = k * T.COURSE; z1 = min((k + 1) * T.COURSE, T.HEIGHT)
         w = max(0.35, T.half_w(z1) - 0.25)
-        v = [bm.verts.new(p) for p in ((-w, -w, z0), (w, -w, z0), (w, w, z0), (-w, w, z0),
-                                         (-w, -w, z1), (w, -w, z1), (w, w, z1), (-w, w, z1))]
-        for f in ((0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)):
-            bm.faces.new([v[i] for i in f]); zk.append(z1)
+        # filler behind the blocks (dark joints read as depth)
+        wf = max(0.2, w - 0.35)
+        box(-wf, wf, -wf, wf, z0, z1 - 0.01, z1, 0.0)
+        if w > 1.6:
+            for side in range(4):
+                # south/north blocks span the full width; east/west sit between them
+                lo, hi = (-w, w) if side in (0, 2) else (-w + D, w - D)
+                cur = lo
+                while cur < hi - 0.3:
+                    L_ = rng.uniform(0.9, 2.0); nx = min(hi, cur + L_)
+                    if hi - nx < 0.5:
+                        nx = hi
+                    ins = rng.uniform(0.0, 0.16) + (0.10 if rng.random() < 0.08 else 0.0)
+                    ztop = z1 - rng.uniform(0.0, 0.05) - (0.12 if rng.random() < 0.05 else 0.0)
+                    a, b = cur + 0.012, nx - 0.012
+                    o, i_ = w - ins, w - ins - D
+                    bk = float(rng.random())
+                    if side == 0:   box(a, b, -o, -i_, z0, ztop, z1, bk)
+                    elif side == 2: box(a, b, i_, o, z0, ztop, z1, bk)
+                    elif side == 1: box(i_, o, a, b, z0, ztop, z1, bk)
+                    else:           box(-o, -i_, a, b, z0, ztop, z1, bk)
+                    cur = nx
         k += 1
-    o = L.mesh_from_bm("core", bm, L.block_stone("core_stone"))
-    L.set_zk_attr(o.data, zk)
+    V = np.asarray(V, np.float32); F = np.asarray(F, np.int32)
+    me = bpy.data.meshes.new("core")
+    me.vertices.add(len(V)); me.vertices.foreach_set("co", V.ravel())
+    me.loops.add(len(F) * 4); me.loops.foreach_set("vertex_index", F.ravel())
+    me.polygons.add(len(F)); me.polygons.foreach_set("loop_start", np.arange(0, len(F) * 4, 4, dtype=np.int32))
+    me.polygons.foreach_set("loop_total", np.full(len(F), 4, np.int32))
+    me.update(calc_edges=True)
+    o = J.link(bpy.data.objects.new("core", me))
+    o.data.materials.append(L.weathered_core())
+    L.set_zk_attr(o.data, ZK)
+    at = me.attributes.new("blk", "FLOAT", "FACE"); at.data.foreach_set("value", np.asarray(BK, np.float32))
     L.add_zk(o)
+    print("core blocks faces", len(F), flush=True)
     return o
 
 
@@ -186,7 +224,8 @@ def build():
     c0, c1 = T.T_CASE
     top = T.HEIGHT + 1
     L.key_zk(core, "Hi", [(0, top), (r0 + 0.8, top), (r1, -1), (g0, -1), (g1, T.H1), (h0, T.H1), (h1, top)])
-    L.key_zk(cas, "Lo", [(0, -1), (r0, -1), (r0 + 0.8, top), (c0, top), (c1, -1)])
+    s0, s1 = T.T_STRIP
+    L.key_zk(cas, "Lo", [(0, top), (c0, top), (c1, -1), (s0, -1), (s1, top)])
     for o in (sp, ap):
         L.key_zk(o, "Hi", [(0, -5), (g0, -5), (g0 + 0.01, -0.5), (g1, T.H1 - 0.3), (h0, T.H1 - 0.3), (h1, top), (c0, top), (c1, -5)])
     L.vis_keys(po, [(g0 + 2.0, c1 - 1.0)])

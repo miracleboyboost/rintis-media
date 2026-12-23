@@ -65,4 +65,5 @@ H1 = 16.0
 T_SLEDGE = (73.4, 84.6)          # two sledges hauled side by side (dry vs wet sand)
 T_GROW2 = (86.2, 96.2)           # the pyramid grows to the top with the spiral ramp
 T_HAUL = (98.6, 107.6)           # sledge up the steep approach ramp, rope round wooden posts
-T_CASE = (117.8, 127.0)          # white casing from the apex down, ramp dismantled with it
+T_CASE = (117.8, 127.0)
+T_STRIP = (139.2, 147.4)          # thousands of years in seconds: the casing falls away bottom-up -> the pyramid as it is today          # white casing from the apex down, ramp dismantled with it

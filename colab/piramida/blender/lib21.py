@@ -191,6 +191,35 @@ def block_stone(name, base=(168, 142, 106), tex="old_sandstone_02", tscale=2.5, 
     return m
 
 
+def weathered_core(name="core_weathered", base=(182, 150, 106)):
+    """golden weathered limestone of today's pyramid: stone detail (box-projected) x per-block tone (face attr blk)
+    x large eroded patches."""
+    m = EP.pbr(name, "old_sandstone_02", scale=2.2, tint=tint_for("old_sandstone_02", base), rough_add=0.3, macro=0.25,
+               bump=True, box=True)
+    N, Lk = m.node_tree.nodes, m.node_tree.links
+    b = N["Principled BSDF"]
+    src = b.inputs["Base Color"].links[0].from_socket
+    at = N.new("ShaderNodeAttribute"); at.attribute_type = "GEOMETRY"; at.attribute_name = "blk"
+    rp = N.new("ShaderNodeValToRGB")
+    rp.color_ramp.elements[0].color = (0.70, 0.66, 0.60, 1); rp.color_ramp.elements[1].color = (1.12, 1.06, 0.98, 1)
+    e = rp.color_ramp.elements.new(0.55); e.color = (0.95, 0.92, 0.86, 1)
+    Lk.new(at.outputs["Fac"], rp.inputs["Fac"])
+    mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs["Factor"].default_value = 1
+    Lk.new(src, mx.inputs[6]); Lk.new(rp.outputs["Color"], mx.inputs[7])
+    # eroded darker patches (medium scale)
+    tc = N.new("ShaderNodeTexCoord")
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.35; nz.inputs["Detail"].default_value = 6
+    Lk.new(tc.outputs["Object"], nz.inputs["Vector"])
+    rp2 = N.new("ShaderNodeValToRGB")
+    rp2.color_ramp.elements[0].position = 0.45; rp2.color_ramp.elements[0].color = (0.80, 0.76, 0.70, 1)
+    rp2.color_ramp.elements[1].position = 0.62; rp2.color_ramp.elements[1].color = (1, 1, 1, 1)
+    Lk.new(nz.outputs["Fac"], rp2.inputs["Fac"])
+    mx2 = N.new("ShaderNodeMix"); mx2.data_type = "RGBA"; mx2.blend_type = "MULTIPLY"; mx2.inputs["Factor"].default_value = 1
+    Lk.new(mx.outputs[2], mx2.inputs[6]); Lk.new(rp2.outputs["Color"], mx2.inputs[7])
+    Lk.new(mx2.outputs[2], b.inputs["Base Color"])
+    return m
+
+
 def smooth_stone(name, base, tex="beige_wall_001", tscale=6.0, macro=0.10, rough_add=0.1):
     return EP.pbr(name, tex, scale=tscale, tint=tint_for(tex, base), rough_add=rough_add, macro=macro, bump=True, box=True)
 
