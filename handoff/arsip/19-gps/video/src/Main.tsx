@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Sequence, interpolate, staticFile } from "remotion";
 import { Audio } from "@remotion/media";
 import { FPS, SCENES, TOTAL_FRAMES } from "./theme";
-import { Captions, Grade, Watermark } from "./ui/Kit";
+import { Captions, Watermark } from "./ui/Kit";
 import { Overlays, View } from "./Shots";
 
 /** sound design: [file, at seconds, volume, seconds] (Mixkit free SFX) */
@@ -45,7 +45,7 @@ export const MainVideo: React.FC = () => (
         <View id={s.id} />
       </Sequence>
     ))}
-    <Grade />
+    {/* no vignette on #19: the navy space background must stay >= 70 mean (rule 49) */}
     <Overlays />
     <Watermark />
     <Captions />

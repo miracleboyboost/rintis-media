@@ -85,7 +85,7 @@ const NoUplink: React.FC = () => {
 /* ---------- the satellite's message, ticking (39.7 - 46.8) ---------- */
 const Message: React.FC = () => {
   const t = useT();
-  const p = fade(t, 40.0, 46.8, 0.3);
+  const p = fade(t, 40.0, 44.85, 0.3);
   if (p <= 0) return null;
   const s = Math.max(0, t - 40.0);
   const us = Math.floor((s % 1) * 1e6).toString().padStart(6, "0");

@@ -1,7 +1,8 @@
 # #19 Kok bisa GPS tahu posisi HP-mu dari satelit 20.000 km di atas?
 
-- Video: `kisahdaribumi_19_gps.mp4` (144 dtk, 1080×1920, 24 fps, −15 LUFS)
+- Video: `kisahdaribumi_19_gps.mp4` (144,1 dtk, 1080×1920, 24 fps, 84 MB, −15 LUFS)
 - Thumbnail: `thumb_19_gps.jpg`
+- QC per detik: putih maks 1,52% (aturan 42), kecerahan rata-rata min 70,2 (aturan 49), tidak ada frame hitam
 - Status: **menunggu dilihat user** (belum dijadwalkan)
 
 ## Caption (draft)
