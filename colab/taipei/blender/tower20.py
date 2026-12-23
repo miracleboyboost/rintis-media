@@ -658,14 +658,15 @@ def build_damper(tw):
         up = Vector((2.0 * math.cos(ang), 2.0 * math.sin(ang), -1.9))         # in ball space
         e_up = J.link(bpy.data.objects.new(f"dup{k}", None)); e_up.parent = tw.ball; e_up.location = up
         e_lo = J.link(bpy.data.objects.new(f"dlo{k}", None)); e_lo.parent = root; e_lo.location = lo
-        body = J.cyl(f"dbody{k}", (0, 0, 0), 0.24, 2.6, tw.damp_body_m, 16)
+        # body 3.0 + rod 3.2 > the 5.3 m attach distance: the rod always slides inside the body (no gap at full swing)
+        body = J.cyl(f"dbody{k}", (0, 0, 0), 0.24, 3.0, tw.damp_body_m, 16)
         for v in body.data.vertices:
-            v.co.z += 1.3
+            v.co.z += 1.5
         body.parent = root; body.location = lo
         c = body.constraints.new("DAMPED_TRACK"); c.target = e_up; c.track_axis = "TRACK_Z"
-        rod = J.cyl(f"drod{k}", (0, 0, 0), 0.1, 2.4, rod_m, 12)
+        rod = J.cyl(f"drod{k}", (0, 0, 0), 0.1, 3.2, rod_m, 12)
         for v in rod.data.vertices:
-            v.co.z += 1.2
+            v.co.z += 1.6
         rod.parent = tw.ball; rod.location = up
         c = rod.constraints.new("DAMPED_TRACK"); c.target = e_lo; c.track_axis = "TRACK_Z"
         foot = J.box(f"dfoot{k}", (0, 0, 0), (0.9, 0.9, 0.3), dark); foot.parent = root; foot.location = lo - Vector((0, 0, 0.25))
