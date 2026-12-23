@@ -40,8 +40,8 @@ K = [
     (43.6, *view(WIDE, 820, -6.0, 30)),
     (48.4, *view(WIDE, 800, -6.0, 30)),
     # zoom to the top (people on floor 89 behind the opened facade), the void, the ball
-    (58.0, *view(CUTZ, 62, 4.0, 30, 6)),
-    (63.2, *view(CUTZ, 50, 4.0, 30, 6)),
+    (58.0, *view((0.0, -4.0, 379.5), 62, 9.0, 30, 6)),
+    (63.2, *view((0.0, -4.0, 380.0), 50, 8.0, 30, 6)),
     (70.8, *view((0.0, -2.0, 381.0), 30, 6.0, 30, 6)),
     (77.6, *view((0.0, -2.0, 382.5), 34, 6.0, 30, 6)),
     # pull back: the tower top is pushed right by the wind (world frame)

@@ -69,10 +69,15 @@ if mall is not None:
 lights = []
 for nm, loc, sz, e_on in (("void_light", (0, -2.0, TW.ANCHOR_Z - 1.6), (16.0, 10.0), 8000.0),
                           ("fill_hi", (0, -12.0, TW.zf(94) - 0.6), (34.0, 14.0), 26000.0),
-                          ("fill_lo", (0, -12.0, TW.zf(88) - 0.6), (34.0, 14.0), 3500.0)):
+                          ("fill_lo", (0, -12.0, TW.zf(88) - 0.6), (34.0, 14.0), 3500.0),
+                          ("fill_86", (0, -12.0, TW.zf(87) - 0.6), (34.0, 14.0), 9000.0),
+                          ("fill_85", (0, -12.0, TW.zf(86) - 0.6), (34.0, 14.0), 9000.0),
+                          ("soffit_up", (0, -15.0, TW.zf(88) + 0.3), (34.0, 5.0), 9000.0)):
     L = bpy.data.lights.new(nm, "AREA"); L.shape = "RECTANGLE"; L.size, L.size_y = sz
     L.color = (1.0, 0.95, 0.86)
     lo = bpy.data.objects.new(nm, L); J.link(lo); lo.parent = tw.root; lo.location = loc
+    if nm == "soffit_up":
+        lo.rotation_euler = (math.pi, 0, 0); L.spread = math.radians(120)
     for t, e in ((0, 0.0), (T.T_OPEN[0], 0.0), (T.T_OPEN[1], e_on), (T.T_CLOSE[0], e_on), (T.T_CLOSE[1], 0.0)):
         L.energy = e; L.keyframe_insert("energy", frame=T.fr(t))
 print(f"built {time.time() - t0:.0f}s", flush=True)

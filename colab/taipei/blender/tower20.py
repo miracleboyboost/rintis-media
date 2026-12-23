@@ -770,7 +770,7 @@ def animate(tw):
         add_cap(o); cap_curve(o, growth_late(T.T_FACADE_LAG))
     # spire/crown: only after the tower reached the roof
     add_cap(tw.spire)
-    cap_curve(tw.spire, [(0, HUGE), (tR0, HUGE), (tR0 + 0.3, zf(102) - 1), (g1 - 1.6, zf(102) - 1), (g1 + 0.4, Z_TIP + 1), (g1 + 0.6, HUGE)])
+    cap_curve(tw.spire, [(0, HUGE), (tR0, HUGE), (tR0 + 0.3, zf(102) - 1), (g1 - 0.3, zf(102) - 1), (g1 + 0.55, Z_TIP + 1), (g1 + 0.6, HUGE)])
     # outriggers: hidden until the steel cap passes them, then flash orange for ~1.2 s
     steel_pts = growth(0.0)
     tt_ = np.array([p[0] for p in steel_pts]); vv_ = np.array([p[1] for p in steel_pts])
