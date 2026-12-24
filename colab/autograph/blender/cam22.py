@@ -31,9 +31,9 @@ K = [
     (8.4, *view(WIDE, 600, -3.0, 30)),
     (16.4, *view((2.0, 0.0, 178.0), 560, -2.0, 30, 6)),
     # down to the ground: the section opens, the tower sinks + tilts into the mud
-    (22.6, *view((0.0, -18.0, 52.0), 330, 6.0, 30, SC * 0.6)),
-    # the hero pile: rig on top, bore down (follow the auger), slurry, cage close up, pour
-    (31.0, *view((0.0, CUT_Y, -8.0), 80, 5.0, 30, SC)),
+    (22.6, *view((0.0, -10.0, 120.0), 520, 3.0, 30, 10)),
+    (26.8, *view((0.0, -10.0, 112.0), 500, 3.0, 30, 10)),
+    (33.0, *view((0.0, CUT_Y, -30.0), 130, 5.0, 30, SC)),
     (35.2, *view((0.0, CUT_Y, -46.0), 118, 4.0, 30, SC)),
     (38.0, *view((0.0, CUT_Y, -22.0), 74, 5.0, 30, SC)),
     (39.4, *view((0.0, CUT_Y, -26.0), 76, 5.0, 30, SC)),
@@ -64,7 +64,7 @@ K = [
     (120.2, *view(WIDE, 600, -2.0, 30)),
     (124.8, *view(WIDE, 610, -2.0, 30)),
     # the finished tower in the city (tallest in Indonesia)
-    (134.6, *view((4.0, 0.0, 200.0), 760, -1.0, 30, -4)),
+    (134.6, *view((4.0, 0.0, 196.0), 645, 0.5, 30, -2)),
     # ending: down to the plaza, the section opens: people on top, piles 85 m below
     (142.4, *view((0.0, CUT_Y, -30.0), 175, 7.0, 30, SC)),
     (150.0, *view((0.0, CUT_Y, -32.0), 168, 7.0, 30, SC)),

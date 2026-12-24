@@ -82,6 +82,16 @@ def buildings(d):
     order_ids = bid[roof == 1]
     flag = hit[order_ids]
     near = np.hypot(first[:, 0], first[:, 1]) < R_CITY
+    # no building next to the camera path (foreground blobs at the frame edge, or the camera inside a block)
+    import cam22
+    cp = np.array([p for p, _, _ in cam22.path()[::6]])
+    cp = cp[cp[:, 2] > -1.0]
+    dmin = np.full(len(first), 1e9)
+    for p in cp:
+        dmin = np.minimum(dmin, np.hypot(first[:, 0] - p[0], first[:, 1] - p[1]))
+    clear = dmin < 100.0
+    print("buildings removed near the camera path:", int((near & clear).sum()), flush=True)
+    near &= ~clear
     keep_a = lambda xs, ys: near & ~flag
     keep_b = lambda xs, ys: near & flag
     a = CL.buildings(dd, keep=keep_a, name="bld")

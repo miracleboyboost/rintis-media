@@ -84,4 +84,12 @@ def build():
     k0, k1 = T.T_DIG
     TW.key_cap(sp, [(0, -pz / 2 + 0.01), (T.fr(k0), -pz / 2 + 0.01), (T.fr(k1), pz / 2 + 0.02)], "Cap")
     TW.vis_keys(sp, [(T.T_CUT[0], T.T_DIG[1] + 0.1)])
+    # the cap removes the spoil's top face while digging: a dirt surface rides down with it
+    top = J.box("spoil_top", (0.0, (y1 + Q) / 2, 0.0), (2 * Q - 0.02, Q - y1 - 0.02, 0.05), sm)
+    for t, z in ((0, 0.0), (k0, 0.0), (k1, pz + 0.04)):
+        top.location.z = z; top.keyframe_insert("location", index=2, frame=T.fr(t))
+    for fc in J.fcurves(top.animation_data.action):
+        for k in fc.keyframe_points:
+            k.interpolation = "LINEAR"
+    TW.vis_keys(top, [(T.T_CUT[0], T.T_DIG[1] + 0.1)])
     return o, sp

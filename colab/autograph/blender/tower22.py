@@ -90,8 +90,12 @@ def cap_group():
     def on_face(flag):
         m = N.new("ShaderNodeMath"); m.operation = "ADD"; m.inputs[1].default_value = 0.0
         L.new(flag, m.inputs[0])
+        # evaluate the corner flags on the POINT domain first, then average them onto the faces
+        # (without this the position is read at the face centre and tall faces pop in at half height)
+        evp = N.new("GeometryNodeFieldOnDomain"); evp.domain = "POINT"; evp.data_type = "FLOAT"
+        L.new(m.outputs[0], evp.inputs[0])
         ev = N.new("GeometryNodeFieldOnDomain"); ev.domain = "FACE"; ev.data_type = "FLOAT"
-        L.new(m.outputs[0], ev.inputs[0])
+        L.new(evp.outputs[0], ev.inputs[0])
         g = N.new("FunctionNodeCompare"); g.data_type = "FLOAT"; g.operation = "GREATER_THAN"; g.inputs[1].default_value = 0.999
         L.new(ev.outputs[0], g.inputs[0])
         return g.outputs[0]
@@ -600,14 +604,14 @@ def build_rig(root):
     o_ = 1.6
     X0, X1, Y0, Y1 = x0 - o_, x1 + o_, y0 - o_, y1 + o_
     bm = bmesh.new()
-    for dz in (0.0, -4.4, -8.8):
+    for dz in (0.0, -2.4, -4.8):
         for (cx, cy, sx, sy) in (((X0 + X1) / 2, Y0 + 0.8, X1 - X0, 1.6), ((X0 + X1) / 2, Y1 - 0.8, X1 - X0, 1.6),
                                   (X0 + 0.8, 0.0, 1.6, Y1 - Y0 - 3.2), (X1 - 0.8, 0.0, 1.6, Y1 - Y0 - 3.2)):
             bm_box(bm, (cx, cy, dz - 0.15), (sx, sy, 0.3))
     posts = [(X0, Y0), (X1, Y0), (X0, Y1), (X1, Y1)] + [(x, y) for x in np.linspace(X0, X1, 5)[1:-1] for y in (Y0, Y1)] \
         + [(x, y) for y in np.linspace(Y0, Y1, 4)[1:-1] for x in (X0, X1)]
     for x, y in posts:
-        bm_box(bm, (x, y, -4.6), (0.3, 0.3, 11.0))
+        bm_box(bm, (x, y, -2.2), (0.3, 0.3, 6.4))
     frame = mesh_from_bm("rig_frame", bm, J.flat("rig_steel", (70, 72, 76), 0.5, 0.5), root)
     # screens (solid sheet with dark horizontal slats, no transparency)
     sm = bpy.data.materials.new("rig_screen"); sm.use_nodes = True
@@ -621,7 +625,7 @@ def build_rig(root):
     mx.inputs[6].default_value = (*lin((196, 150, 36)), 1); mx.inputs[7].default_value = (*lin((120, 92, 26)), 1)
     L.new(mx.outputs[2], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.7
     bm = bmesh.new()
-    faces_ring(bm, None, rect(X0 - 0.2, X1 + 0.2, Y0 - 0.2, Y1 + 0.2), -10.0, 1.6)
+    faces_ring(bm, None, rect(X0 - 0.2, X1 + 0.2, Y0 - 0.2, Y1 + 0.2), -5.4, 1.6)
     scr = mesh_from_bm("rig_screen", bm, sm, root)
     for p in scr.data.polygons:
         p.use_smooth = False
@@ -703,10 +707,10 @@ def build_found(tw):
     # rebar cage (full cylinder of bars centred on the plane): local z 0 = cage bottom, 55 m long
     bm = bmesh.new()
     Lc = PIT[1] - Z_PILE
-    for k in range(16):
-        a = 2 * math.pi * k / 16
+    for k in range(10):
+        a = 2 * math.pi * k / 10
         bm_box(bm, (0.72 * math.cos(a), 0.72 * math.sin(a), Lc / 2), (0.07, 0.07, Lc))
-    for zz in np.arange(0.5, Lc, 1.6):
+    for zz in np.arange(0.5, Lc, 2.4):
         geom = bmesh.ops.create_circle(bm, cap_ends=False, segments=20, radius=0.74)
         ring = geom["verts"]
         for v in ring:
@@ -801,8 +805,9 @@ def build_found(tw):
             bm_box(bm, (0.0, y, zz + 0.08), (2 * P0 - 0.4, 0.07, 0.07))
     tw.raftbar = mesh_from_bm("raft_rebar", bm, steel_mat("rebar2", (104, 66, 46), 0.65, 0.4), found)
     bm = bmesh.new()
-    bm_box(bm, (0.0, (CUT_Y + P0) / 2, (Z_RAFT[0] + Z_RAFT[1]) / 2), (2 * P0, P0 - CUT_Y, Z_RAFT[1] - Z_RAFT[0]))
-    tw.raft = mesh_from_bm("raft", bm, conc_mat("raft_conc", (0.78, 0.77, 0.74), 2.5), found)
+    bm_box(bm, (0.0, (CUT_Y + P0) / 2, (Z_RAFT[1] - Z_RAFT[0]) / 2), (2 * P0, P0 - CUT_Y, Z_RAFT[1] - Z_RAFT[0]))
+    tw.raft = mesh_from_bm("raft", bm, conc_mat("raft_conc", (0.98, 0.97, 0.94), 2.5), found)
+    tw.raft.location.z = Z_RAFT[0]
     # basement slabs + columns (8.5 m grid, not inside the core)
     bm = bmesh.new()
     for z in B_LEVELS:
@@ -976,10 +981,10 @@ def animate(tw):
 
 
 def sway_series():
-    """lean angle per frame (rad): gusts + a quake burst; without the belt (T_SWAY0) top ~7 m (exaggerated),
-    with the belt (T_SWAY1) the same push gives ~40 %."""
+    """lean angle per frame (rad): gusts + a quake burst; without the belt (T_SWAY0) top ~12 m (exaggerated, ILUSTRASI),
+    with the belt (T_SWAY1) the same push gives ~35 %."""
     out = np.zeros(T.NF)
-    for (a, b), amp in ((T.T_SWAY0, 7.0), (T.T_SWAY1, 2.8)):
+    for (a, b), amp in ((T.T_SWAY0, 12.0), (T.T_SWAY1, 4.2)):
         for f in range(T.fr(a), min(T.NF, T.fr(b + 2.0))):
             t = f / T.FPS - a
             env = _ease(t / 1.2) * (1 - _ease((t - (b - a)) / 2.0))
@@ -1076,8 +1081,8 @@ def animate_found(tw):
     vis_keys(tw.raftbar, [(T.T_RAFT_BAR[0], T.T_RAFT[1])])
     add_cap(tw.raftbar, axis=(0, 1, 0))
     key_cap(tw.raftbar, [(fr(T.T_RAFT_BAR[0]), -38.5), (fr(T.T_RAFT_BAR[1]), 38.5)], "Cap")
-    add_cap(tw.raft)
-    key_cap(tw.raft, [(0, Z_RAFT[0] - 0.01), (fr(T.T_RAFT[0]), Z_RAFT[0] - 0.01), (fr(T.T_RAFT[1]), Z_RAFT[1] + 0.01)], "Cap")
+    for t, s_ in ((0, 0.01), (T.T_RAFT[0], 0.01), (T.T_RAFT[1], 1.0)):
+        tw.raft.scale.z = s_; tw.raft.keyframe_insert("scale", index=2, frame=fr(t))
     vis_keys(tw.raft, [(T.T_RAFT[0], T.T_CUT[1]), T.T_CUT2])
     # basement floors + columns rise in T_BASE (with the core), ground slab at the end
     q0, q1 = T.T_BASE
@@ -1086,3 +1091,9 @@ def animate_found(tw):
         key_cap(o, [(0, Z_RAFT[1] - 0.5), (fr(q0), Z_RAFT[1] - 0.5), (fr(q1 - 0.6), 0.1)], "Cap")
         vis_keys(o, [(q0, T.T_CUT[1]), T.T_CUT2])
     vis_keys(tw.gslab, [(q1 - 0.6, T.T_CUT[1]), T.T_CUT2])
+    # moving parts: linear location/scale keys so they match their (linear) cap keys
+    for o in [tw.auger, tw.cage, tw.tremie, tw.raft] + tw.excav:
+        for fc in J.fcurves(o.animation_data.action):
+            if fc.data_path in ("location", "scale"):
+                for k in fc.keyframe_points:
+                    k.interpolation = "LINEAR"

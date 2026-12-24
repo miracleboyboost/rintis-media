@@ -56,6 +56,7 @@ for nm, loc, sz, rz, e_on in (("belt_fill_s", (8.0, -20.0, TW.zf(35) + 1.6), (26
     L = bpy.data.lights.new(nm, "AREA"); L.shape = "RECTANGLE"; L.size, L.size_y = sz
     L.color = (1.0, 0.95, 0.86)
     lo = bpy.data.objects.new(nm, L); J.link(lo); lo.parent = tw.root; lo.location = loc
+    lo.visible_camera = False; lo.visible_glossy = False
     if rz:
         lo.rotation_euler = (rz, 0, 0)
     for t, e in ((0, 0.0), (T.T_OPEN[0], 0.0), (T.T_OPEN[1], e_on), (T.T_CLOSE[0], e_on), (T.T_CLOSE[1], 0.0)):
@@ -63,7 +64,7 @@ for nm, loc, sz, rz, e_on in (("belt_fill_s", (8.0, -20.0, TW.zf(35) + 1.6), (26
 # soft fill on the ground section (the cut faces south, sun is low WSW -> keep the soil readable)
 L = bpy.data.lights.new("section_fill", "AREA"); L.shape = "RECTANGLE"; L.size, L.size_y = 240.0, 120.0
 L.color = (1.0, 0.97, 0.92)
-lo = bpy.data.objects.new("section_fill", L); J.link(lo)
+lo = bpy.data.objects.new("section_fill", L); J.link(lo); lo.visible_camera = False; lo.visible_glossy = False
 lo.location = (-40.0, TW.CUT_Y - 140.0, -40.0); lo.rotation_euler = (math.radians(90), 0, math.radians(-14))
 for s0, s1 in TW.CUT_SPANS:
     for t, e in ((s0 - 0.05, 0.0), (s0, 1.0), (s1, 1.0), (s1 + 0.05, 0.0)):
