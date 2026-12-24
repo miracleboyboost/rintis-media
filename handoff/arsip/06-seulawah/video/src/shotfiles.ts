@@ -1,0 +1,1 @@
+export const SHOT_FILES: Record<string, "mp4" | "png" | "none"> = {"F1": "mp4", "F2": "mp4", "G1": "mp4", "G2": "mp4", "K1": "mp4", "K2": "mp4", "G3": "mp4", "G4": "mp4", "A1": "mp4", "A2": "mp4", "A3": "mp4", "A4": "mp4", "A5": "mp4", "F3": "mp4", "P1": "mp4"};

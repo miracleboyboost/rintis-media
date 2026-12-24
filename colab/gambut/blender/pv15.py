@@ -1,0 +1,36 @@
+"""preview helper: build once, render test views. args: views=<json file> res=0.3 samples=12 out=dir
+json: [[name, t, [px,py,pz], [tx,ty,tz], lens], ...]  (or use cam=1 to render the baked camera at t)"""
+import os, sys, json, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bpy, mathutils
+import common as C
+import tl15 as T
+o = C.args()
+o.setdefault("exposure", -0.45)
+o["engine"] = "CYCLES"
+sc = C.reset(o)
+sc.render.use_motion_blur = False
+sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2
+sc.cycles.transmission_bounces = 2; sc.cycles.transparent_max_bounces = 8; sc.cycles.volume_bounces = 0
+sc.cycles.adaptive_threshold = 0.05; sc.cycles.adaptive_min_samples = 8
+sc.cycles.volume_step_rate = 4.0; sc.cycles.volume_max_steps = 96
+sc.cycles.volume_biased = True
+sc.render.use_persistent_data = False
+import scene15 as S
+cam = S.build(o)
+out = o["out"]; os.makedirs(out, exist_ok=True)
+views = json.load(open(o["views"]))
+for v in views:
+    name, t = v[0], float(v[1])
+    f = T.fr(t)
+    sc.frame_set(f)
+    if len(v) > 2:
+        cam.animation_data_clear(); cam.data.animation_data_clear()
+        cam.location = v[2]
+        d = mathutils.Vector(v[3]) - mathutils.Vector(v[2])
+        cam.rotation_mode = "QUATERNION"; cam.rotation_quaternion = d.to_track_quat("-Z", "Y")
+        cam.data.lens = v[4]
+    sc.render.filepath = os.path.join(out, f"{name}.png")
+    t0 = time.time()
+    bpy.ops.render.render(write_still=True)
+    print("rendered", name, f"{time.time()-t0:.0f}s", flush=True)
