@@ -145,3 +145,17 @@ Semua topik baru (belum pernah diusulkan), fokus "cara bangunnya / cara kerjanya
 8. Kok bisa Jembatan Akashi Kaikyo bertambah panjang ±1 m? (jembatan gantung terpanjang 1.991 m, gempa Kobe 1995 menggeser menaranya saat masih dibangun)
 9. Kok bisa jam Big Ben tetap akurat 160+ tahun cuma disetel pakai koin? (bandul 4 m, 1 koin penny mempercepat 0,4 detik per hari)
 10. Kok bisa pesawat A380 seberat 575 ton bisa terbang? (sayap bikin beda tekanan udara, flap dan slat dipanjangkan saat lepas landas)
+
+## Ide "Kok bisa…?" batch 11 (diminta user 24 Des setelah #21 Piramida: "carikan ide lainnya lagi"; tunggu user pilih)
+Semua topik baru, gaya "cara bangunnya / cara kerjanya" seperti #20–#21. Angka masih perkiraan, WAJIB dicek ke sumber saat riset.
+
+1. Kok bisa singa muncul tiba-tiba dari lantai Colosseum? (hypogeum: lorong bawah arena, puluhan lift kayu ditarik kerekan tenaga manusia, pintu jebakan di lantai) ← rekomendasi 1
+2. Kok bisa Tembok Besar Cina bertahan ratusan tahun? (adukan kapur dicampur bubur beras ketan zaman Ming, dibangun mengikuti punggung gunung) ← rekomendasi 2
+3. Kok bisa patung Moai seberat puluhan ton "berjalan" ke pantai Pulau Paskah? (diberdirikan lalu diayun kiri-kanan dengan tali oleh belasan orang, seperti menggeser kulkas) ← rekomendasi 3
+4. Kok bisa batu Stonehenge dibawa ratusan km tanpa roda? (batu biru dari Wales, batu altar dari Skotlandia, kereta luncur di atas rel kayu)
+5. Kok bisa Machu Picchu tahan gempa tanpa semen? (batu dipahat saling mengunci, sebagian besar bangunan ada di bawah tanah sebagai drainase)
+6. Kok bisa kota Petra dipahat langsung dari tebing batu? (dipahat dari atas ke bawah, saluran dan bendungan Nabatea menampung banjir bandang)
+7. Kok bisa Terowongan Sasaksaat (1902) digali menembus bukit dengan tangan? (terowongan kereta terpanjang di Indonesia yang masih aktif, digali dari dua sisi)
+8. Kok bisa Rumah Gadang berdiri ratusan tahun tanpa paku? (pasak kayu, tiang miring, tiang ditaruh di atas batu sandi, bukan ditanam)
+9. Kok bisa kabel Golden Gate dipintal dari puluhan ribu kawat kecil? (roda pemintal bolak-balik antar menara di atas selat berkabut dan berarus deras)
+10. Kok bisa kubah Hagia Sophia "melayang" 1.500 tahun di kota rawan gempa? (pendentif memindahkan berat ke 4 tiang, jendela di kaki kubah, sudah beberapa kali runtuh lalu diperkuat)
