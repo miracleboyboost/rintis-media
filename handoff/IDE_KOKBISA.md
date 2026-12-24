@@ -159,3 +159,17 @@ Semua topik baru, gaya "cara bangunnya / cara kerjanya" seperti #20–#21. Angka
 8. Kok bisa Rumah Gadang berdiri ratusan tahun tanpa paku? (pasak kayu, tiang miring, tiang ditaruh di atas batu sandi, bukan ditanam)
 9. Kok bisa kabel Golden Gate dipintal dari puluhan ribu kawat kecil? (roda pemintal bolak-balik antar menara di atas selat berkabut dan berarus deras)
 10. Kok bisa kubah Hagia Sophia "melayang" 1.500 tahun di kota rawan gempa? (pendentif memindahkan berat ke 4 tiang, jendela di kaki kubah, sudah beberapa kali runtuh lalu diperkuat)
+
+## Ide "Kok bisa…?" batch 12: bangunan Jakarta (diminta user 24 Des: "coba bangunan yang ada di Jakarta"; tunggu user pilih)
+Gaya "cara bangun dari 0 sampai jadi" (pakai feedback #21: proses pasang wajib tampil, time-lapse boleh). Angka masih perkiraan, WAJIB dicek ke sumber saat riset. Istiqlal (#07) tidak diulang.
+
+1. Kok bisa Monas setinggi 132 m dengan lidah api berlapis emas dibangun di tengah lapangan? (1961–1975, tugu beton berlapis marmer, lidah api perunggu dilapis emas puluhan kg) ← rekomendasi 1
+2. Kok bisa atap Stadion GBK melingkar tanpa tiang yang menghalangi penonton? (atap "temu gelang" 1962 untuk Asian Games, cincin baja saling menahan) ← rekomendasi 2
+3. Kok bisa kubah Gedung DPR/MPR yang seperti sayap berdiri tanpa tiang di tengah? (dua cangkang beton tipis saling bersandar, dibangun mulai 1965) ← rekomendasi 3
+4. Kok bisa atap Jakarta International Stadium buka-tutup sendiri? (atap baja raksasa bergeser di atas rel, stadion ±82 ribu kursi)
+5. Kok bisa Autograph Tower setinggi ±383 m, gedung tertinggi Indonesia, berdiri di tanah lunak Jakarta? (tiang bor puluhan meter, inti beton dicor naik terus, lantai menempel ke inti)
+6. Kok bisa menara Gereja Katedral Jakarta dibuat dari besi, bukan batu? (1901, menara besi lebih ringan supaya tidak amblas di tanah rawa; dulu gereja lama roboh)
+7. Kok bisa jalur LRT di Kuningan melengkung panjang di atas simpang tanpa tiang di tengah? (bentang ±148 m dicor menjorok dari dua tiang sampai bertemu di tengah)
+8. Kok bisa Banjir Kanal Barat & Pintu Air Manggarai dibangun 1919 tanpa alat berat? (kanal digali tangan untuk membelokkan Ciliwung, pintu air mengatur debit)
+9. Kok bisa MRT menggali terowongan di bawah Thamrin tanpa merobohkan gedung? (mesin bor TBM, cincin beton dipasang sambil jalan)
+10. Kok bisa jalan layang Simpang Susun Semanggi melengkung tanpa tiang di tengah? (box girder dirakit segmen demi segmen, ditarik kabel prategang)
