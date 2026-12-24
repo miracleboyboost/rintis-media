@@ -331,3 +331,7 @@ Semua angka WAJIB dicek ke sumber sebelum naskah.
 5. Kereta rel gigi Ambarawa–Bedono: tanjakan terlalu curam untuk roda biasa, solusinya rel bergerigi. Objek: satu lokomotif di satu tanjakan.
 6. Masjid Raya Baiturrahman, Banda Aceh (2004): tetap berdiri saat tsunami menyapu kota di sekitarnya, jadi tempat berlindung. Objek: satu masjid.
 Semua angka WAJIB dicek ke sumber sebelum naskah.
+
+## FEEDBACK #21 Piramida (user, 24 Des, setelah terjadwal): "udah bagus sebenernya, cuma masih ada yang cacat"
+- Kampung pekerja jelek: rumah cuma kotak polos berjejer, ada yang sampai ke tepi sungai/pelabuhan. Rumah harus terlihat seperti rumah (atap, halaman, pintu, jarak), tidak menyentuh air.
+- Cara memasang balok TIDAK diperagakan: video cuma menunjukkan balok ditarik naik di jalan landai. User mau proses dari 0 sampai terpasang, boleh dipercepat (time-lapse): balok sampai di atas → turun dari kereta luncur → digeser/diungkit ke tempatnya → lapisan demi lapisan naik. Berlaku untuk semua video "cara bangun": langkah pemasangan inti WAJIB tampil, bukan hanya pengangkutan.
