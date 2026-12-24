@@ -183,3 +183,5 @@ Teguran user yang membentuk aturan:
 - Render berat jangan di laptop; preview kecil saja (res 0.3, 12 sampel), render final di Colab L4.
 - Simpan semua kode ke repo dan push sering. Kode Remotion tiap episode diarsip di `handoff/arsip/<episode>/`.
 - Kalau host diblokir/limit (misalnya Wikimedia 429), jangan diakali; kerjakan dari pengetahuan + sumber lain dan bilang ke user.
+
+- Jangan menyebut/merujuk video atau konten sebelumnya di narasi (feedback #22: menyebut Taipei 101). Tiap video berdiri sendiri; pembanding pakai bentuk umum.

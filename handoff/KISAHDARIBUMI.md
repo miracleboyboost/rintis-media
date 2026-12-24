@@ -335,3 +335,7 @@ Semua angka WAJIB dicek ke sumber sebelum naskah.
 ## FEEDBACK #21 Piramida (user, 24 Des, setelah terjadwal): "udah bagus sebenernya, cuma masih ada yang cacat"
 - Kampung pekerja jelek: rumah cuma kotak polos berjejer, ada yang sampai ke tepi sungai/pelabuhan. Rumah harus terlihat seperti rumah (atap, halaman, pintu, jarak), tidak menyentuh air.
 - Cara memasang balok TIDAK diperagakan: video cuma menunjukkan balok ditarik naik di jalan landai. User mau proses dari 0 sampai terpasang, boleh dipercepat (time-lapse): balok sampai di atas → turun dari kereta luncur → digeser/diungkit ke tempatnya → lapisan demi lapisan naik. Berlaku untuk semua video "cara bangun": langkah pemasangan inti WAJIB tampil, bukan hanya pengangkutan.
+
+## FEEDBACK #22 Autograph Tower (user, 24 Des, setelah render): "udah bagus, cuma salahnya satu"
+- Naskah menyebut "Taipei 101" (konten kita sebelumnya, #20) sebagai pembanding. JANGAN menyebut atau merujuk video/konten sebelumnya di narasi; tiap video berdiri sendiri. Kalau butuh pembanding, pakai bentuk umum ("banyak gedung tinggi pakai bandul peredam").
+- User memilih #22 TIDAK diperbaiki ("next video aja"); aturan ini berlaku mulai video berikutnya.
