@@ -35,7 +35,7 @@ def reset(opts, fps=24):
         sc.render.engine = "CYCLES"
         try:
             prefs = bpy.context.preferences.addons["cycles"].preferences
-            for kind in ("OPTIX", "CUDA"):
+            for kind in ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL"):
                 try:
                     prefs.compute_device_type = kind
                     prefs.get_devices()

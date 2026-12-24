@@ -123,6 +123,7 @@ if o.get("still"):
         bpy.ops.render.render(write_still=True)
     sys.exit(0)
 step = int(o.get("step", 1))
+sc.render.use_persistent_data = True       # keep the static city between frames (much faster frame loop)
 sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 94
 for f in range(F0, F1 + 1, step):
     fn = os.path.join(out, f"f_{f:04d}.jpg")
