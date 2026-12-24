@@ -1,0 +1,77 @@
+[
+ {
+  "file": "piramida_0000.mp4",
+  "f0": 0,
+  "n": 240
+ },
+ {
+  "file": "piramida_0240.mp4",
+  "f0": 240,
+  "n": 240
+ },
+ {
+  "file": "piramida_0480.mp4",
+  "f0": 480,
+  "n": 240
+ },
+ {
+  "file": "piramida_0720.mp4",
+  "f0": 720,
+  "n": 240
+ },
+ {
+  "file": "piramida_0960.mp4",
+  "f0": 960,
+  "n": 240
+ },
+ {
+  "file": "piramida_1200.mp4",
+  "f0": 1200,
+  "n": 240
+ },
+ {
+  "file": "piramida_1440.mp4",
+  "f0": 1440,
+  "n": 240
+ },
+ {
+  "file": "piramida_1680.mp4",
+  "f0": 1680,
+  "n": 240
+ },
+ {
+  "file": "piramida_1920.mp4",
+  "f0": 1920,
+  "n": 240
+ },
+ {
+  "file": "piramida_2160.mp4",
+  "f0": 2160,
+  "n": 240
+ },
+ {
+  "file": "piramida_2400.mp4",
+  "f0": 2400,
+  "n": 240
+ },
+ {
+  "file": "piramida_2640.mp4",
+  "f0": 2640,
+  "n": 240
+ },
+ {
+  "file": "piramida_2880.mp4",
+  "f0": 2880,
+  "n": 240
+ },
+ {
+  "file": "piramida_3120.mp4",
+  "f0": 3120,
+  "n": 240
+ },
+ {
+  "file": "piramida_3360.mp4",
+  "f0": 3360,
+  "n": 230
+ }
+]
