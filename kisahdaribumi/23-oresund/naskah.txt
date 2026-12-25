@@ -1,0 +1,42 @@
+#23 Kok bisa jembatan Denmark–Swedia tiba-tiba "menyelam" jadi terowongan di tengah laut?
+Draft naskah v1 (25 Des 2026), menunggu acc user. ±160 kata, ±90 detik. (Menggantikan draft GBK, atas pilihan user.)
+
+[HOOK]
+Kamu nyetir di atas laut, di jembatan hampir delapan kilometer… lalu tiba-tiba jalannya turun ke sebuah pulau, dan menyelam ke bawah laut. Kok bisa?
+Ini jalur Øresund, penghubung Swedia dan Denmark, panjangnya hampir 16 kilometer.
+
+[MASALAH]
+Masalahnya, di ujung Denmark ada Bandara Kopenhagen. Tiang jembatan setinggi 204 meter di situ bisa menghalangi jalur pesawat.
+Di bawahnya ada alur kapal Drogden, dilewati puluhan ribu kapal setiap tahun.
+Jembatan tinggi mengganggu pesawat. Jembatan rendah menghalangi kapal.
+
+[PENANGANAN]
+Jadi jalurnya dibagi dua: dari Swedia jembatan, ke Denmark terowongan.
+Di tengahnya dibuat pulau buatan sepanjang sekitar empat kilometer, dari tanah galian dasar laut itu sendiri. Di pulau ini jalan dan rel turun pelan ke bawah.
+Terowongannya nggak dibor. Dasar laut dikeruk jadi parit, lalu dua puluh potongan beton dicetak di darat, masing-masing 176 meter dan sekitar 55 ribu ton.
+Satu per satu diapungkan, ditarik kapal, dan ditenggelamkan ke parit.
+Air di sambungannya dipompa keluar, lalu tekanan laut sendiri yang menekan sambungan itu sampai rapat.
+Terakhir, parit ditimbun lagi.
+
+[SOLUSI / KLIMAKS]
+1 Juli 2000, jalur ini dibuka. Mobil di lantai atas, kereta di lantai bawah.
+Pesawat tetap aman, dan kapal tetap lewat tepat di atas terowongan.
+
+[PENUTUP]
+Jadi jembatan ini bukan tenggelam. Dia sengaja menyelam… supaya langit dan lautnya tetap terbuka.
+
+SUMBER (dicek 25 Des 2026)
+- Total hampir 16 km, motorway 4 lajur + rel ganda, Lernacken (SE) – Kastrup (DK): sundogbaelt.dk; Wikipedia "Øresund Bridge".
+- Jembatan 7.845 m, bentang utama 490 m, pylon 203,5 m (dibulatkan 204), jalan di dek atas, rel di dek bawah, dibuka 1 Jul 2000: oresundsbron.com (facts, history); Wikipedia.
+- Alasan terowongan: tidak mengganggu lalu lintas udara Bandara Kopenhagen dan kapal besar di selat: oresundsbron.com "The Øresund tunnel"; Interesting Engineering.
+- Alur Drogden ±40.000 kapal/tahun (ditulis "puluhan ribu"): Ingenia "The Øresund Bridge – linking Scandinavia to the continent".
+- Terowongan benam 20 elemen, 176 m, ±55.000 ton (Ingenia: 57.000), dicetak di darat, ditarik, diturunkan ke parit kerukan: oresundsbron.com; Ingenia; NCC.
+- Peberholm ±4 km (Ramboll: 3,8 km), ±160 ha, dari ±9 juta m³ material kerukan parit terowongan: oresundsbron.com "Peberholm"; Ramboll.
+- Sambungan dirapatkan dengan memompa air keluar lalu tekanan air luar menekan gasket karet = metode standar terowongan benam; diperagakan sebagai ilustrasi.
+
+RENCANA VISUAL (satu kamera nyambung, aturan 47)
+- Hook: mobil di jembatan, kamera mengikuti dari samping, jalan turun ke pulau lalu masuk portal terowongan; kamera naik memperlihatkan seluruh jalur di selat.
+- Masalah: pesawat mendekat ke bandara dan tiang semu setinggi 204 m di jalurnya (merah); kapal besar di alur Drogden di bawah jembatan rendah semu.
+- Cara kerja (potongan laut): kapal keruk menggali parit → tanah ditumpuk jadi pulau (time-lapse) → elemen dicetak di dok darat → diapungkan, ditarik kapal tunda, diturunkan ke parit satu per satu dari 0 sampai tersambung (time-lapse) → sambungan dipompa kering, panah tekanan air → parit ditimbun.
+- Klimaks: mobil dan kereta melaju (dek atas/bawah), pesawat lewat di atas, kapal lewat di atas terowongan.
+- Penutup: kamera mundur pelan, seluruh jalur jembatan–pulau–terowongan dari atas.
