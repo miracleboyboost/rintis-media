@@ -1,6 +1,7 @@
 # #22 Kok bisa Autograph Tower setinggi 383 m berdiri di tanah lunak Jakarta?
 
-- Video: `kisahdaribumi_22_autograph.mp4`
+- Video: `kisahdaribumi_22_autograph.mp4` (150,1 dtk, 1080×1920, 24 fps, 92 MB, −15 LUFS)
+- QC per detik video final (540×960): putih maks 1,08% (aturan 42), kecerahan rata-rata min 95,7, tidak ada frame hitam
 - Thumbnail: `thumb_22_autograph.jpg`
 - Render: laptop user (`colab/autograph/render_laptop.py`, branch `autograph-render`), Remotion `handoff/arsip/22-autograph/video/`
 - Catatan user: naskah menyebut Taipei 101 (konten sebelumnya); user pilih tidak diperbaiki, aturan berlaku mulai video berikutnya.
