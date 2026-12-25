@@ -173,3 +173,15 @@ Gaya "cara bangun dari 0 sampai jadi" (pakai feedback #21: proses pasang wajib t
 8. Kok bisa Banjir Kanal Barat & Pintu Air Manggarai dibangun 1919 tanpa alat berat? (kanal digali tangan untuk membelokkan Ciliwung, pintu air mengatur debit)
 9. Kok bisa MRT menggali terowongan di bawah Thamrin tanpa merobohkan gedung? (mesin bor TBM, cincin beton dipasang sambil jalan)
 10. Kok bisa jalan layang Simpang Susun Semanggi melengkung tanpa tiang di tengah? (box girder dirakit segmen demi segmen, ditarik kabel prategang)
+
+## Ide "Kok bisa…?" batch 13 (diminta user 25 Des setelah naskah #23 GBK: "carikan ide lainnya"; fokus bangunan/cara bangun, proses pasang dari 0 sampai jadi; tunggu user pilih; angka dicek lagi saat riset naskah)
+1. Kok bisa jembatan tertinggi di dunia (Millau, Prancis) dipasang dengan cara "didorong" dari dua tebing? (lantai jembatan baja digeser pelan di atas pilar pakai dongkrak hidrolik, pilar sementara di tengah, lalu tiang kabel dipasang) ← rekomendasi 1
+2. Kok bisa ada "lubang raksasa" di tengah danau Waduk Jatiluhur? (pelimpah bentuk corong/morning glory: air berlebih jatuh ke lubang lalu keluar lewat terowongan, bendungan 1957–1967) ← rekomendasi 2
+3. Kok bisa gedung 57 lantai di Changsha berdiri cuma dalam 19 hari? (modul pabrik dipasang seperti lego, 3 lantai per hari) ← rekomendasi 3
+4. Kok bisa Jembatan Kelok 9 di Sumatera Barat meliuk di atas jurang? (jalan lama berkelok tajam diganti jembatan layang melengkung, tiang tinggi di lembah)
+5. Kok bisa jalan tol Cisumdawu menembus bukit lewat terowongan kembar? (terowongan tol pertama di Indonesia, digali bertahap lalu disemprot beton)
+6. Kok bisa jembatan Denmark–Swedia (Øresund) tiba-tiba "menyelam" jadi terowongan di tengah laut? (pulau buatan, supaya kapal lewat dan pesawat bandara aman)
+7. Kok bisa pulau berbentuk pohon palem di Dubai dibuat dari pasir yang disemprot? (kapal keruk menyemprot pasir laut, dikelilingi tanggul batu, tanpa beton)
+8. Kok bisa bianglala London Eye dirakit dalam posisi tidur di atas Sungai Thames lalu "diberdirikan"? (dirakit di ponton, ditarik tegak pelan-pelan pakai kabel)
+9. Kok bisa atap Gedung Opera Sydney yang seperti layar dibuat dari potongan satu bola? (semua cangkang diambil dari satu bola, jadi bisa dicetak seragam)
+10. Kok bisa Empire State Building selesai cuma 410 hari (1930–31)? (baja dipasang 4 lantai per minggu, rel truk di lokasi, paku keling dilempar panas)
