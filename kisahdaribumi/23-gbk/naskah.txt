@@ -1,0 +1,43 @@
+#23 Kok bisa atap Stadion GBK melingkar tanpa tiang yang menghalangi penonton?
+Draft naskah v1 (25 Des 2026), menunggu acc user. ±150 kata, ±80–90 detik.
+
+[HOOK]
+Atap baja raksasa melingkar di atas puluhan ribu penonton, tapi nggak ada satu pun tiang yang menghalangi mereka. Kok bisa?
+Ini Stadion Utama Gelora Bung Karno di Senayan, dibangun mulai tahun 1960 untuk Asian Games 1962.
+
+[MASALAH]
+Bung Karno minta hal yang nggak biasa: atapnya harus mengelilingi seluruh tribun, seperti gelang.
+Zaman itu, stadion biasanya cuma beratap di satu sisi. Insinyur Uni Soviet yang membantu sempat bilang: mustahil.
+Atap sebesar ini biasanya butuh tiang di tengah tribun. Padahal tiang berarti pandangan penonton terhalang.
+
+[PENANGANAN]
+Caranya, tiap rangka atap dibuat seperti jungkat-jungkit.
+Tumpuannya di tepi luar tribun. Lengan pendeknya di luar ditahan ke bawah, lengan panjangnya menjorok puluhan meter ke atas penonton.
+Karena ujung luar ditahan, ujung dalam nggak jatuh.
+Tapi satu rangka sendirian bisa miring dan melintir. Jadi puluhan rangka disambung jadi satu cincin baja, ujungnya bertemu: temu gelang.
+Saat angin mendorong satu sisi, seluruh cincin ikut menahan.
+
+[SOLUSI / KLIMAKS]
+21 Juli 1962, stadion selesai, nggak sampai dua setengah tahun. Kapasitasnya 110 ribu orang.
+Sebulan kemudian, Asian Games dibuka di bawah atap itu.
+Lebih dari 55 tahun kemudian stadion direnovasi: kursinya diganti, lampunya diganti. Tapi atap temu gelangnya tetap dipertahankan.
+
+[PENUTUP]
+Jadi atap itu sebenarnya nggak melayang. Semua rangkanya saling berpegangan… satu lingkaran penuh.
+
+SUMBER (dicek 25 Des 2026)
+- Mulai dibangun 8 Feb 1960, selesai 21 Jul 1962, kapasitas awal 110.000, dibiayai sebagian pinjaman Uni Soviet: Wikipedia "Gelora Bung Karno Stadium"; Structurae.
+- Asian Games IV dibuka 24 Agu 1962 di stadion ini: Wikipedia; Liputan6 "Jejak Uni Soviet di Jakarta".
+- Ide atap temu gelang dari Bung Karno, stadion zaman itu umumnya beratap satu sisi, teknisi Soviet menyebut mustahil: Tirto "Sejarah desain atap temugelang"; GoodNewsFromIndonesia 11 Nov 2025.
+- Atap tanpa tiang di tengah, bertumpu di tepi luar bangunan: Kompas JEO "Stadion Bung Karno, Mahakarya yang Diakui Dunia".
+- Kantilever ke dalam ±48 m dan 96 penyangga hanya ada di dokumen mahasiswa (Scribd/PDFCoffee), jadi di naskah ditulis "puluhan meter" / "puluhan rangka".
+- Renovasi Agu 2016 – Jan 2018 (kursi tunggal, lampu LED), diresmikan 14 Jan 2018: Setkab; Tempo English.
+- Cara kerja jungkat-jungkit (kantilever dengan lengan belakang yang diangkur) dan cincin yang saling menahan = prinsip umum struktur atap stadion kantilever; diperagakan sebagai ilustrasi.
+
+RENCANA VISUAL (satu kamera nyambung, aturan 47)
+- Hook: stadion utuh di Senayan (kota asli Overture), kamera turun ke tribun: penonton, tidak ada tiang.
+- 1960: lokasi proyek di samping stadion, Bung Karno (peci, jas putih) menunjuk gambar atap bersama insinyur Soviet dan pekerja.
+- Masalah: tiang semu muncul di tengah tribun dan menghalangi pandangan (merah), lalu hilang.
+- Cara kerja: potongan tribun, satu rangka diperagakan seperti jungkat-jungkit (tumpuan, angkur, panah gaya), lalu rangka dipasang satu per satu dari 0 sampai cincin tertutup (time-lapse), angin mendorong satu sisi dan seluruh cincin menahan.
+- Klimaks: 1962, tribun penuh, upacara pembukaan; kursi + lampu berganti (renovasi) sementara atap tetap.
+- Penutup: kamera mundur pelan, cincin atap utuh dari atas.
